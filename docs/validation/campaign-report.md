@@ -1,19 +1,27 @@
+# Pilot campaign execution
+
+The campaign CLI exited with an error. This is a partial report; completion is not claimed.
+
+Outcome: **failed**. CLI exit code: 2.
+
 # Ångström Atelier feasibility report
 
-Generated 2026-09-11T03:02:27.049393+00:00
+Generated 2026-09-11T03:27:09.848820+00:00
 
-Fresh production recorded: **0.000 ns**, with **0/9** initial 5 ns replicas complete.
+Fresh production recorded: **5.000 ns**, with **1/9** initial 5 ns replicas complete.
 
-Production cohort: Exploratory runs; no nine-replica campaign has been initialized.
+Production cohort: campaign.json run IDs.
 
 Historical implicit-solvent fixture playback is excluded from all experimental results.
 
-Startup median: Not measured. Throughput median: Not measured.
+Startup median: 29.097 s. Throughput median: 440.325 ns/day.
 
-Compute commitment: $2.3958 of $40; calibration commitment: $2.3542 of $5.
+Compute commitment: $3.0625 of $40; calibration commitment: $2.3542 of $5.
 
 | Target | Run | Status | ns | Analyzed frames | Tracked sites |
 | --- | --- | --- | ---: | ---: | ---: |
+| 1UBQ | c99fd857-c1f4-43e3-945b-56b585beb276 | needs_attention | 0.000 | 0 | 0 |
+| 1UBQ | 9910647f-9f6c-400b-9f66-e95da4a34499 | completed | 5.000 | 417 | 385 |
 | 1UBQ | 86ec92f4-d5d4-4a23-9863-5229e698b592 | cancelled | 0.071 | 8 | 11 |
 | 1M47 | e466c52c-5cd9-4240-a708-ae5cff87e245 | pending_review | 0.000 | 0 | 0 |
 | 1UBQ | c14df761-60a5-431b-ac6b-1c5cba8e973a | completed | 0.500 | 51 | 57 |
@@ -28,6 +36,14 @@ Compute commitment: $2.3958 of $40; calibration commitment: $2.3542 of $5.
 | 1UBQ | 10eca7eb-693a-445b-835c-386617094ae1 | pending_review | 0.000 | 0 | 0 |
 
 These historical calibration analysis jobs were charged to the production ledger. Audit records are retained unchanged; new catch-up allocations inherit their parent's ledger phase. Identifiers: ce1b093a-1083-446d-8d53-f42692e822c3.
+
+## Measured cavity observations
+
+Counts describe sampled cavity geometry. Detailed per-site measurements and reference overlap are retained in the accompanying JSON.
+
+| Target | Seed | Coordinate frames | Analysis: successful / failed / pending | Persistent pocket observations | Preparation-sensitive observations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1UBQ | 42 | 10001 | 417 / 0 / 84 | 1204 | 0 |
 
 ## Unresolved measurements
 
