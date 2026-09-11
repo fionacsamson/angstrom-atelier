@@ -1,0 +1,3 @@
+# Deposited fixed-width records and upstream notices stay byte-for-byte intact.
+*.pdb -text -whitespace
+third_party/** -whitespace

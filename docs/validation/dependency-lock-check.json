@@ -1,0 +1,41 @@
+{
+  "lockSha256": "31251fd3eade07b66cb52183cc3e554b59e5d64c54f4e8cba21cde5ef0175563",
+  "directManifestUnchanged": true,
+  "lockfileVersion": 3,
+  "packageEntries": 854,
+  "versionlessEntries": 0,
+  "checks": [
+    {
+      "npm": "11.6.2",
+      "node": "24.12.0",
+      "os": "darwin",
+      "cpu": "arm64",
+      "command": "npm ci --include=dev --include=optional --no-audit --no-fund",
+      "installScripts": true,
+      "result": "passed",
+      "packagesInstalled": 646
+    },
+    {
+      "npm": "10.9.4",
+      "node": "24.12.0",
+      "os": "darwin",
+      "cpu": "arm64",
+      "command": "npm ci --include=dev --include=optional --no-audit --no-fund",
+      "installScripts": true,
+      "result": "passed",
+      "packagesInstalled": 646
+    },
+    {
+      "npm": "10.9.4",
+      "host": "darwin/arm64",
+      "target": "linux/x64/glibc",
+      "command": "npm ci --include=dev --include=optional --ignore-scripts --os=linux --cpu=x64 --libc=glibc",
+      "installScripts": false,
+      "result": "passed",
+      "packagesInstalled": 653,
+      "limitation": "Checks npm platform filtering and native package extraction only; Linux runtime/build must run in GitHub CI."
+    }
+  ],
+  "method": "Fresh lock from unchanged package.json without node_modules or an old lock, then repeated package-lock-only normalization under npm11 and npm10 until clean ci validation passed. No legacy-peer-deps or direct-constraint changes.",
+  "npmCache": "/private/tmp/angstrom-npm-cache"
+}
