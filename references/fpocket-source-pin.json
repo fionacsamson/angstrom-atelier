@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Discngine/fpocket",
+  "tag": "4.2.3",
+  "commit": "4bb0d8447f62fee77e2c3c29f54b5fcaf5e2c066",
+  "archive_url": "https://github.com/Discngine/fpocket/archive/refs/tags/4.2.3.tar.gz",
+  "archive_sha256": "62b3da6490eeab0db488f0182150d340de2be0be23f4fd1def9d5846ce724ede",
+  "archive_bytes": 106217381,
+  "verified_date_utc": "2026-09-11",
+  "primary_license": "MIT",
+  "notice_files": [
+    {
+      "upstream_path": "LICENSE",
+      "local_file": "fpocket-license-notices/LICENSE",
+      "sha256": "cf22a1b400afa433f68fa0ffb8c2454d3b6bebb34466693512ca63aaa52dcc6b"
+    },
+    {
+      "upstream_path": "QHULL_COPYING.txt",
+      "local_file": "fpocket-license-notices/QHULL_COPYING.txt",
+      "sha256": "1fe14ebaaf61385d3edd0418d406fbd83d823c6645027481cc88e7b152acdc27"
+    },
+    {
+      "upstream_path": "src/qhull/COPYING.txt",
+      "local_file": "fpocket-license-notices/src__qhull__COPYING.txt",
+      "sha256": "51a5a08d537b34febb851c761496ead461f90b6c3c46a5248780d63870124e9c"
+    },
+    {
+      "upstream_path": "plugins/include/vmdplugin.h",
+      "local_file": "fpocket-license-notices/plugins__include__vmdplugin.h",
+      "sha256": "ad5c7f868db058b02cf0496f3dd1a6ededfb11fc3f14e3325e8c7611feefaa5e"
+    },
+    {
+      "upstream_path": "plugins/include/molfile_plugin.h",
+      "local_file": "fpocket-license-notices/plugins__include__molfile_plugin.h",
+      "sha256": "bd3ca2dd9c6cdc2dc6b3ae62cc770e50ce067ee383c69b01d675549df724daa3"
+    }
+  ],
+  "build_observation": "Official Dockerfile uses Debian bookworm-slim and gcc g++ make libnetcdf-dev; makefile default is LINUXAMD64. Source/download verification performed; no fpocket build or detection was run for these assets.",
+  "integration_note": "Do not commit the106MB archive to the application repository. Download during image build and verify SHA256 before extraction. Preserve dependency notices; copied header files contain VMD copyright notices rather than a complete dependency license audit."
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-09-11",
+  "scope": "Local recorded-playback engineering smoke; not a fresh GPU throughput or sustained renderer benchmark",
+  "hardware": {"model": "MacBook Pro", "chip": "Apple M3 Pro", "cpuCores": 12, "memoryGiB": 18, "os": "macOS 14.4"},
+  "browser": "Codex in-app browser",
+  "software": {"node": "24.12.0", "three": "0.186.0"},
+  "fixture": {"pdbId": "1UBQ", "frames": 41, "durationPs": 20, "source": "Recorded OpenMM implicit-solvent development fixture", "detector": "Historical heuristic void detector"},
+  "renderingSample": {
+    "viewportCssPixels": [1281, 823],
+    "playbackFramesPerSecond": 2,
+    "sampledTrajectoryPosition": 36.57,
+    "renderFramesPerSecond": 120,
+    "molecularUpdatesPerSecond": 120,
+    "geometryObjects": 4,
+    "textures": 2,
+    "measurement": "One-second viewer counters read from the rendered canvas dataset during playback. Molecular updates include presentation interpolation."
+  },
+  "checks": {
+    "recordingLoadedThroughLocalAPI": true,
+    "selectedCavity": 4,
+    "selectedFrameSeq": 40,
+    "selectedFrameTimePs": 20,
+    "designPackageDownloaded": true,
+    "desktopHorizontalOverflow": false,
+    "mobileViewportCssPixels": [390, 844],
+    "mobileContentWidthCssPixels": 390,
+    "mobileHorizontalOverflow": false,
+    "mobileViewerVisible": true
+  },
+  "unmeasured": ["Fresh GPU stream rendering", "Long-duration memory profile", "Network-stall frequency", "Forced cancellation latency", "Cloud startup latency"]
+}

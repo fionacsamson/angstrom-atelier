@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "3DMV",
+      "kind": "experimental_structure",
+      "file": "3DMV.pdb",
+      "format": "pdb",
+      "url": "https://files.rcsb.org/download/3DMV.pdb",
+      "landing_page": "https://www.rcsb.org/structure/3DMV",
+      "doi": "https://doi.org/10.2210/pdb3DMV/pdb",
+      "sha256": "2c4657ca069bdda66f2d06eedcd51e529e028deccd094d8c1d0f9238c62fd97f",
+      "bytes": 168966,
+      "retrieved_date_utc": "2026-09-11",
+      "original_bytes_unmodified": true
+    },
+    {
+      "id": "3DMX",
+      "kind": "experimental_structure",
+      "file": "3DMX.pdb",
+      "format": "pdb",
+      "url": "https://files.rcsb.org/download/3DMX.pdb",
+      "landing_page": "https://www.rcsb.org/structure/3DMX",
+      "doi": "https://doi.org/10.2210/pdb3DMX/pdb",
+      "sha256": "54a55df24a534122d0c80a99eb622c441648a5c02ee92559e9116e536474dcd2",
+      "bytes": 165402,
+      "retrieved_date_utc": "2026-09-11",
+      "original_bytes_unmodified": true
+    },
+    {
+      "id": "1PY2",
+      "kind": "experimental_structure",
+      "file": "1PY2.pdb",
+      "format": "pdb",
+      "url": "https://files.rcsb.org/download/1PY2.pdb",
+      "landing_page": "https://www.rcsb.org/structure/1PY2",
+      "doi": "https://doi.org/10.2210/pdb1PY2/pdb",
+      "sha256": "e7cac936fc8a3d96055e3ad0a14c035f22cc9cb8fd4b24b9119645397ceab255",
+      "bytes": 742365,
+      "retrieved_date_utc": "2026-09-11",
+      "original_bytes_unmodified": true
+    },
+    {
+      "id": "1UBQ",
+      "kind": "experimental_structure",
+      "file": "1UBQ.pdb",
+      "format": "pdb",
+      "url": "https://files.rcsb.org/download/1UBQ.pdb",
+      "landing_page": "https://www.rcsb.org/structure/1UBQ",
+      "doi": "https://doi.org/10.2210/pdb1UBQ/pdb",
+      "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+      "bytes": 78570,
+      "retrieved_date_utc": "2026-09-11",
+      "original_bytes_unmodified": true
+    },
+    {
+      "id": "1M47",
+      "kind": "experimental_structure",
+      "file": "1M47.pdb",
+      "format": "pdb",
+      "url": "https://files.rcsb.org/download/1M47.pdb",
+      "landing_page": "https://www.rcsb.org/structure/1M47",
+      "doi": "https://doi.org/10.2210/pdb1M47/pdb",
+      "sha256": "7e9fae5533e07aae7d320a524d39ac2cf9d12741666e7bbf575806809fe1bb27",
+      "bytes": 115506,
+      "retrieved_date_utc": "2026-09-11",
+      "original_bytes_unmodified": true
+    }
+  ]
+}

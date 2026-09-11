@@ -1,106 +1,274 @@
-const sidebarWidths = [74, 58, 82, 66, 71, 54];
-const articleWidths = [100, 97, 94, 98, 86];
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { ArrowDownToLine, ArrowUpRight, BookOpen, Box, ChevronLeft, ChevronRight, CircleHelp, Crosshair, FlaskConical, Layers3, LoaderCircle, Maximize2, Pause, Play, RotateCcw, Search, Settings2, Square, Waves, X } from 'lucide-react';
+import { TARGETS, displayResidue, mergeFrames, structureFromPdb, type Frame, type Pocket, type Trajectory } from '@/lib/molecular';
+import { api, eventUrl, eventProtocols, exportFrame, session, trajectory, type Budget, type Health, type Run } from '@/lib/api';
+
+const ProteinViewer = dynamic(() => import('@/components/protein-viewer'), { ssr: false, loading: () => <div className="canvas-loading"><LoaderCircle className="spin" /> Preparing the molecular viewer</div> });
+const activeStates = new Set(['queued', 'starting', 'running', 'preparing', 'dispatching', 'cancelling', 'stopping', 'reconciling']);
 
 export default function Home() {
-  return (
-    <main className="fixed inset-0 overflow-hidden bg-[#fbfaf8] text-zinc-900">
-      <header
-        aria-hidden="true"
-        className="grid h-[76px] grid-cols-[1fr_auto_1fr] items-center border-b border-stone-200 bg-white/95 px-6 sm:px-14"
-      >
-        <div className="flex items-center gap-3">
-          <span className="h-9 w-9 rounded-full bg-stone-100" />
-          <span className="h-3.5 w-28 rounded-full bg-stone-100" />
+  const [targetId, setTargetId] = useState('1M47');
+  const [query, setQuery] = useState('');
+  const [data, setData] = useState<Trajectory | null>(null);
+  const [health, setHealth] = useState<Health | null>(null);
+  const [budget, setBudget] = useState<Budget | null>(null);
+  const [runs, setRuns] = useState<Run[]>([]);
+  const [run, setRun] = useState<Run | null>(null);
+  const [position, setPosition] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(8);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [showPockets, setShowPockets] = useState(true);
+  const [representation, setRepresentation] = useState('ribbon');
+  const [rotate, setRotate] = useState(false);
+  const [reset, setReset] = useState(0);
+  const [focus, setFocus] = useState(0);
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [online, setOnline] = useState(false);
+  const [connected, setConnected] = useState(false);
+  const [panel, setPanel] = useState<'setup' | 'method' | null>(null);
+  const [modality, setModality] = useState('small-molecule');
+  const [fps, setFps] = useState(0);
+  const skipStatic = useRef(false);
+  const dataRef = useRef(data), playingRef = useRef(playing), positionRef = useRef(position);
+  dataRef.current = data; playingRef.current = playing; positionRef.current = position;
+  const target = TARGETS.find(t => t.id === targetId)!;
+  const currentIndex = Math.max(0, data?.frames.findLastIndex(f => f.seq <= position) ?? 0);
+  const frame = data?.frames[currentIndex];
+  const next = data?.frames[currentIndex + 1];
+  const displayPosition = currentIndex + (next?.seq === (frame?.seq ?? 0) + 1 ? Math.max(0, Math.min(1, position - (frame?.seq ?? 0))) : 0);
+  const pocket = frame?.pockets.find(p => p.id === selected);
+  const firstSeq = data?.frames[0]?.seq ?? 0;
+  const lastSeq = data?.frames.at(-1)?.seq ?? 0;
+  const isFixture = !!data?.runId?.startsWith('fixture-');
+  const isPreview = !!data?.metadata.preview;
+  const running = !!run && activeStates.has(run.status);
+  const canLaunch = !!health?.canLaunch && !!health.approvedTargetIds?.includes(targetId) && !running;
+  const buffering = playing && position >= lastSeq && running;
+  const visibleTargets = TARGETS.filter(t => `${t.name} ${t.id} ${t.short}`.toLowerCase().includes(query.toLowerCase()));
+  const siteHistory = useMemo(() => {
+    const map = new Map<number, { pocket: Pocket; frame: Frame; count: number }>();
+    for (const f of data?.frames || []) for (const p of f.pockets) {
+      if (p.persistent === false) continue;
+      const old = map.get(p.id); map.set(p.id, { pocket: p, frame: f, count: (old?.count || 0) + 1 });
+    }
+    return [...map.values()].sort((a, b) => b.count - a.count);
+  }, [data]);
+
+  const refreshService = useCallback(async () => {
+    try {
+      await session();
+      const [h, b, r] = await Promise.all([api<Health>('/api/health'), api<Budget>('/api/budget'), api<Run[]>('/api/runs')]);
+      setHealth(h); setBudget(b); setRuns(r); setOnline(true);
+    } catch { setOnline(false); }
+  }, []);
+  useEffect(() => { void refreshService(); const id = setInterval(() => void refreshService(), 10000); return () => clearInterval(id); }, [refreshService]);
+
+  useEffect(() => {
+    if (skipStatic.current) { skipStatic.current = false; return; }
+    let cancelled = false;
+    setData(null); setSelected(null); setPlaying(false); setPosition(0); setRun(null); setError('');
+    fetch(`/data/${targetId}.pdb`).then(r => { if (!r.ok) throw new Error('The deposited structure could not be loaded.'); return r.text(); }).then(text => { if (!cancelled) setData(structureFromPdb(text, targetId)); }).catch(e => { if (!cancelled) setError(e.message); });
+    return () => { cancelled = true; };
+  }, [targetId]);
+
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0, last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, .1); last = now;
+      const frames = dataRef.current?.frames || [];
+      if (frames.length > 1) setPosition(p => Math.min(frames.at(-1)!.seq, Math.max(frames[0].seq, p) + speed * dt));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, [playing, speed]);
+
+  useEffect(() => {
+    if (!run || run.runId.startsWith('fixture-')) return;
+    let cancelled = false, socket: WebSocket | null = null, retry: ReturnType<typeof setTimeout> | undefined;
+    let pending: { frame: Omit<Frame, 'xyz'>; atomCount: number; byteLength: number } | null = null;
+    const id = run.runId;
+    const applyFrame = (incoming: Frame) => {
+      if (incoming.runId !== id) return;
+      setData(old => {
+        if (!old || old.runId !== id) return old;
+        // Paused exploration remains fixed; all incoming frames are still durable in the API.
+        if (!playingRef.current && old.frames.length) return old;
+        const frames = mergeFrames(old.frames, [incoming]);
+        return { ...old, frames };
+      });
+    };
+    const connect = async () => {
+      if (cancelled) return;
+      try {
+        const current = await api<Run>(`/api/runs/${id}`);
+        if (cancelled) return;
+        setRun(current);
+        if (!dataRef.current || dataRef.current.runId !== id || !dataRef.current.frames.length) {
+          try {
+            const d = await trajectory(id, Math.max(-1, (current.lastSeq ?? 0) - 399));
+            if (!cancelled) { setData(d); setPosition(d.frames[0]?.seq || 0); }
+          } catch { /* A newly queued run has not produced topology yet. */ }
+        }
+        const after = dataRef.current?.runId === id ? dataRef.current.frames.at(-1)?.seq ?? -1 : -1;
+        socket = new WebSocket(eventUrl(id, after), eventProtocols()); socket.binaryType = 'arraybuffer';
+        socket.onopen = () => setConnected(true);
+        socket.onmessage = e => {
+          if (cancelled) return;
+          if (e.data instanceof ArrayBuffer) {
+            if (!pending || e.data.byteLength !== pending.byteLength || pending.byteLength !== pending.atomCount * 12) { pending = null; setError('A coordinate packet failed validation. Reconnecting to stored frames.'); socket?.close(); return; }
+            const view = new DataView(e.data), xyz = Array.from({ length: pending.atomCount }, (_, i) => [0, 1, 2].map(k => view.getFloat32((i * 3 + k) * 4, true)));
+            if (!xyz.every(p => p.every(Number.isFinite))) { pending = null; socket?.close(); return; }
+            applyFrame({ ...pending.frame, xyz } as Frame); pending = null; return;
+          }
+          const event = JSON.parse(e.data);
+          if (event.runId && event.runId !== id) return;
+          if (event.type === 'topology') setData(old => old?.runId === id ? old : { ...event.topology, frames: [] });
+          if (event.type === 'frame') pending = event;
+          if (event.type === 'analysis') setData(old => old?.runId === id ? { ...old, frames: old.frames.map(f => f.seq === event.frameSeq ? { ...f, pockets: event.pockets, analysisStatus: event.analysisStatus, analysis: { analyzedAt: event.analyzedAt } } : f) } : old);
+          if (event.type === 'status') setRun(old => old?.runId === id ? { ...old, ...event } : old);
+        };
+        socket.onclose = () => { setConnected(false); if (!cancelled) retry = setTimeout(() => void connect(), 3000); };
+        socket.onerror = () => socket?.close();
+      } catch { if (!cancelled) retry = setTimeout(() => void connect(), 3000); }
+    };
+    void connect();
+    return () => { cancelled = true; clearTimeout(retry); socket?.close(); setConnected(false); };
+  }, [run?.runId]);
+
+  useEffect(() => { if (data?.frames.length && position < firstSeq) setPosition(firstSeq); }, [data?.frames.length, firstSeq, position]);
+
+  useEffect(() => {
+    if (playing && !running && data && data.frames.length > 1 && position >= lastSeq) setPlaying(false);
+  }, [playing, running, data, position, lastSeq]);
+  useEffect(() => {
+    if (!panel) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    dialog?.querySelector<HTMLButtonElement>('button')?.focus();
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPanel(null);
+      if (event.key === 'Tab' && dialog) {
+        const nodes = [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input, select, [tabindex="0"]')];
+        const first = nodes[0], last = nodes.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener('keydown', keydown);
+    return () => { document.removeEventListener('keydown', keydown); previous?.focus(); };
+  }, [panel]);
+
+  async function loadRecording() {
+    setBusy('recording'); setError('');
+    try {
+      const d = await api<Trajectory>('/api/fixtures/1UBQ');
+      if (targetId !== '1UBQ') { skipStatic.current = true; setTargetId('1UBQ'); }
+      setData(d); setPosition(d.frames[0].seq); setSelected(null); setRun({ runId: d.runId!, targetId: '1UBQ', phase: 'fixture', status: 'complete' }); setPlaying(true);
+      setNotice('Recorded OpenMM • 20 ps • implicit solvent • heuristic cavity detector. This is a development fixture.');
+    } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
+  }
+  async function launch() {
+    setBusy('launch'); setError('');
+    try {
+      const result = await api<Run>('/api/runs', { method: 'POST', body: JSON.stringify({ targetId, seed: 42, durationNs: 5, phase: 'production', wallSeconds: 1800 }) });
+      setData(null); setRun(result); setSelected(null); setPosition(0); setPlaying(true); setNotice('Simulation requested. Fresh production frames appear after the prepared system starts.'); await refreshService();
+    } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
+  }
+  async function stop() {
+    if (!run) return; setBusy('stop');
+    try { const status = await api<Run>(`/api/runs/${run.runId}/cancel`, { method: 'POST' }); setRun(old => old ? { ...old, ...status } : old); setNotice('Stop requested. Saving completed work.'); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
+  }
+  function selectSite(p: Pocket, f: Frame = frame!) { setPlaying(false); setPosition(f.seq); setSelected(p.id); setFocus(v => v + 1); }
+  async function save() {
+    if (!frame || !data?.runId) return; setBusy('export'); setError('');
+    try { await exportFrame(data.runId, frame.seq, pocket?.id, modality); setNotice(`Design package saved from frame ${frame.seq} at ${frame.timePs.toFixed(2)} ps.`); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
+  }
+  async function openRun(item: Run) {
+    setBusy('history'); setError('');
+    try {
+      const d = await trajectory(item.runId, Math.max(-1, (item.lastSeq ?? 0) - 399));
+      if (targetId !== item.targetId) { skipStatic.current = true; setTargetId(item.targetId); }
+      setData(d); setRun(item); setPosition(d.frames[0]?.seq || 0); setSelected(null); setPlaying(false);
+    } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
+  }
+  async function pageFrames(direction: number) {
+    if (!data?.runId || isFixture) return; setPlaying(false); setSelected(null);
+    try { const d = await trajectory(data.runId, direction < 0 ? Math.max(-1, firstSeq - 400) : lastSeq); if (d.frames.length) { setData(d); setPosition(d.frames[0].seq); } else setNotice('No further stored frames yet.'); } catch (e) { setError((e as Error).message); }
+  }
+  const frameMode = isPreview ? 'Deposited structure' : isFixture ? 'Recorded MD' : running ? buffering ? 'Buffering' : connected ? 'Live MD' : 'Reconnecting' : data?.runId ? 'Saved trajectory' : 'Preparing';
+
+  return <main className="atelier">
+    <header className="topbar">
+      <a href="/" className="wordmark" aria-label="Ångström Atelier home"><span className="brand-symbol">Å</span><span>Ångström <em>Atelier</em></span></a>
+      <nav className="topnav" aria-label="Workspace navigation"><span className="nav-active">Explore</span><button onClick={() => setPanel('method')}>The experiment <ArrowUpRight size={13} /></button></nav>
+      <div className="header-right"><span className="local-label">LOCAL WORKSPACE</span><button className="icon-button" onClick={() => setPanel('setup')} aria-label="Open connection settings"><Settings2 size={18} /></button><span className="avatar">FS</span></div>
+    </header>
+    <div className="workspace">
+      <aside className="target-sidebar">
+        <div className="sidebar-heading"><span className="eyebrow">YOUR EXPERIMENT</span><span className="version">01</span></div>
+        <h1>Follow the<br /><em>possibilities.</em></h1>
+        <p className="sidebar-intro">Watch a protein move.<br />Find a site worth exploring.</p>
+        <label className="search"><Search size={16} /><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Protein name or PDB ID" aria-label="Search the three benchmark targets" /><kbd>3</kbd></label>
+        <div className="target-list" aria-label="Benchmark proteins">
+          {visibleTargets.map((t, i) => <button key={t.id} className={`target-item ${targetId === t.id ? 'selected' : ''}`} onClick={() => setTargetId(t.id)}><span className="target-index">0{TARGETS.indexOf(t) + 1}</span><span className="target-copy"><strong>{t.name}</strong><span>{t.id} <i /> {t.residues} residues</span></span><span className={`target-glyph glyph-${i}`}><Waves size={21} /></span></button>)}
+          {!visibleTargets.length && <p className="empty-small">No match in the three-target pilot.</p>}
         </div>
-        <span className="hidden h-9 w-[min(30vw,420px)] rounded-xl bg-stone-100 sm:block" />
-        <div className="flex items-center justify-end gap-3">
-          <span className="hidden h-9 w-9 rounded-full bg-stone-100 sm:block" />
-          <span className="h-9 w-24 rounded-xl bg-stone-100" />
+        <div className="target-description"><span className="pill">{target.tag}</span><p>{target.description}</p><a href={`https://www.rcsb.org/structure/${target.id}`} target="_blank" rel="noreferrer">View deposited structure <ArrowUpRight size={13} /></a></div>
+        <div className="sidebar-bottom">
+          <div className="compute-heading"><span>Cloud compute</span><button onClick={() => setPanel('setup')} aria-label="Cloud connection details"><CircleHelp size={14} /></button></div>
+          <div className="compute-status"><span className={`connection-light ${health?.canLaunch ? 'ready' : ''}`} />{!online ? 'Local service offline' : !health?.modalConfigured ? 'Connect Modal to begin' : !health.canLaunch ? 'Preparation required' : 'Ready for live MD'}</div>
+          <div className="budget-line"><span>Pilot compute</span><span>${(budget?.committedUsd || 0).toFixed(2)} <small>/ $40</small></span></div><div className="budget-track"><span style={{ width: `${Math.min(100, (budget?.committedUsd || 0) / 40 * 100)}%` }} /></div>
+          <span className="budget-note">$50 total pilot cap · one GPU at a time</span>
+          <button className="launch-button" disabled={!canLaunch || !!busy} onClick={() => void launch()}>{busy === 'launch' ? <LoaderCircle size={16} className="spin" /> : <Play size={14} fill="currentColor" />} Start live simulation</button>
+          {!canLaunch && <button className="text-button" onClick={() => setPanel('setup')}>View setup steps <ArrowUpRight size={13} /></button>}
         </div>
-      </header>
-
-      <div
-        aria-hidden="true"
-        className="grid h-[calc(100%-76px)] grid-cols-[180px_minmax(0,1fr)_260px] gap-10 px-6 pb-24 pt-10 opacity-55 max-lg:grid-cols-[150px_minmax(0,1fr)] max-sm:grid-cols-1 sm:px-14"
-      >
-        <aside className="hidden border-r border-stone-200 pr-7 sm:block">
-          <div className="mb-6 h-2.5 w-16 rounded-full bg-stone-200" />
-          <div className="space-y-4">
-            {sidebarWidths.map((width) => (
-              <div key={width} className="flex items-center gap-3">
-                <span className="h-4 w-4 rounded bg-stone-200" />
-                <span
-                  className="h-2.5 rounded-full bg-stone-200"
-                  style={{ width: `${width}%` }}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="mb-6 mt-9 h-2.5 w-24 rounded-full bg-stone-200" />
-          <div className="space-y-4">
-            {sidebarWidths.slice(0, 3).map((width) => (
-              <span
-                key={width}
-                className="block h-2.5 rounded-full bg-stone-200"
-                style={{ width: `${width}%` }}
-              />
-            ))}
-          </div>
-        </aside>
-
-        <article className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-          <div className="space-y-3">
-            <div className="h-2.5 w-28 rounded-full bg-stone-200" />
-            <div className="h-7 w-4/5 rounded-lg bg-stone-200" />
-            <div className="h-7 w-3/5 rounded-lg bg-stone-200" />
-          </div>
-          <div className="min-h-[240px] flex-1 rounded-2xl bg-stone-200" />
-          <div className="flex items-center gap-3">
-            <span className="h-9 w-9 rounded-full bg-stone-200" />
-            <span className="h-2.5 w-28 rounded-full bg-stone-200" />
-          </div>
-          <div className="space-y-2">
-            {articleWidths.map((width) => (
-              <span
-                key={width}
-                className="block h-2.5 rounded-full bg-stone-200"
-                style={{ width: `${width}%` }}
-              />
-            ))}
-          </div>
-        </article>
-
-        <aside className="space-y-5 max-lg:hidden">
-          {[0, 1].map((card) => (
-            <div
-              key={card}
-              className="space-y-4 rounded-2xl border border-stone-200 bg-white/70 p-6"
-            >
-              <span className="block h-10 w-10 rounded-full bg-stone-200" />
-              <span className="block h-3 w-3/5 rounded-full bg-stone-200" />
-              <span className="block h-2.5 w-full rounded-full bg-stone-200" />
-              <span className="block h-2.5 w-4/5 rounded-full bg-stone-200" />
-              <span className="block h-8 w-24 rounded-lg bg-stone-200" />
-            </div>
-          ))}
-        </aside>
-      </div>
-
-      <output
-        aria-live="polite"
-        aria-atomic="true"
-        className="absolute left-1/2 top-[clamp(96px,13vh,122px)] w-[min(620px,calc(100%-40px))] -translate-x-1/2 rounded-[18px] border border-stone-200 bg-white/95 px-5 py-5 shadow-[0_18px_50px_rgb(24_24_27/9%)] backdrop-blur-sm"
-      >
-        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.09em] text-stone-500">
-          Building your site
-        </p>
-        <h1 className="text-xl font-semibold tracking-tight">
-          Your site is taking shape
-        </h1>
-        <p className="mt-1 text-sm text-stone-500">
-          Your first version will appear here automatically when it’s ready.
-        </p>
-      </output>
-    </main>
-  );
+      </aside>
+      <section className="main-surface" aria-label="Protein exploration">
+        <div className="viewer-heading"><div><div className="breadcrumb">BENCHMARK COLLECTION <span>/</span> {target.id}</div><h2>{target.name}<span>{target.species}</span></h2></div><div className={`mode-badge ${running ? 'live' : ''}`}><span />{frameMode}</div></div>
+        <div className="viewer-wrap">
+          <div className="viewer-metadata"><span>CHAIN A</span><span>{data?.caIndices.length || '—'} resolved residues</span><span>Ångström scale</span></div>
+          {data?.frames.length ? <ProteinViewer data={data} position={displayPosition} selected={selected} onSelect={id => { const p = frame?.pockets.find(x => x.id === id); if (p) selectSite(p); }} showPockets={showPockets} representation={representation} rotate={rotate} reset={reset} focus={focus} onFps={setFps} /> : <div className="canvas-loading"><LoaderCircle className="spin" /><span>{run ? 'Waiting for fresh simulation frames' : 'Loading deposited coordinates'}</span></div>}
+          <div className="viewer-tools" aria-label="Viewer controls"><button className={rotate ? 'active' : ''} onClick={() => setRotate(v => !v)} aria-label="Toggle camera rotation" aria-pressed={rotate}><RotateCcw size={18} /></button><button onClick={() => setReset(v => v + 1)} aria-label="Reset camera"><Maximize2 size={18} /></button><span /><button className={showPockets ? 'active' : ''} onClick={() => setShowPockets(v => !v)} aria-label="Toggle cavity overlays" aria-pressed={showPockets}><Layers3 size={18} /></button></div>
+          <div className="viewer-bottom"><div className="representation-control" aria-label="Molecule representation">{['ribbon', 'sticks', 'spacefill'].map(r => <button key={r} className={representation === r ? 'active' : ''} onClick={() => setRepresentation(r)}>{r === 'spacefill' ? 'Surface atoms' : r[0].toUpperCase() + r.slice(1)}</button>)}</div><span className="viewer-hint">Drag to rotate <i /> Scroll to zoom</span></div>
+          {isPreview && <div className="preview-note"><span className="tiny-icon"><Box size={15} /></span><div><strong>The starting point</strong><p>Deposited coordinates. Start MD to explore changes.</p></div></div>}
+        </div>
+        <div className="timeline">
+          <div className="timeline-top"><div className="time-value">{(frame?.timePs || 0).toFixed(2)} <span>ps</span><small>simulated time</small></div><div className="timeline-actions">{running && <button className="stop-button" onClick={() => void stop()} disabled={busy === 'stop'}><Square size={12} /> Stop compute</button>}<span className="frame-counter">{isPreview ? 'Static structure' : `Frame ${frame?.seq ?? '—'}`}</span><span className="fps">{fps ? `${fps} fps` : '— fps'}</span></div></div>
+          <div className="scrubber"><button className="play-button" disabled={!data || data.frames.length < 2} onClick={() => { if (!playing && position >= lastSeq && !running) setPosition(firstSeq); setPlaying(v => !v); setSelected(null); }} aria-label={playing ? 'Pause playback' : 'Play trajectory'}>{playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}</button><input type="range" min={firstSeq} max={Math.max(firstSeq + .001, lastSeq)} step="0.01" value={Math.max(firstSeq, Math.min(lastSeq, position))} onChange={e => { setPosition(Number(e.target.value)); setPlaying(false); setSelected(null); }} disabled={!data || data.frames.length < 2} aria-label="Trajectory frame" /><select value={speed} onChange={e => setSpeed(Number(e.target.value))} aria-label="Playback speed"><option value={2}>¼× speed</option><option value={4}>½× speed</option><option value={8}>1× speed</option><option value={16}>2× speed</option></select></div>
+          <div className="timeline-footer"><span>{isPreview ? 'No dynamics have been computed for this view.' : isFixture ? 'Development replay · 20 ps · implicit solvent · heuristic cavities' : buffering ? 'Waiting for the next committed batch…' : 'Smooth playback interpolates saved coordinates; measurements use exact frames.'}</span>{!isPreview && !isFixture && <div><button onClick={() => void pageFrames(-1)} disabled={!firstSeq} aria-label="Earlier stored frames"><ChevronLeft size={15} /></button><button onClick={() => void pageFrames(1)} aria-label="Later stored frames"><ChevronRight size={15} /></button></div>}</div>
+        </div>
+        <div className="experiment-strip"><div><FlaskConical size={18} /><span><strong>Start with a real trajectory.</strong><span>Explore the included ubiquitin development recording.</span></span></div><button onClick={() => void loadRecording()} disabled={!online || !!busy}>{busy === 'recording' ? <LoaderCircle size={15} className="spin" /> : <Play size={13} />} Load recorded MD</button></div>
+      </section>
+      <aside className="inspector">
+        <div className="inspector-heading"><span className="eyebrow">SITE EXPLORER</span><span className="count-badge">{frame?.pockets.filter(p => p.persistent !== false).length || 0}</span></div>
+        {pocket && frame ? <>
+          <div className="selected-site"><span className="pocket-symbol" /><span className="eyebrow">SELECTED CAVITY</span><h3>P{String(pocket.id).padStart(2, '0')}<span>{pocket.label || 'Geometric candidate'}</span></h3><p>Observed at {frame.timePs.toFixed(2)} ps · frame {frame.seq}</p></div>
+          <div className="site-metrics"><div><span>Volume</span><strong>{Math.round(pocket.volume)} <small>Å³</small></strong></div><div><span>Lining residues</span><strong>{pocket.residues.length}</strong></div><div><span>Observed persistence</span><strong>{pocket.persistence === undefined ? '—' : `${Math.round(pocket.persistence * 100)}%`}</strong></div><div><span>Volume change</span><strong>{pocket.deltaVolume == null ? '—' : `${pocket.deltaVolume > 0 ? '+' : ''}${Math.round(pocket.deltaVolume)} Å³`}</strong></div></div>
+          <button className="focus-button" onClick={() => setFocus(v => v + 1)}><Crosshair size={15} /> Focus on this site</button>
+          <div className="residue-section"><span className="eyebrow">LINING RESIDUES</span><div className="residue-list">{pocket.residues.map(r => <span key={r}>{displayResidue(r)}</span>)}</div></div>
+          {pocket.preparationSensitive && <p className="caution">This site includes modeled residues. Its geometry may depend on preparation.</p>}
+          {pocket.referenceSite && <p className="method-caption"><strong>{pocket.referenceSite.description}</strong><br />{Math.round(pocket.referenceSite.referenceResidueRecall * 100)}% of reference lining residues · {pocket.referenceSite.sourcePdbId}. Residue overlap does not establish the same geometry or affinity.</p>}
+          {frame.analysis?.analyzedAt && <p className="method-caption">Analysis saved {new Date(frame.analysis.analyzedAt).toLocaleTimeString()}. Shown after detection in at least two of three analyzed samples.</p>}
+          <p className="method-caption">{isFixture ? 'Exploratory void-grid detector. These are development observations, not validated fpocket results.' : `${pocket.detector || 'fpocket'} geometry. A cavity observation does not establish binding affinity.`}</p>
+          <div className="design-section"><span className="eyebrow">TAKE THE NEXT STEP</span><h4>A conformation to design against.</h4><label>Design intent<select value={modality} onChange={e => setModality(e.target.value)}><option value="small-molecule">Small molecule / fragment</option><option value="protein-binder">Protein binder · surface site</option></select></label>{modality === 'protein-binder' && <p className="method-caption">Protein binders need an accessible surface patch. A buried cavity may not be reachable.</p>}<button className="export-button" onClick={() => void save()} disabled={!!busy || !data?.runId}><ArrowDownToLine size={16} />{busy === 'export' ? 'Saving package…' : 'Export design package'}</button><span className="package-note">Exact coordinates, site geometry & provenance</span></div>
+        </> : <>
+          <div className="site-empty"><div className="empty-site-icon"><Crosshair size={30} strokeWidth={1} /><span /></div><h3>{isPreview ? 'A little motion.\nA new perspective.' : 'Follow an opening.'}</h3><p>{isPreview ? 'Cavities will appear here as simulation frames are analyzed. Select one to look closer.' : 'Select a glowing cavity in the viewer or choose an observation below.'}</p></div>
+          {siteHistory.length > 0 ? <div className="site-list"><span className="eyebrow">OBSERVED IN THIS WINDOW</span>{siteHistory.slice(0, 10).map(({ pocket: p, frame: f }) => <button key={p.id} onClick={() => selectSite(p, f)}><span className="site-dot" /><span><strong>P{String(p.id).padStart(2, '0')}</strong><small>{f.timePs.toFixed(1)} ps · {p.residues.length} residues</small></span><span>{Math.round(p.volume)}<small> Å³</small></span><ChevronRight size={14} /></button>)}</div> : <div className="observation-note"><span className="eyebrow">WHAT COUNTS AS A SITE?</span><p>A measured region of empty space. We track its shape and surrounding residues across actual simulation frames.</p><p>A pocket opening is an observation to investigate, not a promise of binding.</p></div>}
+          {data?.runId && frame && <button className="export-snapshot" onClick={() => void save()} disabled={!!busy}><ArrowDownToLine size={15} /> Export this conformation</button>}
+        </>}
+        <div className="inspector-foot"><BookOpen size={14} /><button onClick={() => setPanel('method')}>Read the experimental protocol</button></div>
+      </aside>
+    </div>
+    {(error || notice) && <div className={`toast ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}><span>{error || notice}</span><button onClick={() => { setError(''); setNotice(''); }} aria-label="Dismiss notification"><X size={16} /></button></div>}
+    {panel && <div className="modal-backdrop" onClick={() => setPanel(null)}><section className="setup-modal" role="dialog" aria-modal="true" aria-label={panel === 'setup' ? 'Connection and run settings' : 'Experimental protocol'} onClick={e => e.stopPropagation()}><button className="modal-close icon-button" onClick={() => setPanel(null)} aria-label="Close dialog"><X size={20} /></button><span className="eyebrow">ÅNGSTRÖM ATELIER / PILOT 01</span><h2>{panel === 'setup' ? 'Ready when you are.' : 'Motion, measured.'}</h2>
+      {panel === 'setup' ? <><p>The interface runs on your Mac. Modal supplies the private GPU and pocket-analysis workers.</p><div className="setup-checks">{[['Local service', online], ['Modal account connected', health?.modalConfigured], ['Workspace usage cap recorded', health?.budgetConfirmed], ['Cloud workers deployed', health?.deployed], [`${target.short} preparation validated`, health?.approvedTargetIds?.includes(targetId)]].map(([label, ready]) => <div key={String(label)}><span>{label}</span><strong className={ready ? 'ready-text' : ''}>{ready ? 'Ready' : 'Pending'}</strong></div>)}</div><p className="caution">{!online ? 'Start both local processes with npm run atelier. The viewer can inspect deposited structures while the API is offline.' : health?.reason}</p><div className="command-note"><code>npm run atelier</code><code>python -m backend.cli setup</code></div><p className="method-caption">The setup command walks through account connection, budget recording, deployment, preparation, and scientific checks. No GPU run starts just by opening this page.</p><button className="focus-button" onClick={() => void refreshService()}><RotateCcw size={14} /> Refresh connections</button>{runs.length > 0 && <div className="run-history"><span className="eyebrow">SAVED RUNS</span>{runs.filter(r => r.phase === 'fixture' || r.config?.workerPhase === 'production' || (r.phase === 'production' && !r.config?.workerPhase)).slice(0, 8).map(r => <button key={r.runId} onClick={() => { void openRun(r); setPanel(null); }}><span>{r.targetId}<small>{r.runId.slice(0, 18)}</small></span><span>{r.status}</span></button>)}</div>}</> : <><p>A bounded test of live molecular dynamics, geometric cavity tracking, and exact-frame design handoffs.</p><ol className="protocol-list"><li><strong>Three complementary targets.</strong> Ubiquitin for stability, T4 lysozyme for a known buried cavity, and IL-2 for the immunology challenge.</li><li><strong>Explicit-solvent OpenMM.</strong> ff14SB/TIP3P, 300 K, 150 mM NaCl, 2 fs steps, and a validated equilibration protocol before production.</li><li><strong>Independent cavity analysis.</strong> fpocket examines sampled frames. Interpolation makes playback smooth; it never supplies measurements.</li><li><strong>Nine initial runs.</strong> Three seeded 5 ns runs per target, bounded by a $50 total pilot cap. Rare openings may require much longer sampling.</li></ol><p className="caution">{target.caution}</p><p className="method-caption">The included ubiquitin recording uses implicit solvent and a heuristic detector. Its 20 ps duration supports interface development, not a cryptic-pocket discovery conclusion.</p><a className="source-link" href="https://docs.openmm.org/latest/userguide/application/02_running_sims.html" target="_blank" rel="noreferrer">OpenMM documentation <ArrowUpRight size={14} /></a></>}
+    </section></div>}
+  </main>;
 }

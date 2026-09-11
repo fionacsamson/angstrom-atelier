@@ -7,23 +7,24 @@ export type Run = { runId: string; targetId: string; status: string; phase: stri
 export async function session() {
   const response = await fetch(`${API_BASE}/api/session`, { signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error('The local service could not establish a session.');
-  token = (await response.json()).token;
+  token = ((await response.json()) as { token: string }).token;
   return token;
 }
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (!token) await session();
-  const response = await fetch(`${API_BASE}${path}`, { ...options, headers: { 'Content-Type': 'application/json', 'X-Session-Token': token, ...options.headers }, signal: options.signal || AbortSignal.timeout(15000) });
+  const response = await fetch(`${API_BASE}${path}`, { ...options, headers: { 'Content-Type': 'application/json', 'X-Atelier-Token': token, ...options.headers }, signal: options.signal || AbortSignal.timeout(15000) });
   if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
+    const body = await response.json().catch(() => ({})) as { detail?: unknown };
     throw new Error(typeof body.detail === 'string' ? body.detail : `The local service returned ${response.status}.`);
   }
   return response.json();
 }
 export function trajectory(runId: string, after = -1) { return api<Trajectory>(`/api/runs/${encodeURIComponent(runId)}/trajectory?after=${after}&limit=400`); }
-export function eventUrl(runId: string, after: number) { return `${API_BASE.replace(/^http/, 'ws')}/api/runs/${encodeURIComponent(runId)}/events?token=${encodeURIComponent(token)}&after=${after}`; }
+export function eventUrl(runId: string, after: number) { return `${API_BASE.replace(/^http/, 'ws')}/api/runs/${encodeURIComponent(runId)}/events?after=${after}`; }
+export function eventProtocols() { return ['atelier', token]; }
 export async function exportFrame(runId: string, frameSeq: number, pocketId?: number, modality = 'small-molecule') {
   const result = await api<{ url: string; filename: string }>(`/api/runs/${encodeURIComponent(runId)}/exports`, { method: 'POST', body: JSON.stringify({ frameSeq, pocketId, modality }) });
-  const response = await fetch(`${API_BASE}${result.url}`, { headers: { 'X-Session-Token': token } });
+  const response = await fetch(`${API_BASE}${result.url}`, { headers: { 'X-Atelier-Token': token } });
   if (!response.ok) throw new Error('Could not download the saved design package.');
   const url = URL.createObjectURL(await response.blob());
   const a = document.createElement('a'); a.href = url; a.download = result.filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);

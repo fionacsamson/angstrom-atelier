@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Starter Project",
-  description: "A clean starting point for building your site.",
+  title: "Ångström Atelier",
+  description: "Explore molecular dynamics, measured cavities, and exact-conformation design handoffs.",
   other: {
     "codex-preview": "development",
   },

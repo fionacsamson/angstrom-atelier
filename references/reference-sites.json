@@ -1,0 +1,1354 @@
+{
+  "schema_version": 1,
+  "units": "angstrom",
+  "method": "Measured reference ligand neighborhoods; not pocket predictions",
+  "alternate_location_policy": "Per residue, select nonblank altloc with highest mean occupancy; ties prefer A then lexical order. Retain shared blank atoms.",
+  "sites": [
+    {
+      "id": "t4-benzene-reference",
+      "source_pdb_id": "3DMX",
+      "source_file": "3DMX.pdb",
+      "source_sha256": "54a55df24a534122d0c80a99eb622c441648a5c02ee92559e9116e536474dcd2",
+      "protein_author_chain_id": "A",
+      "ligand": {
+        "resname": "BNZ",
+        "author_chain_id": "A",
+        "resseq": 900,
+        "icode": "",
+        "heavy_atom_count": 6,
+        "centroid_angstrom": [
+          26.622167,
+          6.196333,
+          4.1725
+        ],
+        "heavy_atom_coordinates_angstrom": [
+          {
+            "name": "C1",
+            "xyz": [
+              26.626,
+              5.33,
+              3.074
+            ]
+          },
+          {
+            "name": "C2",
+            "xyz": [
+              25.816,
+              5.062,
+              4.18
+            ]
+          },
+          {
+            "name": "C3",
+            "xyz": [
+              25.813,
+              5.924,
+              5.279
+            ]
+          },
+          {
+            "name": "C4",
+            "xyz": [
+              26.617,
+              7.065,
+              5.27
+            ]
+          },
+          {
+            "name": "C5",
+            "xyz": [
+              27.429,
+              7.329,
+              4.166
+            ]
+          },
+          {
+            "name": "C6",
+            "xyz": [
+              27.432,
+              6.468,
+              3.066
+            ]
+          }
+        ]
+      },
+      "protein_only_calibration_input": {
+        "file": "3DMX_A-protein.pdb",
+        "sha256": "ca6358e384821da6619817509857ae3f0cd7a97b75929bb36f2c6716a2b2f7a0",
+        "heavy_atom_count": 1306
+      },
+      "contact_definition": "Protein chain A residues with at least one deposited protein heavy atom at Euclidean distance <= 5.0 angstrom from a deposited ligand heavy atom, in the same coordinate frame. No symmetry mates, other protein chains, waters, modeled missing atoms, or hydrogens.",
+      "cutoff_angstrom": 5.0,
+      "residue_ids": [
+        "A:78",
+        "A:84",
+        "A:87",
+        "A:88",
+        "A:91",
+        "A:99",
+        "A:102",
+        "A:103",
+        "A:111",
+        "A:118",
+        "A:121",
+        "A:153"
+      ],
+      "residues": [
+        {
+          "author_chain_id": "A",
+          "resseq": 78,
+          "icode": "",
+          "resname": "ILE",
+          "contact_atoms": [
+            {
+              "atom_name": "CG1",
+              "source_atom_serial": 625,
+              "minimum_ligand_distance_angstrom": 4.482596
+            },
+            {
+              "atom_name": "CG2",
+              "source_atom_serial": 626,
+              "minimum_ligand_distance_angstrom": 4.331866
+            },
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 627,
+              "minimum_ligand_distance_angstrom": 4.446207
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 84,
+          "icode": "",
+          "resname": "LEU",
+          "contact_atoms": [
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 670,
+              "minimum_ligand_distance_angstrom": 4.462122
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 671,
+              "minimum_ligand_distance_angstrom": 4.574488
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 672,
+              "minimum_ligand_distance_angstrom": 3.979423
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 673,
+              "minimum_ligand_distance_angstrom": 4.077404
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 674,
+              "minimum_ligand_distance_angstrom": 4.496406
+            },
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 675,
+              "minimum_ligand_distance_angstrom": 4.479494
+            },
+            {
+              "atom_name": "CD2",
+              "source_atom_serial": 676,
+              "minimum_ligand_distance_angstrom": 3.973729
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 87,
+          "icode": "",
+          "resname": "VAL",
+          "contact_atoms": [
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 694,
+              "minimum_ligand_distance_angstrom": 4.715173
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 695,
+              "minimum_ligand_distance_angstrom": 4.245556
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 696,
+              "minimum_ligand_distance_angstrom": 4.833081
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 697,
+              "minimum_ligand_distance_angstrom": 3.950126
+            },
+            {
+              "atom_name": "CG1",
+              "source_atom_serial": 698,
+              "minimum_ligand_distance_angstrom": 3.722658
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 88,
+          "icode": "",
+          "resname": "TYR",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 700,
+              "minimum_ligand_distance_angstrom": 3.779396
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 701,
+              "minimum_ligand_distance_angstrom": 4.059236
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 704,
+              "minimum_ligand_distance_angstrom": 4.187037
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 705,
+              "minimum_ligand_distance_angstrom": 4.986248
+            },
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 706,
+              "minimum_ligand_distance_angstrom": 4.657075
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 91,
+          "icode": "",
+          "resname": "LEU",
+          "contact_atoms": [
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 732,
+              "minimum_ligand_distance_angstrom": 4.076293
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 99,
+          "icode": "",
+          "resname": "ALA",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 786,
+              "minimum_ligand_distance_angstrom": 4.950028
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 787,
+              "minimum_ligand_distance_angstrom": 3.735526
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 788,
+              "minimum_ligand_distance_angstrom": 4.290684
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 789,
+              "minimum_ligand_distance_angstrom": 3.976777
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 790,
+              "minimum_ligand_distance_angstrom": 3.60476
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 102,
+          "icode": "",
+          "resname": "MET",
+          "contact_atoms": [
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 811,
+              "minimum_ligand_distance_angstrom": 4.714988
+            },
+            {
+              "atom_name": "SD",
+              "source_atom_serial": 813,
+              "minimum_ligand_distance_angstrom": 4.366346
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 103,
+          "icode": "",
+          "resname": "VAL",
+          "contact_atoms": [
+            {
+              "atom_name": "CG2",
+              "source_atom_serial": 821,
+              "minimum_ligand_distance_angstrom": 4.241799
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 111,
+          "icode": "",
+          "resname": "VAL",
+          "contact_atoms": [
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 889,
+              "minimum_ligand_distance_angstrom": 4.772254
+            },
+            {
+              "atom_name": "CG1",
+              "source_atom_serial": 890,
+              "minimum_ligand_distance_angstrom": 3.415442
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 118,
+          "icode": "",
+          "resname": "LEU",
+          "contact_atoms": [
+            {
+              "atom_name": "CD2",
+              "source_atom_serial": 940,
+              "minimum_ligand_distance_angstrom": 3.610591
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 121,
+          "icode": "",
+          "resname": "LEU",
+          "contact_atoms": [
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 966,
+              "minimum_ligand_distance_angstrom": 3.959039
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 153,
+          "icode": "",
+          "resname": "PHE",
+          "contact_atoms": [
+            {
+              "atom_name": "CE1",
+              "source_atom_serial": 1239,
+              "minimum_ligand_distance_angstrom": 4.272189
+            },
+            {
+              "atom_name": "CE2",
+              "source_atom_serial": 1240,
+              "minimum_ligand_distance_angstrom": 4.749631
+            },
+            {
+              "atom_name": "CZ",
+              "source_atom_serial": 1241,
+              "minimum_ligand_distance_angstrom": 3.805893
+            }
+          ]
+        }
+      ],
+      "calibration_status": "reference_geometry_only_fpocket_not_run",
+      "intended_gate": "Run pinned fpocket on the ligand-removed chain-A structure. Compare actual pocket-lining residue identities and alpha-sphere coordinates with this reference. Record measured overlap and ligand proximity. Threshold selection and pass/fail require scientific review; this JSON is not an fpocket output or evidence of detection success.",
+      "limitations": [
+        "Engineered C54T/C97A/L99A T4 lysozyme. Deposited residues complete; alternate locations selected deterministically."
+      ]
+    },
+    {
+      "id": "il2-frh-reference",
+      "source_pdb_id": "1PY2",
+      "source_file": "1PY2.pdb",
+      "source_sha256": "e7cac936fc8a3d96055e3ad0a14c035f22cc9cb8fd4b24b9119645397ceab255",
+      "protein_author_chain_id": "A",
+      "ligand": {
+        "resname": "FRH",
+        "author_chain_id": "A",
+        "resseq": 201,
+        "icode": "",
+        "heavy_atom_count": 45,
+        "centroid_angstrom": [
+          33.931933,
+          11.440022,
+          6.347556
+        ],
+        "heavy_atom_coordinates_angstrom": [
+          {
+            "name": "O45",
+            "xyz": [
+              32.968,
+              9.661,
+              -1.913
+            ]
+          },
+          {
+            "name": "C26",
+            "xyz": [
+              31.885,
+              9.975,
+              -1.44
+            ]
+          },
+          {
+            "name": "C25",
+            "xyz": [
+              30.621,
+              9.741,
+              -2.219
+            ]
+          },
+          {
+            "name": "C32",
+            "xyz": [
+              30.559,
+              10.621,
+              -3.465
+            ]
+          },
+          {
+            "name": "C36",
+            "xyz": [
+              29.883,
+              11.967,
+              -3.219
+            ]
+          },
+          {
+            "name": "C38",
+            "xyz": [
+              28.368,
+              11.841,
+              -3.105
+            ]
+          },
+          {
+            "name": "C37",
+            "xyz": [
+              30.246,
+              12.952,
+              -4.323
+            ]
+          },
+          {
+            "name": "N5",
+            "xyz": [
+              30.514,
+              8.35,
+              -2.609
+            ]
+          },
+          {
+            "name": "C17",
+            "xyz": [
+              29.382,
+              7.664,
+              -2.507
+            ]
+          },
+          {
+            "name": "N4",
+            "xyz": [
+              28.653,
+              7.726,
+              -1.393
+            ]
+          },
+          {
+            "name": "N1",
+            "xyz": [
+              28.984,
+              6.908,
+              -3.528
+            ]
+          },
+          {
+            "name": "N2",
+            "xyz": [
+              31.732,
+              10.524,
+              -0.233
+            ]
+          },
+          {
+            "name": "C28",
+            "xyz": [
+              32.747,
+              10.486,
+              0.808
+            ]
+          },
+          {
+            "name": "C14",
+            "xyz": [
+              32.695,
+              11.726,
+              1.675
+            ]
+          },
+          {
+            "name": "O44",
+            "xyz": [
+              31.65,
+              12.356,
+              1.74
+            ]
+          },
+          {
+            "name": "N6",
+            "xyz": [
+              33.802,
+              12.099,
+              2.336
+            ]
+          },
+          {
+            "name": "C22",
+            "xyz": [
+              33.844,
+              13.352,
+              3.099
+            ]
+          },
+          {
+            "name": "C15",
+            "xyz": [
+              34.167,
+              12.997,
+              4.552
+            ]
+          },
+          {
+            "name": "C19",
+            "xyz": [
+              35.497,
+              12.248,
+              4.622
+            ]
+          },
+          {
+            "name": "C27",
+            "xyz": [
+              35.377,
+              10.976,
+              3.783
+            ]
+          },
+          {
+            "name": "C29",
+            "xyz": [
+              35.041,
+              11.314,
+              2.33
+            ]
+          },
+          {
+            "name": "C23",
+            "xyz": [
+              35.903,
+              11.919,
+              6.04
+            ]
+          },
+          {
+            "name": "C11",
+            "xyz": [
+              35.261,
+              11.804,
+              7.129
+            ]
+          },
+          {
+            "name": "C13",
+            "xyz": [
+              36.02,
+              11.488,
+              8.102
+            ]
+          },
+          {
+            "name": "N7",
+            "xyz": [
+              37.234,
+              11.232,
+              7.619
+            ]
+          },
+          {
+            "name": "N3",
+            "xyz": [
+              37.157,
+              11.668,
+              6.395
+            ]
+          },
+          {
+            "name": "C34",
+            "xyz": [
+              38.383,
+              11.828,
+              5.623
+            ]
+          },
+          {
+            "name": "C24",
+            "xyz": [
+              35.784,
+              11.379,
+              9.585
+            ]
+          },
+          {
+            "name": "C10",
+            "xyz": [
+              36.753,
+              11.885,
+              10.452
+            ]
+          },
+          {
+            "name": "C21",
+            "xyz": [
+              34.64,
+              10.781,
+              10.11
+            ]
+          },
+          {
+            "name": "CL8",
+            "xyz": [
+              33.363,
+              10.11,
+              9.043
+            ]
+          },
+          {
+            "name": "C16",
+            "xyz": [
+              34.469,
+              10.699,
+              11.485
+            ]
+          },
+          {
+            "name": "CL9",
+            "xyz": [
+              32.991,
+              9.931,
+              12.157
+            ]
+          },
+          {
+            "name": "C30",
+            "xyz": [
+              35.432,
+              11.201,
+              12.349
+            ]
+          },
+          {
+            "name": "C33",
+            "xyz": [
+              36.58,
+              11.801,
+              11.831
+            ]
+          },
+          {
+            "name": "O43",
+            "xyz": [
+              35.231,
+              11.105,
+              13.704
+            ]
+          },
+          {
+            "name": "C35",
+            "xyz": [
+              36.29,
+              10.801,
+              14.613
+            ]
+          },
+          {
+            "name": "C18",
+            "xyz": [
+              36.356,
+              11.9,
+              15.646
+            ]
+          },
+          {
+            "name": "C39",
+            "xyz": [
+              36.762,
+              11.796,
+              16.838
+            ]
+          },
+          {
+            "name": "O42",
+            "xyz": [
+              35.95,
+              13.272,
+              15.455
+            ]
+          },
+          {
+            "name": "C31",
+            "xyz": [
+              35.868,
+              13.758,
+              16.807
+            ]
+          },
+          {
+            "name": "C12",
+            "xyz": [
+              36.386,
+              12.772,
+              17.561
+            ]
+          },
+          {
+            "name": "C20",
+            "xyz": [
+              35.322,
+              15.04,
+              17.249
+            ]
+          },
+          {
+            "name": "O40",
+            "xyz": [
+              34.61,
+              15.692,
+              16.454
+            ]
+          },
+          {
+            "name": "O41",
+            "xyz": [
+              35.577,
+              15.455,
+              18.402
+            ]
+          }
+        ]
+      },
+      "protein_only_calibration_input": {
+        "file": "1PY2_A-protein.pdb",
+        "sha256": "254db9b86d7bb3d7130a18545abf748181b18d4ce0ada6c9f48690ea7e7051a7",
+        "heavy_atom_count": 959
+      },
+      "contact_definition": "Protein chain A residues with at least one deposited protein heavy atom at Euclidean distance <= 5.0 angstrom from a deposited ligand heavy atom, in the same coordinate frame. No symmetry mates, other protein chains, waters, modeled missing atoms, or hydrogens.",
+      "cutoff_angstrom": 5.0,
+      "residue_ids": [
+        "A:34",
+        "A:35",
+        "A:38",
+        "A:39",
+        "A:41",
+        "A:42",
+        "A:43",
+        "A:44",
+        "A:45",
+        "A:62",
+        "A:65",
+        "A:69",
+        "A:72",
+        "A:73",
+        "A:111"
+      ],
+      "residues": [
+        {
+          "author_chain_id": "A",
+          "resseq": 34,
+          "icode": "",
+          "resname": "PRO",
+          "contact_atoms": [
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 214,
+              "minimum_ligand_distance_angstrom": 4.34182
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 215,
+              "minimum_ligand_distance_angstrom": 3.508219
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 216,
+              "minimum_ligand_distance_angstrom": 3.140389
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 217,
+              "minimum_ligand_distance_angstrom": 4.219486
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 35,
+          "icode": "",
+          "resname": "LYS",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 220,
+              "minimum_ligand_distance_angstrom": 3.871343
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 221,
+              "minimum_ligand_distance_angstrom": 3.970106
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 223,
+              "minimum_ligand_distance_angstrom": 4.242389
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 224,
+              "minimum_ligand_distance_angstrom": 4.511293
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 225,
+              "minimum_ligand_distance_angstrom": 3.884854
+            },
+            {
+              "atom_name": "CD",
+              "source_atom_serial": 226,
+              "minimum_ligand_distance_angstrom": 4.69617
+            },
+            {
+              "atom_name": "CE",
+              "source_atom_serial": 227,
+              "minimum_ligand_distance_angstrom": 4.11216
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 38,
+          "icode": "",
+          "resname": "ARG",
+          "contact_atoms": [
+            {
+              "atom_name": "C",
+              "source_atom_serial": 246,
+              "minimum_ligand_distance_angstrom": 4.553188
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 247,
+              "minimum_ligand_distance_angstrom": 4.180376
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 248,
+              "minimum_ligand_distance_angstrom": 4.321
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 249,
+              "minimum_ligand_distance_angstrom": 3.876707
+            },
+            {
+              "atom_name": "CD",
+              "source_atom_serial": 250,
+              "minimum_ligand_distance_angstrom": 3.83132
+            },
+            {
+              "atom_name": "NE",
+              "source_atom_serial": 251,
+              "minimum_ligand_distance_angstrom": 3.108626
+            },
+            {
+              "atom_name": "CZ",
+              "source_atom_serial": 252,
+              "minimum_ligand_distance_angstrom": 3.836658
+            },
+            {
+              "atom_name": "NH1",
+              "source_atom_serial": 253,
+              "minimum_ligand_distance_angstrom": 4.756745
+            },
+            {
+              "atom_name": "NH2",
+              "source_atom_serial": 254,
+              "minimum_ligand_distance_angstrom": 3.869548
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 39,
+          "icode": "",
+          "resname": "MET",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 255,
+              "minimum_ligand_distance_angstrom": 4.131442
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 256,
+              "minimum_ligand_distance_angstrom": 3.973412
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 257,
+              "minimum_ligand_distance_angstrom": 4.955454
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 258,
+              "minimum_ligand_distance_angstrom": 4.882334
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 259,
+              "minimum_ligand_distance_angstrom": 3.854204
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 260,
+              "minimum_ligand_distance_angstrom": 3.639738
+            },
+            {
+              "atom_name": "SD",
+              "source_atom_serial": 261,
+              "minimum_ligand_distance_angstrom": 4.713903
+            },
+            {
+              "atom_name": "CE",
+              "source_atom_serial": 262,
+              "minimum_ligand_distance_angstrom": 4.959814
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 41,
+          "icode": "",
+          "resname": "THR",
+          "contact_atoms": [
+            {
+              "atom_name": "C",
+              "source_atom_serial": 273,
+              "minimum_ligand_distance_angstrom": 4.215188
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 274,
+              "minimum_ligand_distance_angstrom": 3.491459
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 275,
+              "minimum_ligand_distance_angstrom": 4.519472
+            },
+            {
+              "atom_name": "OG1",
+              "source_atom_serial": 276,
+              "minimum_ligand_distance_angstrom": 3.912883
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 42,
+          "icode": "",
+          "resname": "PHE",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 278,
+              "minimum_ligand_distance_angstrom": 4.166325
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 279,
+              "minimum_ligand_distance_angstrom": 3.299858
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 280,
+              "minimum_ligand_distance_angstrom": 3.604974
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 281,
+              "minimum_ligand_distance_angstrom": 4.827844
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 282,
+              "minimum_ligand_distance_angstrom": 4.250471
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 283,
+              "minimum_ligand_distance_angstrom": 4.001577
+            },
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 284,
+              "minimum_ligand_distance_angstrom": 4.110312
+            },
+            {
+              "atom_name": "CD2",
+              "source_atom_serial": 285,
+              "minimum_ligand_distance_angstrom": 3.612073
+            },
+            {
+              "atom_name": "CE1",
+              "source_atom_serial": 286,
+              "minimum_ligand_distance_angstrom": 3.860276
+            },
+            {
+              "atom_name": "CE2",
+              "source_atom_serial": 287,
+              "minimum_ligand_distance_angstrom": 3.647758
+            },
+            {
+              "atom_name": "CZ",
+              "source_atom_serial": 288,
+              "minimum_ligand_distance_angstrom": 3.73764
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 43,
+          "icode": "",
+          "resname": "LYS",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 289,
+              "minimum_ligand_distance_angstrom": 2.941223
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 290,
+              "minimum_ligand_distance_angstrom": 4.005133
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 291,
+              "minimum_ligand_distance_angstrom": 3.942726
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 292,
+              "minimum_ligand_distance_angstrom": 2.942704
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 293,
+              "minimum_ligand_distance_angstrom": 4.079529
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 294,
+              "minimum_ligand_distance_angstrom": 4.155021
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 44,
+          "icode": "",
+          "resname": "PHE",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 298,
+              "minimum_ligand_distance_angstrom": 4.250967
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 299,
+              "minimum_ligand_distance_angstrom": 3.633774
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 300,
+              "minimum_ligand_distance_angstrom": 4.300691
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 302,
+              "minimum_ligand_distance_angstrom": 4.520302
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 303,
+              "minimum_ligand_distance_angstrom": 4.539536
+            },
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 304,
+              "minimum_ligand_distance_angstrom": 4.257552
+            },
+            {
+              "atom_name": "CE1",
+              "source_atom_serial": 306,
+              "minimum_ligand_distance_angstrom": 4.932334
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 45,
+          "icode": "",
+          "resname": "TYR",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 309,
+              "minimum_ligand_distance_angstrom": 4.03767
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 313,
+              "minimum_ligand_distance_angstrom": 4.83395
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 314,
+              "minimum_ligand_distance_angstrom": 4.514961
+            },
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 315,
+              "minimum_ligand_distance_angstrom": 4.537898
+            },
+            {
+              "atom_name": "CD2",
+              "source_atom_serial": 316,
+              "minimum_ligand_distance_angstrom": 3.406559
+            },
+            {
+              "atom_name": "CE1",
+              "source_atom_serial": 317,
+              "minimum_ligand_distance_angstrom": 4.135419
+            },
+            {
+              "atom_name": "CE2",
+              "source_atom_serial": 318,
+              "minimum_ligand_distance_angstrom": 3.702289
+            },
+            {
+              "atom_name": "CZ",
+              "source_atom_serial": 319,
+              "minimum_ligand_distance_angstrom": 3.694497
+            },
+            {
+              "atom_name": "OH",
+              "source_atom_serial": 320,
+              "minimum_ligand_distance_angstrom": 3.772075
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 62,
+          "icode": "",
+          "resname": "GLU",
+          "contact_atoms": [
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 456,
+              "minimum_ligand_distance_angstrom": 4.927162
+            },
+            {
+              "atom_name": "CD",
+              "source_atom_serial": 457,
+              "minimum_ligand_distance_angstrom": 3.456257
+            },
+            {
+              "atom_name": "OE1",
+              "source_atom_serial": 458,
+              "minimum_ligand_distance_angstrom": 2.815259
+            },
+            {
+              "atom_name": "OE2",
+              "source_atom_serial": 459,
+              "minimum_ligand_distance_angstrom": 2.813143
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 65,
+          "icode": "",
+          "resname": "PRO",
+          "contact_atoms": [
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 481,
+              "minimum_ligand_distance_angstrom": 3.64459
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 482,
+              "minimum_ligand_distance_angstrom": 3.828454
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 69,
+          "icode": "",
+          "resname": "VAL",
+          "contact_atoms": [
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 511,
+              "minimum_ligand_distance_angstrom": 4.815671
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 513,
+              "minimum_ligand_distance_angstrom": 4.417411
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 514,
+              "minimum_ligand_distance_angstrom": 4.87994
+            },
+            {
+              "atom_name": "CG2",
+              "source_atom_serial": 516,
+              "minimum_ligand_distance_angstrom": 3.805569
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 72,
+          "icode": "",
+          "resname": "LEU",
+          "contact_atoms": [
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 534,
+              "minimum_ligand_distance_angstrom": 4.771387
+            },
+            {
+              "atom_name": "C",
+              "source_atom_serial": 535,
+              "minimum_ligand_distance_angstrom": 4.181167
+            },
+            {
+              "atom_name": "O",
+              "source_atom_serial": 536,
+              "minimum_ligand_distance_angstrom": 3.61685
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 537,
+              "minimum_ligand_distance_angstrom": 3.786309
+            },
+            {
+              "atom_name": "CG",
+              "source_atom_serial": 538,
+              "minimum_ligand_distance_angstrom": 3.902433
+            },
+            {
+              "atom_name": "CD1",
+              "source_atom_serial": 539,
+              "minimum_ligand_distance_angstrom": 3.556715
+            },
+            {
+              "atom_name": "CD2",
+              "source_atom_serial": 540,
+              "minimum_ligand_distance_angstrom": 3.423279
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 73,
+          "icode": "",
+          "resname": "ALA",
+          "contact_atoms": [
+            {
+              "atom_name": "N",
+              "source_atom_serial": 541,
+              "minimum_ligand_distance_angstrom": 4.283019
+            },
+            {
+              "atom_name": "CA",
+              "source_atom_serial": 542,
+              "minimum_ligand_distance_angstrom": 3.932339
+            },
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 545,
+              "minimum_ligand_distance_angstrom": 3.81915
+            }
+          ]
+        },
+        {
+          "author_chain_id": "A",
+          "resseq": 111,
+          "icode": "",
+          "resname": "THR",
+          "contact_atoms": [
+            {
+              "atom_name": "CB",
+              "source_atom_serial": 785,
+              "minimum_ligand_distance_angstrom": 4.55859
+            },
+            {
+              "atom_name": "OG1",
+              "source_atom_serial": 786,
+              "minimum_ligand_distance_angstrom": 4.976536
+            },
+            {
+              "atom_name": "CG2",
+              "source_atom_serial": 787,
+              "minimum_ligand_distance_angstrom": 3.785213
+            }
+          ]
+        }
+      ],
+      "calibration_status": "reference_geometry_only_fpocket_not_run",
+      "intended_gate": "Run pinned fpocket on the ligand-removed chain-A structure. Compare actual pocket-lining residue identities and alpha-sphere coordinates with this reference. Record measured overlap and ligand proximity. Threshold selection and pass/fail require scientific review; this JSON is not an fpocket output or evidence of detection success.",
+      "limitations": [
+        "117 of132 deposited residues are modeled in chain A; internal gaps and partial ARG81 side chain remain.",
+        "Only deposited atoms are counted, so absent side-chain atoms can omit possible contacts. Chain-A holo geometry is a static reference, not simulation-ready input."
+      ]
+    }
+  ]
+}

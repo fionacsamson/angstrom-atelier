@@ -1,0 +1,333 @@
+{
+  "generatedAt": "2026-09-11T02:13:11.841904+00:00",
+  "scope": "Interim account-backed observations; no nine-replica campaign results yet",
+  "budget": {
+    "pilotCapUsd": 50,
+    "computeCapUsd": 40,
+    "calibrationCapUsd": 5,
+    "otherServicesReserveUsd": 5,
+    "marginUsd": 5,
+    "committedUsd": 1.416668,
+    "settledUsd": 0.791668,
+    "availableUsd": 38.583332,
+    "calibrationCommittedUsd": 1.416668,
+    "calibrationAvailableUsd": 3.583332
+  },
+  "runs": [
+    {
+      "runId": "4716e224-ab97-4537-b1b1-b70443bb5677",
+      "targetId": "3DMV",
+      "phase": "calibration",
+      "workerPhase": "prepare",
+      "profile": null,
+      "seed": 42,
+      "status": "running",
+      "firstFrameLatencySeconds": null,
+      "frameCount": 0,
+      "worker": {
+        "phase": "prepare",
+        "runId": "4716e224-ab97-4537-b1b1-b70443bb5677",
+        "segmentId": "a35a66fb-4128-4ad6-83c7-e99121929912",
+        "status": "running"
+      }
+    },
+    {
+      "runId": "0ba8f2e0-205e-47ba-b28d-82a621e5bf01",
+      "targetId": "1UBQ",
+      "phase": "calibration",
+      "workerPhase": "production",
+      "profile": "baseline",
+      "seed": 42,
+      "status": "completed",
+      "firstFrameLatencySeconds": 34.548057,
+      "frameCount": 1,
+      "worker": {
+        "runId": "0ba8f2e0-205e-47ba-b28d-82a621e5bf01",
+        "segmentId": "59f5f87f-b44b-4af1-840d-dcb6a4261297",
+        "status": "completed",
+        "restartKind": "portable-state",
+        "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "startedTimePs": 0.0,
+        "segments": [
+          "59f5f87f-b44b-4af1-840d-dcb6a4261297"
+        ],
+        "simulationSeconds": 16.215912084,
+        "streamingSeconds": 0.008767750000000518,
+        "frames": 1,
+        "runtime": {
+          "software": {
+            "python": "3.13.0",
+            "machine": "x86_64",
+            "OpenMM": "8.6.0",
+            "pdbfixer": "1.12.0",
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "modal": "1.5.5",
+            "cudaPackages": {
+              "OpenMM-CUDA-12": "8.6.0",
+              "nvidia-cuda-cupti-cu12": "12.9.79",
+              "nvidia-cuda-nvcc-cu12": "12.9.86",
+              "nvidia-cuda-nvrtc-cu12": "12.9.86",
+              "nvidia-cuda-runtime-cu12": "12.9.79",
+              "nvidia-cufft-cu12": "11.4.1.4",
+              "nvidia-nvjitlink-cu12": "12.9.86"
+            }
+          },
+          "hardware": {
+            "openmmPlatform": "CUDA",
+            "machine": "x86_64",
+            "operatingSystem": "Linux",
+            "processor": "x86_64",
+            "platformProperties": {
+              "DeviceIndex": "0",
+              "DeviceName": "NVIDIA L4",
+              "UseBlockingSync": "false",
+              "Precision": "mixed",
+              "UseCpuPme": "false",
+              "CudaCompiler": "",
+              "TempDirectory": "/tmp",
+              "CudaHostCompiler": "",
+              "DisablePmeStream": "false",
+              "DeterministicForces": "true"
+            },
+            "gpus": [
+              {
+                "index": "0",
+                "model": "NVIDIA L4",
+                "driverVersion": "580.95.05",
+                "uuid": "GPU-3e52c197-8933-a9f6-ff46-d06fa5a43d25"
+              }
+            ],
+            "gpuQueryStatus": "observed"
+          }
+        },
+        "segmentProvenancePath": "runs/0ba8f2e0-205e-47ba-b28d-82a621e5bf01/segments/59f5f87f-b44b-4af1-840d-dcb6a4261297.json",
+        "provenanceId": "0d92f168d22c504bfebefd105b8e79282612d765928d1c9452a215eb60531c22",
+        "checkpointPath": "runs/0ba8f2e0-205e-47ba-b28d-82a621e5bf01/checkpoints/checkpoint-59f5f87f-b44b-4af1-840d-dcb6a4261297-000000050000-79885dd846558843.chk",
+        "checkpointSha256": "79885dd846558843922e2cf236fb6ca8eeb4d68c9392a35fb8c102236e7b0e6f",
+        "portableStatePath": "runs/0ba8f2e0-205e-47ba-b28d-82a621e5bf01/checkpoints/state-59f5f87f-b44b-4af1-840d-dcb6a4261297-000000050000-5e4de200db5f8f9a.xml",
+        "portableStateSha256": "5e4de200db5f8f9aa9ddb574cc4396e206c39cdd7581abb14403575860ea5b91",
+        "nextSeq": 1,
+        "durationPs": 99.99999999994834,
+        "diagnostics": {
+          "timePs": 99.99999999994834,
+          "potentialEnergyKjMol": -234417.09592483507,
+          "temperatureK": 297.4940461064925,
+          "volumeNm3": 171.83271507321479,
+          "maxProteinBondAngstrom": 1.8485375341525472,
+          "minProteinBondAngstrom": 1.158056255134216
+        },
+        "productionWallSeconds": 18.920953648,
+        "nsPerDay": 456.63660303447807,
+        "integrationNsPerDay": 532.8099927552331,
+        "throughputWindow": "Production frames through final coordinate/checkpoint commit and diagnostics; excludes system setup and final status write",
+        "computeSeconds": 28.922970294952393,
+        "costUsd": 0.010042699012491437,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "finishedAt": "2026-09-11T02:10:33.403116+00:00"
+      }
+    },
+    {
+      "runId": "7b9ed408-339a-43ea-82fb-3fff8f27978d",
+      "targetId": "1UBQ",
+      "phase": "calibration",
+      "workerPhase": "production",
+      "profile": "streaming",
+      "seed": 42,
+      "status": "completed",
+      "firstFrameLatencySeconds": 27.887558,
+      "frameCount": 201,
+      "worker": {
+        "runId": "7b9ed408-339a-43ea-82fb-3fff8f27978d",
+        "segmentId": "1200868b-f63c-4a64-af56-06b09cb455b2",
+        "status": "completed",
+        "restartKind": "portable-state",
+        "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "startedTimePs": 0.0,
+        "segments": [
+          "1200868b-f63c-4a64-af56-06b09cb455b2"
+        ],
+        "simulationSeconds": 15.634876009999982,
+        "streamingSeconds": 8.946119222000029,
+        "frames": 201,
+        "runtime": {
+          "software": {
+            "python": "3.13.0",
+            "machine": "x86_64",
+            "OpenMM": "8.6.0",
+            "pdbfixer": "1.12.0",
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "modal": "1.5.5",
+            "cudaPackages": {
+              "OpenMM-CUDA-12": "8.6.0",
+              "nvidia-cuda-cupti-cu12": "12.9.79",
+              "nvidia-cuda-nvcc-cu12": "12.9.86",
+              "nvidia-cuda-nvrtc-cu12": "12.9.86",
+              "nvidia-cuda-runtime-cu12": "12.9.79",
+              "nvidia-cufft-cu12": "11.4.1.4",
+              "nvidia-nvjitlink-cu12": "12.9.86"
+            }
+          },
+          "hardware": {
+            "openmmPlatform": "CUDA",
+            "machine": "x86_64",
+            "operatingSystem": "Linux",
+            "processor": "x86_64",
+            "platformProperties": {
+              "DeviceIndex": "0",
+              "DeviceName": "NVIDIA L4",
+              "UseBlockingSync": "false",
+              "Precision": "mixed",
+              "UseCpuPme": "false",
+              "CudaCompiler": "",
+              "TempDirectory": "/tmp",
+              "CudaHostCompiler": "",
+              "DisablePmeStream": "false",
+              "DeterministicForces": "true"
+            },
+            "gpus": [
+              {
+                "index": "0",
+                "model": "NVIDIA L4",
+                "driverVersion": "580.95.05",
+                "uuid": "GPU-7919a476-1c6c-1156-9a4e-a6c10c171abe"
+              }
+            ],
+            "gpuQueryStatus": "observed"
+          }
+        },
+        "segmentProvenancePath": "runs/7b9ed408-339a-43ea-82fb-3fff8f27978d/segments/1200868b-f63c-4a64-af56-06b09cb455b2.json",
+        "provenanceId": "25f584896837a4d8b2bfff43a308d6ec2cdbdcd3d30581b83d48090fc1b70b4d",
+        "checkpointPath": "runs/7b9ed408-339a-43ea-82fb-3fff8f27978d/checkpoints/checkpoint-1200868b-f63c-4a64-af56-06b09cb455b2-000000050000-79885dd846558843.chk",
+        "checkpointSha256": "79885dd846558843922e2cf236fb6ca8eeb4d68c9392a35fb8c102236e7b0e6f",
+        "portableStatePath": "runs/7b9ed408-339a-43ea-82fb-3fff8f27978d/checkpoints/state-1200868b-f63c-4a64-af56-06b09cb455b2-000000050000-5e4de200db5f8f9a.xml",
+        "portableStateSha256": "5e4de200db5f8f9aa9ddb574cc4396e206c39cdd7581abb14403575860ea5b91",
+        "nextSeq": 201,
+        "durationPs": 99.99999999994834,
+        "diagnostics": {
+          "timePs": 99.99999999994834,
+          "potentialEnergyKjMol": -234417.0959248353,
+          "temperatureK": 297.4940461064925,
+          "volumeNm3": 171.83271507321479,
+          "maxProteinBondAngstrom": 1.8485375341525472,
+          "minProteinBondAngstrom": 1.158056255134216
+        },
+        "productionWallSeconds": 31.886671613999997,
+        "nsPerDay": 270.9596067154937,
+        "integrationNsPerDay": 552.6107143075161,
+        "throughputWindow": "Production frames through final coordinate/checkpoint commit and diagnostics; excludes system setup and final status write",
+        "computeSeconds": 44.99650979042053,
+        "costUsd": 0.015623788783947627,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "finishedAt": "2026-09-11T02:08:06.392623+00:00"
+      }
+    },
+    {
+      "runId": "2f36009c-aa9f-4f9b-be1c-32476ca7662a",
+      "targetId": "1PY2",
+      "phase": "calibration",
+      "workerPhase": "calibrate",
+      "profile": null,
+      "seed": 42,
+      "status": "pending_review",
+      "firstFrameLatencySeconds": null,
+      "frameCount": 0,
+      "worker": {
+        "status": "pending_review",
+        "path": "calibrations/35081e4d9b21fac07ae6d8088acfb92222d9a9f9ad98a6bdd3bd34726674fae0/1PY2-6ca18ef1eadc9e5acf05fac0e256fba528bef6d0edb6724058b85a46c601dd5b.json",
+        "referenceInputProvenance": {
+          "referenceId": "1PY2",
+          "expectedSha256": "6ca18ef1eadc9e5acf05fac0e256fba528bef6d0edb6724058b85a46c601dd5b",
+          "referenceResidues": [
+            "A:111:",
+            "A:34:",
+            "A:35:",
+            "A:38:",
+            "A:39:",
+            "A:41:",
+            "A:42:",
+            "A:43:",
+            "A:44:",
+            "A:45:",
+            "A:62:",
+            "A:65:",
+            "A:69:",
+            "A:72:",
+            "A:73:"
+          ],
+          "sourceDepositionSha256": "e7cac936fc8a3d96055e3ad0a14c035f22cc9cb8fd4b24b9119645397ceab255",
+          "ligandIdentity": [
+            "FRH",
+            "A",
+            "201"
+          ],
+          "referenceResidueCutoffAngstrom": 5.0
+        }
+      }
+    },
+    {
+      "runId": "334c8598-001e-4233-9a63-28b46259d830",
+      "targetId": "3DMX",
+      "phase": "calibration",
+      "workerPhase": "calibrate",
+      "profile": null,
+      "seed": 42,
+      "status": "pending_review",
+      "firstFrameLatencySeconds": null,
+      "frameCount": 0,
+      "worker": {
+        "status": "pending_review",
+        "path": "calibrations/35081e4d9b21fac07ae6d8088acfb92222d9a9f9ad98a6bdd3bd34726674fae0/3DMX-637a1108ff07940f722a84edde0fbb088fafc5ab694e60b6e16cc822df5fc451.json",
+        "referenceInputProvenance": {
+          "referenceId": "3DMX",
+          "expectedSha256": "637a1108ff07940f722a84edde0fbb088fafc5ab694e60b6e16cc822df5fc451",
+          "referenceResidues": [
+            "A:102:",
+            "A:103:",
+            "A:111:",
+            "A:118:",
+            "A:121:",
+            "A:153:",
+            "A:78:",
+            "A:84:",
+            "A:87:",
+            "A:88:",
+            "A:91:",
+            "A:99:"
+          ],
+          "sourceDepositionSha256": "54a55df24a534122d0c80a99eb622c441648a5c02ee92559e9116e536474dcd2",
+          "ligandIdentity": [
+            "BNZ",
+            "A",
+            "900"
+          ],
+          "referenceResidueCutoffAngstrom": 5.0
+        }
+      }
+    },
+    {
+      "runId": "10eca7eb-693a-445b-835c-386617094ae1",
+      "targetId": "1UBQ",
+      "phase": "calibration",
+      "workerPhase": "prepare",
+      "profile": null,
+      "seed": 42,
+      "status": "pending_review",
+      "firstFrameLatencySeconds": null,
+      "frameCount": 0,
+      "worker": {
+        "runId": "10eca7eb-693a-445b-835c-386617094ae1",
+        "segmentId": "af812f48-c3ae-4df6-89c1-9fa95c4d7e32",
+        "status": "pending_review",
+        "phase": "prepare",
+        "preparationPath": "preparations/1UBQ/4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "computeSeconds": 314.33430671691895,
+        "costUsd": 0.10914385683006711,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "finishedAt": "2026-09-11T02:03:58.779741+00:00"
+      }
+    }
+  ]
+}

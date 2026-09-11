@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local CPU engineering smoke; not the three-replica cloud feasibility campaign",
+  "platform": "OpenMM CPU, Apple arm64, Python 3.13",
+  "software": {"OpenMM": "8.6.0", "pdbfixer": "1.12.0", "numpy": "2.5.3"},
+  "preparation": [
+    {"pdbId": "1UBQ", "heavyAtomPreparationAndSolvationSeconds": 1.7504, "proteinResidues": 76, "solvatedAtoms": 17183},
+    {"pdbId": "3DMV", "heavyAtomPreparationAndSolvationSeconds": 3.6476, "proteinResidues": 164, "solvatedAtoms": 35105},
+    {"pdbId": "1M47", "heavyAtomPreparationAndSolvationSeconds": 6.3082, "proteinResidues": 133, "solvatedAtoms": 50677,
+     "reconstructedResidues": [1,2,3,4,5,75,76,99,100,101,102], "sideChainRepair": "ARG81", "terminalAtomRepair": "THR133 OXT", "disulfide": [58,105]}
+  ],
+  "shortStepSanity": {
+    "pdbId": "1UBQ", "durationPs": 0.04, "potentialEnergyKjMol": -228966.7124,
+    "instantaneousTemperatureK": 235.0430, "volumeNm3": 182.8949,
+    "maxProteinBondAngstrom": 1.8069,
+    "interpretation": "Finite post-minimization CPU step sanity only; not equilibrated, and temperature is not an acceptance result."
+  },
+  "boundedPreparation": {
+    "deadlineSeconds": 4, "elapsedSeconds": 4.7485, "completed": false,
+    "stageSteps": 0, "binaryCheckpointSaved": true, "portableStateSaved": true,
+    "resumeVerified": true,
+    "interpretation": "Interrupted minimization resumes as unfinished minimization; no skipped equilibration stages."
+  },
+  "cloudCampaign": {"status": "not_run", "freshGPUFrames": 0, "fpocketReferenceCalibration": "not_run", "reason": "Modal credentials and a verified workspace budget are required."}
+}
