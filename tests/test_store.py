@@ -1,5 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
+import sqlite3
 
 import numpy as np
 import pytest
@@ -99,3 +101,96 @@ def test_delayed_analysis_requires_exact_frame_and_is_immutable(tmp_path):
     assert store.get_frame(run_id, 0)["pockets"] == [{"id": 4}]
     with pytest.raises(ValueError, match="immutable"):
         store.set_analysis(run_id, 0, {"pockets": [{"id": 99}]})
+
+
+def test_artifact_arrival_migration_preserves_unknown_history(tmp_path, monkeypatch):
+    data = b"old artifact"
+    with sqlite3.connect(tmp_path / "atelier.sqlite3") as db:
+        db.execute("CREATE TABLE artifacts (run_id TEXT NOT NULL,remote_path TEXT NOT NULL,local_path TEXT NOT NULL,sha256 TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(run_id,remote_path))")
+        db.execute("INSERT INTO artifacts VALUES(?,?,?,?,?)", ("old-run", "old.bin", "artifacts/old", hashlib.sha256(data).hexdigest(), "chunk"))
+    store = Store(tmp_path)
+    monkeypatch.setattr("backend.store.time.time", lambda: 1234.0)
+    store.save_artifact("old-run", "old.bin", data)
+    store.save_artifact("old-run", "new.bin", b"new artifact")
+    # Repeated initialization is safe and never invents historical arrivals.
+    store = Store(tmp_path)
+    with store.connect() as db:
+        arrivals = {row["remote_path"]: row["received_at"] for row in db.execute("SELECT remote_path,received_at FROM artifacts")}
+    assert arrivals == {"old.bin": None, "new.bin": 1234.0}
+
+
+def test_duplicate_artifact_arrival_keeps_first_timestamp(tmp_path, monkeypatch):
+    store, run_id = make_store(tmp_path)
+    monkeypatch.setattr("backend.store.time.time", lambda: 100.25)
+    original = store.save_artifact(run_id, "chunk.bin", b"coordinates")
+    monkeypatch.setattr("backend.store.time.time", lambda: 999.0)
+    assert Store(tmp_path).save_artifact(run_id, "chunk.bin", b"coordinates") == original
+    with store.connect() as db:
+        assert db.execute("SELECT received_at FROM artifacts WHERE run_id=? AND remote_path=?", (run_id, "chunk.bin")).fetchone()["received_at"] == 100.25
+
+
+def _chunk_with_arrival(store, run_id, sequences, arrival, monkeypatch):
+    metadata = []
+    coordinates = []
+    for seq in sequences:
+        item = frame(seq)
+        xyz = item.pop("xyz")
+        xyz[0][0] += seq  # Distinct chunks have distinct content-addressed paths.
+        item.pop("pockets")
+        metadata.append(item)
+        coordinates.append(xyz)
+    monkeypatch.setattr("backend.store.time.time", lambda: arrival)
+    path = store.save_artifact(run_id, f"runs/{run_id}/chunks/{sequences[0]:06d}.bin", np.asarray(coordinates, dtype="<f4").tobytes())
+    store.index_frames(run_id, path, metadata, 2)
+    return path
+
+
+def _analysis_with_arrival(store, run_id, seq, arrival, monkeypatch, canonical=True):
+    result = {"frameSeq": seq, "pockets": [], "analysisStatus": "complete"}
+    store.set_analysis(run_id, seq, result)
+    monkeypatch.setattr("backend.store.time.time", lambda: arrival)
+    path = f"runs/{run_id}/analysis/{seq:09d}.json" if canonical else f"unrelated/{seq}.json"
+    store.save_artifact(run_id, path, json.dumps(result).encode(), kind="analysis")
+
+
+def test_local_analysis_lags_use_each_frames_chunk_and_sequence_order(tmp_path, monkeypatch):
+    store, run_id = make_store(tmp_path)
+    _chunk_with_arrival(store, run_id, [20, 21], 100.0, monkeypatch)
+    _chunk_with_arrival(store, run_id, [0, 1], 110.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 20, 104.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 1, 112.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 0, 115.0, monkeypatch)
+    assert store.local_analysis_lags(run_id) == [5.0, 2.0, 4.0]
+    assert store.local_analysis_lags("different-run") == []
+    # A replayed artifact cannot replace the first measured arrival.
+    _analysis_with_arrival(store, run_id, 20, 500.0, monkeypatch)
+    assert Store(tmp_path).local_analysis_lags(run_id) == [5.0, 2.0, 4.0]
+
+
+def test_local_lags_exclude_unknown_noncanonical_and_reversed_clocks(tmp_path, monkeypatch):
+    store, run_id = make_store(tmp_path)
+    for seq in range(5):
+        _chunk_with_arrival(store, run_id, [seq], 100.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 0, 101.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 1, 102.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 2, 103.0, monkeypatch, canonical=False)
+    _analysis_with_arrival(store, run_id, 3, 99.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 4, 100.0, monkeypatch)
+    with store.connect() as db:
+        db.execute("UPDATE artifacts SET received_at=NULL WHERE remote_path=?", (f"runs/{run_id}/chunks/000000.bin",))
+        db.execute("UPDATE artifacts SET received_at=NULL WHERE remote_path=?", (f"runs/{run_id}/analysis/000000001.json",))
+    assert store.local_analysis_lags(run_id) == [0.0]
+
+
+def test_reused_coordinate_content_does_not_duplicate_lag_observations(tmp_path, monkeypatch):
+    store, run_id = make_store(tmp_path)
+    coordinates = _chunk_with_arrival(store, run_id, [0, 1], 100.0, monkeypatch)
+    monkeypatch.setattr("backend.store.time.time", lambda: 102.0)
+    duplicate_path = f"runs/{run_id}/chunks/duplicate.bin"
+    assert store.save_artifact(run_id, duplicate_path, coordinates.read_bytes()) == coordinates
+    _analysis_with_arrival(store, run_id, 0, 105.0, monkeypatch)
+    _analysis_with_arrival(store, run_id, 1, 107.0, monkeypatch)
+    assert store.local_analysis_lags(run_id) == [5.0, 7.0]
+    with store.connect() as db:
+        db.execute("UPDATE artifacts SET received_at=NULL WHERE run_id=? AND remote_path=?", (run_id, duplicate_path))
+    assert store.local_analysis_lags(run_id) == []

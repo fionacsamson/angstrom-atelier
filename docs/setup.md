@@ -84,3 +84,17 @@ For an uncertain launch or a disconnected CLI, use `recover RUN_ID`. Inspect the
 An export ZIP contains `protein.pdb`, `coordinates.f32`, `frame.json`, `topology.json`, `pocket.json`, `residue-mapping.csv`, `provenance.json`, and `design-brief.md`. The PDB uses its standard three-decimal formatting; the Float32 file preserves the stored coordinates byte-for-byte. Residue identities include chain and insertion code. Pocket geometry belongs to the selected analyzed frame, with detector settings and repaired-region flags.
 
 The default brief requests small-molecule/fragment exploration. Protein-binder intent is available for accessible surface sites. The package contains no generated compounds, docked poses, binder predictions, or affinity claims.
+
+## Full bounded campaign and final report
+
+To run the approved nine-replica schedule and all permitted extensions in one local process:
+
+```sh
+.venv/bin/python scripts/run-pilot.py --publish-report
+```
+
+This uses the existing `.atelier` budget ledger and approved preparations. It may run for many hours. Each GPU invocation still has a 30-minute maximum; the coordinator starts explicit continuations and stops at the cumulative allowance, unresolved work, or its invocation limit. Keep the Mac and network available for the local coordinator. On macOS, prefix the command with `caffeinate -i` to prevent idle sleep while it runs. Ctrl-C requests graceful cleanup through the CLI.
+
+Progress snapshots are written to `.atelier/reports/campaign.md` and `.json` after each segment and analysis catch-up. Detailed logs are under `.atelier/logs/`. On exit, the runner writes `docs/validation/campaign-report.md` and `.json`, explicitly marking complete, stopped, interrupted, or failed execution. A budget-limited partial allocation is not labeled as all replicas reaching 50 ns.
+
+The optional `--publish-report` flag commits only those two generated reports and pushes them to `fionacsamson/angstrom-atelier` on `main`. It refuses publication if the branch, repository destination, starting commit, or report ownership changed while the campaign ran. Unrelated staged work is preserved. Omit the flag to retain the measured report locally. The current [campaign snapshot](validation/campaign-report.md) and [engineering feasibility report](feasibility-report.md) serve different purposes: execution progress and interpreted calibration evidence.

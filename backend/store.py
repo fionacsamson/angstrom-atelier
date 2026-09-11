@@ -51,7 +51,8 @@ class Store:
                     reserved INTEGER NOT NULL, actual INTEGER, settled REAL);
                 CREATE TABLE IF NOT EXISTS artifacts (
                     run_id TEXT NOT NULL, remote_path TEXT NOT NULL, local_path TEXT NOT NULL,
-                    sha256 TEXT NOT NULL, kind TEXT NOT NULL, PRIMARY KEY(run_id,remote_path));
+                    sha256 TEXT NOT NULL, kind TEXT NOT NULL, received_at REAL,
+                    PRIMARY KEY(run_id,remote_path));
                 CREATE TABLE IF NOT EXISTS frames (
                     run_id TEXT NOT NULL, seq INTEGER NOT NULL, segment_id TEXT NOT NULL,
                     path TEXT NOT NULL, offset INTEGER NOT NULL, atom_count INTEGER NOT NULL,
@@ -61,6 +62,11 @@ class Store:
                     run_id TEXT NOT NULL, manifest_path TEXT NOT NULL, call_id TEXT,
                     status TEXT NOT NULL DEFAULT 'pending', PRIMARY KEY(run_id,manifest_path));
             """)
+            # Serialize schema upgrades across the API and CLI. Historical
+            # arrival times cannot be reconstructed from a file's modification time.
+            db.execute("BEGIN IMMEDIATE")
+            if "received_at" not in {row["name"] for row in db.execute("PRAGMA table_info(artifacts)")}:
+                db.execute("ALTER TABLE artifacts ADD COLUMN received_at REAL")
 
     @contextmanager
     def connect(self):
@@ -233,12 +239,46 @@ class Store:
         temp.replace(path)
         relative = str(path.relative_to(self.root))
         with self.connect() as db:
-            db.execute("INSERT OR IGNORE INTO artifacts VALUES(?,?,?,?,?)", (run_id, remote_path, relative, digest, kind))
+            db.execute("INSERT OR IGNORE INTO artifacts(run_id,remote_path,local_path,sha256,kind,received_at) VALUES(?,?,?,?,?,?)",
+                       (run_id, remote_path, relative, digest, kind, time.time()))
         return path
 
     def has_artifact(self, run_id, remote_path):
         with self.connect() as db:
             return db.execute("SELECT 1 FROM artifacts WHERE run_id=? AND remote_path=?", (run_id, remote_path)).fetchone() is not None
+
+    def local_analysis_lags(self, run_id: str) -> list[float]:
+        """Measured analysis availability minus coordinate availability, in seconds.
+
+        Both timestamps are first local artifact arrivals; neither is a provider
+        commit acknowledgment or the start of fpocket execution. Results follow
+        frame sequence, with one observation per accepted analysis. An identical
+        coordinate file can have multiple remote paths; use its earliest known
+        arrival without multiplying frame observations. If any such path predates
+        timestamp collection, its first arrival is unknown. Exclude those cases,
+        absent analyses, and negative wall-clock differences rather than inventing
+        a zero latency. The historical fixture has no canonical analysis artifacts.
+        """
+        with self.connect() as db:
+            rows = db.execute("""
+                SELECT frame.seq, analysis.received_at - coordinates.received_at AS lag_seconds
+                FROM frames AS frame
+                JOIN (
+                    SELECT run_id, local_path,
+                           CASE WHEN COUNT(*) = COUNT(received_at) THEN MIN(received_at) END AS received_at
+                    FROM artifacts
+                    WHERE run_id=? AND kind='chunk'
+                    GROUP BY run_id, local_path
+                ) AS coordinates ON coordinates.run_id=frame.run_id AND coordinates.local_path=frame.path
+                JOIN artifacts AS analysis ON analysis.run_id=frame.run_id
+                    AND analysis.remote_path=printf('runs/%s/analysis/%09d.json', frame.run_id, frame.seq)
+                    AND analysis.kind='analysis'
+                WHERE frame.run_id=? AND frame.analysis IS NOT NULL
+                    AND coordinates.received_at IS NOT NULL AND analysis.received_at IS NOT NULL
+                    AND analysis.received_at >= coordinates.received_at
+                ORDER BY frame.seq
+            """, (run_id, run_id)).fetchall()
+        return [float(row["lag_seconds"]) for row in rows]
 
     def index_frames(self, run_id: str, path: Path, frame_metadata: list[dict], atom_count: int):
         run = self.get_run(run_id)

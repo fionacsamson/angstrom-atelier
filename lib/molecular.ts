@@ -46,6 +46,27 @@ export function structureFromPdb(text: string, pdbId: string): Trajectory {
 export function canInterpolate(a: Frame, b: Frame): boolean {
   return a.xyz.length === b.xyz.length && a.runId === b.runId && a.segmentId === b.segmentId && b.seq === a.seq + 1 && b.timePs > a.timePs;
 }
+function hasCompletedMeasurement(frame: Frame): boolean {
+  return frame.analysisStatus === 'complete' || (frame.analysisStatus === 'heuristic' && !!frame.runId?.startsWith('fixture-'));
+}
+/** Hold stored geometry only within its own trajectory segment and never from the future. */
+export function latestAnalysisFrame(frames: Frame[], current?: Frame): Frame | undefined {
+  if (!current?.runId || !current.segmentId) return undefined;
+  let latest: Frame | undefined;
+  for (const candidate of frames) {
+    if (candidate.runId !== current.runId || candidate.segmentId !== current.segmentId ||
+        candidate.seq > current.seq || candidate.timePs > current.timePs || !hasCompletedMeasurement(candidate)) continue;
+    if (!latest || candidate.seq > latest.seq) latest = candidate;
+  }
+  // A successful zero-pocket sample deliberately replaces older pocket geometry.
+  return latest;
+}
+/** A site click and its export share this exact measured source, not the playback position. */
+export function exactSiteSelection(measurementFrame: Frame | undefined, pocketId: number) {
+  if (!measurementFrame || !hasCompletedMeasurement(measurementFrame)) return undefined;
+  const pocket = measurementFrame.pockets.find(candidate => candidate.id === pocketId);
+  return pocket ? { frame: measurementFrame, pocket, frameSeq: measurementFrame.seq, pocketId: pocket.id } : undefined;
+}
 export function mergeFrames(current: Frame[], incoming: Frame[], maxFrames = 600): Frame[] {
   const map = new Map(current.map(f => [f.seq, f]));
   for (const f of incoming) map.set(f.seq, f);

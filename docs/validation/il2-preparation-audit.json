@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "auditAt": "2026-09-11T02:47:18.632806+00:00",
+  "pdbId": "1M47",
+  "preparationHash": "ab181d7bc79b6a7693cf96a5d29a87a710058793ddf6c2cb5dc7759d3a6f81d7",
+  "fullPreparationSha256": "6dc45538bf8cfb8f529c1ac708bed57c630fe82310a7749096acf32f5652bfac",
+  "recordedReviewSha256": "8f75e8c3ce970ba6a988fc2a29f367515e032ba812ac8aec7614e4579b2d8d7f",
+  "identityHashVerified": true,
+  "initialPositionsHashVerified": true,
+  "completeMatureSequenceAndResidueIdsVerified": true,
+  "sourceCoordinateResidueCount": 122,
+  "caCount": 133,
+  "heavyAtomCount": 1081,
+  "solvatedAtomCount": 45462,
+  "completedSchedulePs": 1599.9999999759889,
+  "diagnosticSampleCount": 160,
+  "reconstructedResidues": [
+    "A:1:",
+    "A:2:",
+    "A:3:",
+    "A:4:",
+    "A:5:",
+    "A:75:",
+    "A:76:",
+    "A:99:",
+    "A:100:",
+    "A:101:",
+    "A:102:"
+  ],
+  "preparationSensitiveResidues": [
+    "A:100:",
+    "A:101:",
+    "A:102:",
+    "A:133:",
+    "A:1:",
+    "A:2:",
+    "A:3:",
+    "A:4:",
+    "A:5:",
+    "A:75:",
+    "A:76:",
+    "A:81:",
+    "A:99:"
+  ],
+  "sensitivityFlagsMatchTopology": true,
+  "repairedAtoms": [
+    {
+      "atoms": [
+        "CG",
+        "CD",
+        "NE",
+        "CZ",
+        "NH1",
+        "NH2"
+      ],
+      "residue": "A:81:"
+    },
+    {
+      "atoms": [
+        "OXT"
+      ],
+      "residue": "A:133:"
+    }
+  ],
+  "removedSulfates": [
+    [
+      "A",
+      "134",
+      "",
+      "SO4"
+    ],
+    [
+      "A",
+      "135",
+      "",
+      "SO4"
+    ]
+  ],
+  "disulfide": {
+    "residues": [
+      "A:58:",
+      "A:105:"
+    ],
+    "bondVerified": true,
+    "protonationVariants": [
+      "CYX",
+      "CYX"
+    ],
+    "finalDistanceAngstrom": 2.030895941900679,
+    "Cys125Unpaired": true
+  },
+  "temperatureFinal500psMeanK": 300.29543850450193,
+  "unrestrainedVolumeDriftFraction": 8.85843404426942e-05,
+  "minimumProteinBondAcrossDiagnosticsAngstrom": 1.121730265915809,
+  "maximumProteinBondAcrossDiagnosticsAngstrom": 2.121912461695498,
+  "finalReferenceBondRangeAngstrom": [
+    1.1634407686650117,
+    2.030895941900679
+  ],
+  "stageSummaries": {
+    "restrained-nvt": {
+      "sampleCount": 10,
+      "temperatureK": {
+        "count": 10,
+        "minimum": 297.36207786032344,
+        "mean": 299.94415405806274,
+        "median": 299.8463108893973,
+        "maximum": 302.3639871777972
+      },
+      "volumeNm3": {
+        "count": 10,
+        "minimum": 476.01062806225644,
+        "mean": 476.01062806225644,
+        "median": 476.01062806225644,
+        "maximum": 476.01062806225644
+      },
+      "potentialEnergyKjMol": {
+        "count": 10,
+        "minimum": -616560.6592628444,
+        "mean": -615689.5565779253,
+        "median": -615566.6036047225,
+        "maximum": -615036.3556558285
+      }
+    },
+    "tapered-npt-1": {
+      "sampleCount": 10,
+      "temperatureK": {
+        "count": 10,
+        "minimum": 298.6988952105492,
+        "mean": 300.2184716297837,
+        "median": 300.14811306736965,
+        "maximum": 302.9926528815024
+      },
+      "volumeNm3": {
+        "count": 10,
+        "minimum": 456.0679235606142,
+        "mean": 457.3894770768331,
+        "median": 457.59026147460725,
+        "maximum": 458.5302295176797
+      },
+      "potentialEnergyKjMol": {
+        "count": 10,
+        "minimum": -622270.7750852155,
+        "mean": -621028.3611140761,
+        "median": -621519.494179676,
+        "maximum": -619277.222299844
+      }
+    },
+    "tapered-npt-2": {
+      "sampleCount": 10,
+      "temperatureK": {
+        "count": 10,
+        "minimum": 298.35085255105645,
+        "mean": 300.51370234102507,
+        "median": 301.04852745133115,
+        "maximum": 302.3957431288044
+      },
+      "volumeNm3": {
+        "count": 10,
+        "minimum": 454.79729706734815,
+        "mean": 457.0228024767609,
+        "median": 456.88828764822586,
+        "maximum": 458.8486067072499
+      },
+      "potentialEnergyKjMol": {
+        "count": 10,
+        "minimum": -622302.3549921485,
+        "mean": -621399.7031018476,
+        "median": -621560.1681899943,
+        "maximum": -619541.228688207
+      }
+    },
+    "tapered-npt-3": {
+      "sampleCount": 10,
+      "temperatureK": {
+        "count": 10,
+        "minimum": 299.03963410017667,
+        "mean": 300.2245989136484,
+        "median": 300.3003273250615,
+        "maximum": 301.2675038184088
+      },
+      "volumeNm3": {
+        "count": 10,
+        "minimum": 455.2615195932973,
+        "mean": 457.07026243034,
+        "median": 457.23628268785694,
+        "maximum": 459.2158341582272
+      },
+      "potentialEnergyKjMol": {
+        "count": 10,
+        "minimum": -622234.6446938394,
+        "mean": -621059.3911757695,
+        "median": -620912.5823626991,
+        "maximum": -620196.799335626
+      }
+    },
+    "tapered-npt-4": {
+      "sampleCount": 10,
+      "temperatureK": {
+        "count": 10,
+        "minimum": 298.99751167773024,
+        "mean": 300.4962243117131,
+        "median": 300.6861519549245,
+        "maximum": 302.1489411592663
+      },
+      "volumeNm3": {
+        "count": 10,
+        "minimum": 454.5034054855439,
+        "mean": 456.3267792004411,
+        "median": 456.3354367606452,
+        "maximum": 457.68972150813676
+      },
+      "potentialEnergyKjMol": {
+        "count": 10,
+        "minimum": -622987.441015617,
+        "mean": -622023.0549176445,
+        "median": -622026.729830056,
+        "maximum": -621294.9313759175
+      }
+    },
+    "tapered-npt-5": {
+      "sampleCount": 10,
+      "temperatureK": {
+        "count": 10,
+        "minimum": 298.2414410980258,
+        "mean": 300.0549431988178,
+        "median": 300.04080537778975,
+        "maximum": 301.29957815711583
+      },
+      "volumeNm3": {
+        "count": 10,
+        "minimum": 454.05133630413627,
+        "mean": 457.0358669299685,
+        "median": 457.063828372427,
+        "maximum": 459.8438571084393
+      },
+      "potentialEnergyKjMol": {
+        "count": 10,
+        "minimum": -624119.7435075212,
+        "mean": -622990.0570228358,
+        "median": -622952.8983569257,
+        "maximum": -621897.4095827574
+      }
+    },
+    "unrestrained-npt": {
+      "sampleCount": 100,
+      "temperatureK": {
+        "count": 100,
+        "minimum": 297.2649813080008,
+        "mean": 300.27374905487045,
+        "median": 300.3844912126543,
+        "maximum": 303.05613117808133
+      },
+      "volumeNm3": {
+        "count": 100,
+        "minimum": 454.9324284085958,
+        "mean": 457.2640722587384,
+        "median": 457.2616536086311,
+        "maximum": 459.6288968982375
+      },
+      "potentialEnergyKjMol": {
+        "count": 100,
+        "minimum": -624758.486861032,
+        "mean": -622535.2431519903,
+        "median": -622467.4993985894,
+        "maximum": -621132.925695444
+      }
+    }
+  },
+  "workerInvocations": [
+    {
+      "runId": "e466c52c-5cd9-4240-a708-ae5cff87e245",
+      "computeSeconds": 742.2742245197296,
+      "status": "pending_review",
+      "costEstimateUsd": 0.25773410606715413
+    }
+  ],
+  "recordedReview": {
+    "decision": "approved",
+    "failures": [],
+    "hash": "ab181d7bc79b6a7693cf96a5d29a87a710058793ddf6c2cb5dc7759d3a6f81d7",
+    "limitation": "Engineering preparation and geometry checks passed only where reported. These checks do not prove ensemble convergence or cryptic-pocket accessibility.",
+    "observations": {
+      "final500psMeanTemperatureK": 300.2954385045019,
+      "modeledResidues": [
+        "A:100:",
+        "A:101:",
+        "A:102:",
+        "A:133:",
+        "A:1:",
+        "A:2:",
+        "A:3:",
+        "A:4:",
+        "A:5:",
+        "A:75:",
+        "A:76:",
+        "A:81:",
+        "A:99:"
+      ],
+      "unrestrainedVolumeDriftFraction": 8.858434044281849e-05
+    },
+    "reviewedAt": "2026-09-11T02:43:55.476642+00:00",
+    "reviewer": "protocol-checks"
+  },
+  "interpretation": "Full schedule, mature numbering/sequence, repair flags, disulfide and engineering checks verify. The modeled N terminus, loops, Arg81 and terminal OXT remain preparation-sensitive. This single repaired model and short equilibration do not establish ensemble convergence or cryptic groove accessibility."
+}

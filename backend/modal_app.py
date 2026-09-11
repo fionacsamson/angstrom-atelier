@@ -7,6 +7,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 import math
+import os
+import threading
+import uuid
 import re
 import tempfile
 import time
@@ -40,6 +43,57 @@ cpu_image = (modal.Image.from_registry(CPU_BASE, add_python='3.13')
                  'rm /tmp/fpocket.tar.gz')
              .pip_install('numpy==2.5.3', 'modal==1.5.5')
              .add_local_python_source('backend'))
+
+# Lazily created inside the worker on its first actual invocation; never derive
+# worker identity from the local process importing this deployment module.
+_WORKER_PROCESS_ID = None
+_WORKER_SESSION_ID = None
+_WORKER_INVOCATION_COUNT = 0
+_WORKER_STARTUP_LOCK = threading.Lock()
+
+def _worker_startup(requested_at, started: float) -> dict:
+    """Measure function entry and process reuse without guessing physical warmth.
+
+    A module-global UUID/counter survives invocations in this worker process.
+    Modal may replace a process/container; neither a first invocation nor reuse
+    establishes CUDA/context readiness. Cross-host wall-clock latency can be
+    unavailable or clock-skewed and is never silently clamped to zero.
+    """
+    global _WORKER_PROCESS_ID, _WORKER_SESSION_ID, _WORKER_INVOCATION_COUNT
+    with _WORKER_STARTUP_LOCK:
+        process_id = os.getpid()
+        if _WORKER_PROCESS_ID != process_id or _WORKER_SESSION_ID is None:
+            _WORKER_PROCESS_ID = process_id
+            _WORKER_SESSION_ID = str(uuid.uuid4())
+            _WORKER_INVOCATION_COUNT = 0
+        _WORKER_INVOCATION_COUNT += 1
+        result = {
+            'workerSessionId': _WORKER_SESSION_ID,
+            'invocationNumber': _WORKER_INVOCATION_COUNT,
+            'classification': ('first_invocation_in_worker_process' if _WORKER_INVOCATION_COUNT == 1
+                               else 'reused_worker_process'),
+            'classificationBasis': 'Process-local UUID and invocation counter; not a claim of CUDA or physical cold/warm state',
+            'workerStartedAt': datetime.fromtimestamp(started, timezone.utc).isoformat(),
+            'requestedAt': requested_at if isinstance(requested_at, str) else None,
+            'requestToWorkerStartSeconds': None,
+            'latencyBasis': 'Caller wall-clock request timestamp to worker function entry; includes dispatch, queue and startup',
+        }
+    if not isinstance(requested_at, str) or not requested_at:
+        result['clockStatus'] = 'missing_request_timestamp'
+        return result
+    try:
+        request_time = datetime.fromisoformat(requested_at.replace('Z', '+00:00'))
+        if request_time.tzinfo is None:
+            result['clockStatus'] = 'request_timestamp_missing_timezone'
+            return result
+        latency = started - request_time.timestamp()
+        if latency < 0:
+            result['clockStatus'] = 'negative_cross_host_interval'
+            return result
+        result.update(requestToWorkerStartSeconds=latency, clockStatus='wall_clock_interval_observed')
+    except (ValueError, TypeError, OverflowError):
+        result['clockStatus'] = 'invalid_request_timestamp'
+    return result
 
 def _identifier(value: str) -> str:
     if not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', value):
@@ -85,9 +139,11 @@ def _stopped(run_id: str) -> bool:
               max_containers=1, min_containers=0, buffer_containers=0, scaledown_window=2,
               timeout=1800, startup_timeout=300, retries=0)
 def simulate(job: dict) -> dict:
+    started = time.time()
+    startup = _worker_startup(job.get('requestedAt'), started)
     from .simulation import prepare_structure, equilibrate, produce, atomic_json, immutable_bytes, json_bytes
     from .targets import target_by_id
-    root = Path('/runs'); started = time.time(); deadline = _deadline(job, started)
+    root = Path('/runs'); deadline = _deadline(job, started)
     run_id, segment_id = _identifier(job['runId']), _identifier(job['segmentId'])
     target = target_by_id(job['targetId'])
     last_control_check, cancelled = 0., False
@@ -107,11 +163,11 @@ def simulate(job: dict) -> dict:
     invocation_path = root / 'runs' / run_id / 'invocations' / f'{segment_id}.json'
     if invocation_path.exists():
         raise ValueError('This run/segment was already dispatched. Reconcile its saved status; a retry needs an explicit new segment and checkpoint.')
-    immutable_bytes(invocation_path, json_bytes({'runId':run_id,'segmentId':segment_id,'startedAt':datetime.now(timezone.utc).isoformat(),
+    immutable_bytes(invocation_path, json_bytes({'runId':run_id,'segmentId':segment_id,'startedAt':startup['workerStartedAt'],'workerStartup':startup,
                                                'deadlineUtc':job['deadlineUtc'],'reservationUsd':reservation,'phase':job.get('phase','production')}))
     runs_volume.commit()
-    status_path = root / 'runs' / run_id / 'status.json' 
-    result = {'runId': run_id, 'segmentId': segment_id, 'status': 'running', 'phase': job.get('phase', 'production')}
+    status_path = root / 'runs' / run_id / 'status.json'
+    result = {'runId': run_id, 'segmentId': segment_id, 'status': 'running', 'phase': job.get('phase', 'production'), 'workerStartup': startup}
     atomic_json(status_path, result); runs_volume.commit()
     try:
         if deadline <= time.time():
@@ -143,7 +199,7 @@ def simulate(job: dict) -> dict:
         result.update({'status': 'failed', 'error': str(error), 'errorType': type(error).__name__})
         raise
     finally:
-        result.update({'computeSeconds': time.time() - started,
+        result.update({'workerStartup': startup, 'computeSeconds': time.time() - started,
                        'costUsd': (time.time() - started) / 3600 * rate,
                        'costBasis': 'Estimate using caller confirmed combined ceiling, not authoritative Modal billing',
                        'finishedAt': datetime.now(timezone.utc).isoformat()})

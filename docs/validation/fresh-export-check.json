@@ -1,0 +1,22 @@
+{
+  "runId": "c14df761-60a5-431b-ac6b-1c5cba8e973a",
+  "frameSeq": 1000,
+  "timePs": 500.0,
+  "pocketId": 47,
+  "bytes": 7224,
+  "sha256": "bc7cef57b9175ed3f073a5ac801cf791d820f1156d0827176de9971167c29d18",
+  "coordinatesExact": true,
+  "pocketExact": true,
+  "segmentProvenanceVerified": true,
+  "members": [
+    "protein.pdb",
+    "coordinates.f32",
+    "frame.json",
+    "topology.json",
+    "pocket.json",
+    "residue-mapping.csv",
+    "provenance.json",
+    "segment-provenance.json",
+    "design-brief.md"
+  ]
+}

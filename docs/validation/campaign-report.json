@@ -1,0 +1,5615 @@
+{
+  "billingNote": "Ledger commitments are conservative reservations, not authoritative Modal billing. Capture overhead is not the paired baseline experiment.",
+  "budget": {
+    "availableUsd": 37.604164,
+    "calibrationAvailableUsd": 2.645831,
+    "calibrationCapUsd": 5,
+    "calibrationCommittedUsd": 2.354169,
+    "committedUsd": 2.395836,
+    "computeCapUsd": 40,
+    "marginUsd": 5,
+    "otherServicesReserveUsd": 5,
+    "pilotCapUsd": 50,
+    "settledUsd": 2.395836
+  },
+  "coldWarmClassification": "Worker-process first-use/reuse is recorded where available; physical CUDA cold/warm state remains unmeasured",
+  "completedInitialReplicas": 0,
+  "discoveryConclusion": "Pending scientific inspection of repeated runs and reference comparisons",
+  "excludedExploratoryRunIds": [],
+  "fixturesExcluded": true,
+  "generatedAt": "2026-09-11T03:02:27.049393+00:00",
+  "historicalCalibrationCatchupAllocations": [
+    "ce1b093a-1083-446d-8d53-f42692e822c3"
+  ],
+  "historicalCalibrationCatchupNote": "These historical calibration analysis jobs were charged to the production ledger. Audit records are retained unchanged; new catch-up allocations inherit their parent's ledger phase.",
+  "observationSummary": {
+    "cohortNotice": "Production eligibility is not campaign membership; the report's explicit campaign cohort determines nine-replica completion.",
+    "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+    "productionRowsSummarized": 0,
+    "schemaVersion": 1,
+    "trajectoryRowsSummarized": 6
+  },
+  "productionCohort": "Exploratory runs; no nine-replica campaign has been initialized",
+  "productionRuns": 0,
+  "rendering": "Not measured; requires browser benchmark on a documented reference laptop",
+  "runs": [
+    {
+      "analyzedFrames": 8,
+      "captureOverheadPercent": 3.9916170488512805,
+      "diagnostics": {
+        "maxProteinBondAngstrom": 1.8433804277064998,
+        "minProteinBondAngstrom": 1.1694407691867237,
+        "potentialEnergyKjMol": -233847.81293382787,
+        "temperatureK": 303.5017797259662,
+        "timePs": 70.5000000000171,
+        "volumeNm3": 170.98927476684662
+      },
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": 33.035801,
+      "firstInvocationStartup": {
+        "classification": "first_invocation_in_worker_process",
+        "classificationBasis": "Process-local UUID and invocation counter; not a claim of CUDA or physical cold/warm state",
+        "clockStatus": "wall_clock_interval_observed",
+        "invocationNumber": 1,
+        "latencyBasis": "Caller wall-clock request timestamp to worker function entry; includes dispatch, queue and startup",
+        "requestToWorkerStartSeconds": 6.339410066604614,
+        "requestedAt": "2026-09-11T02:47:05.612896+00:00",
+        "workerSessionId": "92f608ee-260a-4835-b91c-763662fd7504",
+        "workerStartedAt": "2026-09-11T02:47:11.952306+00:00"
+      },
+      "frameCount": 142,
+      "localAnalysisAvailabilityLagMedianSeconds": 15.759270071983337,
+      "localAnalysisLagSamples": 8,
+      "nsPerDay": 353.76395981272844,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 8,
+          "emptyFrames": 0,
+          "expectedFrames": 8,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 8,
+          "lastSuccessfulFrameSeq": 140,
+          "lastSuccessfulTimePs": 70.0,
+          "notScheduledFrames": 134,
+          "pendingFrames": 0,
+          "successfulFrames": 8,
+          "successfulSampleFraction": 1.0,
+          "successfulTimeRangePs": [
+            0.0,
+            70.0
+          ],
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 142,
+        "coordinateTimeRangePs": [
+          0.0,
+          70.5
+        ],
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": null,
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": 70.5,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 25,
+        "phase": "calibration",
+        "pocketObservations": 38,
+        "pocketVolumeAngstrom3": {
+          "last": 309.148,
+          "maximum": 602.181,
+          "mean": 281.83752631578943,
+          "minimum": 102.689,
+          "samples": 38
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "reportedWorkerTimePs": 70.5000000000171,
+        "rmsdAngstrom": {
+          "last": 0.6715099040466203,
+          "maximum": 1.1698567011383636,
+          "mean": 0.8444195930025087,
+          "minimum": 1.8393409984347248e-14,
+          "samples": 142
+        },
+        "runId": "86ec92f4-d5d4-4a23-9863-5229e698b592",
+        "schemaVersion": 1,
+        "seed": 2026,
+        "segmentIds": [
+          "5249be00-843a-4455-9e53-b2838768d996"
+        ],
+        "sites": [
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -61.635,
+              "maximum": 97.279,
+              "mean": -11.133625,
+              "minimum": -104.583,
+              "samples": 8
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 1,
+            "labels": {
+              "baseline cavity": 8
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 20,
+              "pocketId": 1,
+              "timePs": 10.0
+            },
+            "observedFractionOfSuccessfulSamples": 1.0,
+            "observedSamples": 8,
+            "persistentSamples": 7,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 8
+            },
+            "volumeAngstrom3": {
+              "last": 227.127,
+              "maximum": 386.041,
+              "mean": 277.62837499999995,
+              "minimum": 184.179,
+              "samples": 8
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -130.663,
+              "maximum": 241.516,
+              "mean": 28.352285714285706,
+              "minimum": -134.864,
+              "samples": 7
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 2,
+            "labels": {
+              "baseline cavity": 7
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 2,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.875,
+            "observedSamples": 7,
+            "persistentSamples": 6,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.9047619047619049,
+              "minimum": 0.666666666666667,
+              "samples": 7
+            },
+            "volumeAngstrom3": {
+              "last": 230.002,
+              "maximum": 602.181,
+              "mean": 389.0172857142857,
+              "minimum": 225.801,
+              "samples": 7
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 20,
+            "firstTimePs": 10.0,
+            "id": 5,
+            "labels": {
+              "candidate opening": 5
+            },
+            "lastFrameSeq": 100,
+            "lastTimePs": 50.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 60,
+              "pocketId": 5,
+              "timePs": 30.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.625,
+            "observedSamples": 5,
+            "persistentSamples": 4,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.8333333333333334,
+              "minimum": 0.5,
+              "samples": 5
+            },
+            "volumeAngstrom3": {
+              "last": 282.003,
+              "maximum": 361.793,
+              "mean": 305.9952,
+              "minimum": 237.357,
+              "samples": 5
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 8,
+            "labels": {
+              "candidate opening": 4
+            },
+            "lastFrameSeq": 100,
+            "lastTimePs": 50.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 8,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.5,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.75,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 181.621,
+              "maximum": 312.109,
+              "mean": 242.46224999999998,
+              "minimum": 181.621,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -36.279,
+              "maximum": 7.65199999999999,
+              "mean": -41.7,
+              "minimum": -138.173,
+              "samples": 4
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 3,
+            "labels": {
+              "baseline cavity": 4
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 3,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.5,
+            "observedSamples": 4,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 1.0,
+              "mean": 0.6666666666666665,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 309.148,
+              "maximum": 353.079,
+              "mean": 303.72700000000003,
+              "minimum": 207.254,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 7,
+            "labels": {
+              "candidate opening": 3
+            },
+            "lastFrameSeq": 100,
+            "lastTimePs": 50.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 7,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.375,
+            "observedSamples": 3,
+            "persistentSamples": 2,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5555555555555557,
+              "minimum": 0.333333333333333,
+              "samples": 3
+            },
+            "volumeAngstrom3": {
+              "last": 223.045,
+              "maximum": 385.744,
+              "mean": 295.84866666666665,
+              "minimum": 223.045,
+              "samples": 3
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -186.073,
+              "maximum": -160.207,
+              "mean": -173.14,
+              "minimum": -186.073,
+              "samples": 2
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 6,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 60,
+            "lastTimePs": 30.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 6,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.25,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 102.689,
+              "maximum": 128.555,
+              "mean": 115.622,
+              "minimum": 102.689,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -192.629,
+              "maximum": -192.629,
+              "mean": -192.629,
+              "minimum": -192.629,
+              "samples": 1
+            },
+            "firstFrameSeq": 100,
+            "firstTimePs": 50.0,
+            "id": 11,
+            "labels": {
+              "baseline cavity": 1,
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 120,
+            "lastTimePs": 60.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 11,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.25,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 341.129,
+              "maximum": 341.129,
+              "mean": 254.5825,
+              "minimum": 168.036,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 20,
+            "firstTimePs": 10.0,
+            "id": 4,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 20,
+            "lastTimePs": 10.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 20,
+              "pocketId": 4,
+              "timePs": 10.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.125,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.5,
+              "maximum": 0.5,
+              "mean": 0.5,
+              "minimum": 0.5,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 182.316,
+              "maximum": 182.316,
+              "mean": 182.316,
+              "minimum": 182.316,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 100,
+            "firstTimePs": 50.0,
+            "id": 9,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 100,
+            "lastTimePs": 50.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 100,
+              "pocketId": 9,
+              "timePs": 50.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.125,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 122.585,
+              "maximum": 122.585,
+              "mean": 122.585,
+              "minimum": 122.585,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 100,
+            "firstTimePs": 50.0,
+            "id": 10,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 100,
+            "lastTimePs": 50.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 100,
+              "pocketId": 10,
+              "timePs": 50.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.125,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 118.089,
+              "maximum": 118.089,
+              "mean": 118.089,
+              "minimum": 118.089,
+              "samples": 1
+            }
+          }
+        ],
+        "status": "cancelled",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 11,
+        "trajectoryObservationsIncluded": true
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "calibration",
+      "runId": "86ec92f4-d5d4-4a23-9863-5229e698b592",
+      "scheduledCommitToAnalysisStartMedianSeconds": 19.285882,
+      "seed": 2026,
+      "segmentHistory": [],
+      "simulatedNs": 0.07050000000001709,
+      "status": "cancelled",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 11
+    },
+    {
+      "analyzedFrames": 0,
+      "captureOverheadPercent": null,
+      "diagnostics": null,
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": null,
+      "firstInvocationStartup": null,
+      "frameCount": 0,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": null,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 0,
+          "emptyFrames": 0,
+          "expectedFrames": 0,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 0,
+          "lastSuccessfulFrameSeq": null,
+          "lastSuccessfulTimePs": null,
+          "notScheduledFrames": 0,
+          "pendingFrames": 0,
+          "successfulFrames": 0,
+          "successfulSampleFraction": null,
+          "successfulTimeRangePs": null,
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 0,
+        "coordinateTimeRangePs": null,
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": "Fixture or auxiliary preparation/calibration/analysis allocation; not a fresh trajectory.",
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": null,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "calibration",
+        "pocketObservations": 0,
+        "pocketVolumeAngstrom3": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "rmsdAngstrom": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "runId": "e466c52c-5cd9-4240-a708-ae5cff87e245",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [],
+        "sites": [],
+        "status": "pending_review",
+        "targetId": "1M47",
+        "totalTrackedSites": 0,
+        "trajectoryObservationsIncluded": false
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "prepare",
+      "runId": "e466c52c-5cd9-4240-a708-ae5cff87e245",
+      "scheduledCommitToAnalysisStartMedianSeconds": null,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.0,
+      "status": "pending_review",
+      "targetId": "1M47",
+      "trackedSiteCount": 0
+    },
+    {
+      "analyzedFrames": 51,
+      "captureOverheadPercent": 3.940937033872581,
+      "diagnostics": {
+        "maxProteinBondAngstrom": 1.8065261682633698,
+        "minProteinBondAngstrom": 1.183850870794759,
+        "potentialEnergyKjMol": -234342.28829448565,
+        "temperatureK": 300.59151349258605,
+        "timePs": 500.0000000016593,
+        "volumeNm3": 171.63943449523254
+      },
+      "error": "Cloud synchronization unavailable (OperationalError); retrying",
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": 15.566637,
+      "firstInvocationStartup": null,
+      "frameCount": 1001,
+      "localAnalysisAvailabilityLagMedianSeconds": 27.844899892807007,
+      "localAnalysisLagSamples": 51,
+      "nsPerDay": 433.0926678997163,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 51,
+          "emptyFrames": 1,
+          "expectedFrames": 51,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 50,
+          "lastSuccessfulFrameSeq": 1000,
+          "lastSuccessfulTimePs": 500.0,
+          "notScheduledFrames": 950,
+          "pendingFrames": 0,
+          "successfulFrames": 51,
+          "successfulSampleFraction": 1.0,
+          "successfulTimeRangePs": [
+            0.0,
+            500.0
+          ],
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 1001,
+        "coordinateTimeRangePs": [
+          0.0,
+          500.0
+        ],
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": null,
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": 500.0,
+        "omittedDetailedSites": 7,
+        "persistentPocketObservations": 119,
+        "phase": "calibration",
+        "pocketObservations": 191,
+        "pocketVolumeAngstrom3": {
+          "last": 261.811,
+          "maximum": 647.1,
+          "mean": 288.7737591623036,
+          "minimum": 92.144,
+          "samples": 191
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "reportedWorkerTimePs": 500.0000000016593,
+        "rmsdAngstrom": {
+          "last": 1.3589283494151083,
+          "maximum": 1.852038268899206,
+          "mean": 1.1572682369907004,
+          "minimum": 1.8393409984347248e-14,
+          "samples": 1001
+        },
+        "runId": "c14df761-60a5-431b-ac6b-1c5cba8e973a",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [
+          "b3647566-9516-404e-8813-3241e10e9981"
+        ],
+        "sites": [
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 194.94,
+              "maximum": 234.131,
+              "mean": 7.007800000000003,
+              "minimum": -206.982,
+              "samples": 25
+            },
+            "firstFrameSeq": 360,
+            "firstTimePs": 180.0,
+            "id": 29,
+            "labels": {
+              "baseline cavity": 25
+            },
+            "lastFrameSeq": 1000,
+            "lastTimePs": 500.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 640,
+              "pocketId": 29,
+              "timePs": 320.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.49019607843137253,
+            "observedSamples": 25,
+            "persistentSamples": 22,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 1.0,
+              "mean": 0.8133333333333332,
+              "minimum": 0.333333333333333,
+              "samples": 25
+            },
+            "volumeAngstrom3": {
+              "last": 494.066,
+              "maximum": 533.257,
+              "mean": 306.13379999999995,
+              "minimum": 92.144,
+              "samples": 25
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -36.671,
+              "maximum": 90.2430000000001,
+              "mean": -72.33041176470587,
+              "minimum": -223.016,
+              "samples": 17
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 16,
+            "labels": {
+              "baseline cavity": 17,
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 680,
+            "lastTimePs": 340.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 400,
+              "pocketId": 16,
+              "timePs": 200.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.35294117647058826,
+            "observedSamples": 18,
+            "persistentSamples": 15,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 18
+            },
+            "volumeAngstrom3": {
+              "last": 324.794,
+              "maximum": 451.708,
+              "mean": 291.81294444444444,
+              "minimum": 138.449,
+              "samples": 18
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 7,
+            "labels": {
+              "candidate opening": 14
+            },
+            "lastFrameSeq": 340,
+            "lastTimePs": 170.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 7,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.27450980392156865,
+            "observedSamples": 14,
+            "persistentSamples": 13,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.8571428571428572,
+              "minimum": 0.333333333333333,
+              "samples": 14
+            },
+            "volumeAngstrom3": {
+              "last": 350.256,
+              "maximum": 409.146,
+              "mean": 282.81464285714287,
+              "minimum": 202.183,
+              "samples": 14
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 560,
+            "firstTimePs": 280.0,
+            "id": 38,
+            "labels": {
+              "candidate opening": 10
+            },
+            "lastFrameSeq": 840,
+            "lastTimePs": 420.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 780,
+              "pocketId": 38,
+              "timePs": 390.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.19607843137254902,
+            "observedSamples": 10,
+            "persistentSamples": 8,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 10
+            },
+            "volumeAngstrom3": {
+              "last": 127.336,
+              "maximum": 398.525,
+              "mean": 228.86090000000002,
+              "minimum": 127.336,
+              "samples": 10
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 6,
+            "labels": {
+              "candidate opening": 7
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 6,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.13725490196078433,
+            "observedSamples": 7,
+            "persistentSamples": 6,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 7
+            },
+            "volumeAngstrom3": {
+              "last": 264.599,
+              "maximum": 354.239,
+              "mean": 269.50814285714284,
+              "minimum": 135.398,
+              "samples": 7
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 280,
+            "firstTimePs": 140.0,
+            "id": 25,
+            "labels": {
+              "candidate opening": 7
+            },
+            "lastFrameSeq": 480,
+            "lastTimePs": 240.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 380,
+              "pocketId": 25,
+              "timePs": 190.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.13725490196078433,
+            "observedSamples": 7,
+            "persistentSamples": 5,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.6666666666666666,
+              "minimum": 0.333333333333333,
+              "samples": 7
+            },
+            "volumeAngstrom3": {
+              "last": 173.443,
+              "maximum": 358.53,
+              "mean": 273.9507142857143,
+              "minimum": 173.443,
+              "samples": 7
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 220,
+            "firstTimePs": 110.0,
+            "id": 21,
+            "labels": {
+              "candidate opening": 6
+            },
+            "lastFrameSeq": 380,
+            "lastTimePs": 190.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 220,
+              "pocketId": 21,
+              "timePs": 110.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.11764705882352941,
+            "observedSamples": 6,
+            "persistentSamples": 4,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5555555555555557,
+              "minimum": 0.333333333333333,
+              "samples": 6
+            },
+            "volumeAngstrom3": {
+              "last": 259.925,
+              "maximum": 560.782,
+              "mean": 428.7235,
+              "minimum": 259.925,
+              "samples": 6
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -3.565,
+              "maximum": 212.955,
+              "mean": 38.29333333333334,
+              "minimum": -94.51,
+              "samples": 3
+            },
+            "firstFrameSeq": 700,
+            "firstTimePs": 350.0,
+            "id": 41,
+            "labels": {
+              "baseline cavity": 3,
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 840,
+            "lastTimePs": 420.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 740,
+              "pocketId": 41,
+              "timePs": 370.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09803921568627451,
+            "observedSamples": 5,
+            "persistentSamples": 4,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.6000000000000002,
+              "minimum": 0.333333333333333,
+              "samples": 5
+            },
+            "volumeAngstrom3": {
+              "last": 276.868,
+              "maximum": 574.42,
+              "mean": 343.4672,
+              "minimum": 241.193,
+              "samples": 5
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 860,
+            "firstTimePs": 430.0,
+            "id": 51,
+            "labels": {
+              "candidate opening": 5
+            },
+            "lastFrameSeq": 960,
+            "lastTimePs": 480.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 940,
+              "pocketId": 51,
+              "timePs": 470.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09803921568627451,
+            "observedSamples": 5,
+            "persistentSamples": 4,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 5
+            },
+            "volumeAngstrom3": {
+              "last": 194.013,
+              "maximum": 436.594,
+              "mean": 326.74199999999996,
+              "minimum": 194.013,
+              "samples": 5
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 880,
+            "firstTimePs": 440.0,
+            "id": 53,
+            "labels": {
+              "candidate opening": 5
+            },
+            "lastFrameSeq": 980,
+            "lastTimePs": 490.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 940,
+              "pocketId": 53,
+              "timePs": 470.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09803921568627451,
+            "observedSamples": 5,
+            "persistentSamples": 4,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.7333333333333334,
+              "minimum": 0.333333333333333,
+              "samples": 5
+            },
+            "volumeAngstrom3": {
+              "last": 200.095,
+              "maximum": 241.066,
+              "mean": 213.3674,
+              "minimum": 177.241,
+              "samples": 5
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 400,
+            "firstTimePs": 200.0,
+            "id": 30,
+            "labels": {
+              "candidate opening": 5
+            },
+            "lastFrameSeq": 540,
+            "lastTimePs": 270.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 480,
+              "pocketId": 30,
+              "timePs": 240.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09803921568627451,
+            "observedSamples": 5,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.666666666666667,
+              "mean": 0.5333333333333334,
+              "minimum": 0.333333333333333,
+              "samples": 5
+            },
+            "volumeAngstrom3": {
+              "last": 224.312,
+              "maximum": 288.573,
+              "mean": 229.2778,
+              "minimum": 171.158,
+              "samples": 5
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 820,
+            "firstTimePs": 410.0,
+            "id": 47,
+            "labels": {
+              "candidate opening": 5
+            },
+            "lastFrameSeq": 1000,
+            "lastTimePs": 500.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 1000,
+              "pocketId": 47,
+              "timePs": 500.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09803921568627451,
+            "observedSamples": 5,
+            "persistentSamples": 2,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.46666666666666656,
+              "minimum": 0.333333333333333,
+              "samples": 5
+            },
+            "volumeAngstrom3": {
+              "last": 647.1,
+              "maximum": 647.1,
+              "mean": 373.7394,
+              "minimum": 221.814,
+              "samples": 5
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 60,
+            "firstTimePs": 30.0,
+            "id": 8,
+            "labels": {
+              "candidate opening": 4
+            },
+            "lastFrameSeq": 180,
+            "lastTimePs": 90.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 100,
+              "pocketId": 8,
+              "timePs": 50.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0784313725490196,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5833333333333335,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 185.544,
+              "maximum": 389.212,
+              "mean": 249.30349999999996,
+              "minimum": 129.052,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 17,
+            "labels": {
+              "candidate opening": 4
+            },
+            "lastFrameSeq": 180,
+            "lastTimePs": 90.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 160,
+              "pocketId": 17,
+              "timePs": 80.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0784313725490196,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.75,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 349.426,
+              "maximum": 399.874,
+              "mean": 306.858,
+              "minimum": 215.924,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -47.678,
+              "maximum": 64.655,
+              "mean": -25.257749999999994,
+              "minimum": -151.148,
+              "samples": 4
+            },
+            "firstFrameSeq": 440,
+            "firstTimePs": 220.0,
+            "id": 33,
+            "labels": {
+              "baseline cavity": 4
+            },
+            "lastFrameSeq": 540,
+            "lastTimePs": 270.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 480,
+              "pocketId": 33,
+              "timePs": 240.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0784313725490196,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5833333333333335,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 288.24,
+              "maximum": 400.573,
+              "mean": 310.66025,
+              "minimum": 184.77,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 31.739,
+              "maximum": 68.87,
+              "mean": 30.657666666666664,
+              "minimum": -8.63600000000002,
+              "samples": 3
+            },
+            "firstFrameSeq": 180,
+            "firstTimePs": 90.0,
+            "id": 20,
+            "labels": {
+              "baseline cavity": 3
+            },
+            "lastFrameSeq": 220,
+            "lastTimePs": 110.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 200,
+              "pocketId": 20,
+              "timePs": 100.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.058823529411764705,
+            "observedSamples": 3,
+            "persistentSamples": 2,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.6666666666666666,
+              "minimum": 0.333333333333333,
+              "samples": 3
+            },
+            "volumeAngstrom3": {
+              "last": 367.657,
+              "maximum": 404.788,
+              "mean": 366.5756666666666,
+              "minimum": 327.282,
+              "samples": 3
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 280,
+            "firstTimePs": 140.0,
+            "id": 27,
+            "labels": {
+              "candidate opening": 3
+            },
+            "lastFrameSeq": 340,
+            "lastTimePs": 170.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 340,
+              "pocketId": 27,
+              "timePs": 170.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.058823529411764705,
+            "observedSamples": 3,
+            "persistentSamples": 2,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5555555555555557,
+              "minimum": 0.333333333333333,
+              "samples": 3
+            },
+            "volumeAngstrom3": {
+              "last": 290.261,
+              "maximum": 290.261,
+              "mean": 232.54500000000002,
+              "minimum": 200.585,
+              "samples": 3
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -114.507,
+              "maximum": -114.507,
+              "mean": -114.507,
+              "minimum": -114.507,
+              "samples": 1
+            },
+            "firstFrameSeq": 280,
+            "firstTimePs": 140.0,
+            "id": 24,
+            "labels": {
+              "baseline cavity": 1,
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 380,
+            "lastTimePs": 190.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 340,
+              "pocketId": 24,
+              "timePs": 170.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.058823529411764705,
+            "observedSamples": 3,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.4444444444444443,
+              "minimum": 0.333333333333333,
+              "samples": 3
+            },
+            "volumeAngstrom3": {
+              "last": 266.342,
+              "maximum": 316.972,
+              "mean": 276.7573333333333,
+              "minimum": 246.958,
+              "samples": 3
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -99.654,
+              "maximum": -60.328,
+              "mean": -116.63966666666667,
+              "minimum": -189.937,
+              "samples": 3
+            },
+            "firstFrameSeq": 920,
+            "firstTimePs": 460.0,
+            "id": 54,
+            "labels": {
+              "baseline cavity": 3
+            },
+            "lastFrameSeq": 1000,
+            "lastTimePs": 500.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 980,
+              "pocketId": 54,
+              "timePs": 490.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.058823529411764705,
+            "observedSamples": 3,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.4444444444444443,
+              "minimum": 0.333333333333333,
+              "samples": 3
+            },
+            "volumeAngstrom3": {
+              "last": 261.811,
+              "maximum": 301.137,
+              "mean": 244.8253333333333,
+              "minimum": 171.528,
+              "samples": 3
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 920,
+            "firstTimePs": 460.0,
+            "id": 56,
+            "labels": {
+              "candidate opening": 3
+            },
+            "lastFrameSeq": 1000,
+            "lastTimePs": 500.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 1000,
+              "pocketId": 56,
+              "timePs": 500.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.058823529411764705,
+            "observedSamples": 3,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.666666666666667,
+              "mean": 0.4444444444444443,
+              "minimum": 0.333333333333333,
+              "samples": 3
+            },
+            "volumeAngstrom3": {
+              "last": 259.937,
+              "maximum": 259.937,
+              "mean": 238.58033333333333,
+              "minimum": 225.073,
+              "samples": 3
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -13.742,
+              "maximum": 0.0,
+              "mean": -6.871,
+              "minimum": -13.742,
+              "samples": 2
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 1,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 20,
+            "lastTimePs": 10.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 1,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 285.384,
+              "maximum": 299.126,
+              "mean": 292.255,
+              "minimum": 285.384,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 3.601,
+              "maximum": 3.601,
+              "mean": 1.8005,
+              "minimum": 0.0,
+              "samples": 2
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 2,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 40,
+            "lastTimePs": 20.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 2,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.8333333333333335,
+              "minimum": 0.666666666666667,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 365.066,
+              "maximum": 365.066,
+              "mean": 363.2655,
+              "minimum": 361.465,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 20,
+            "firstTimePs": 10.0,
+            "id": 4,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 60,
+            "lastTimePs": 30.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 60,
+              "pocketId": 4,
+              "timePs": 30.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5833333333333335,
+              "minimum": 0.5,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 396.0,
+              "maximum": 396.0,
+              "mean": 326.9565,
+              "minimum": 257.913,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -151.719,
+              "maximum": -151.719,
+              "mean": -151.719,
+              "minimum": -151.719,
+              "samples": 1
+            },
+            "firstFrameSeq": 100,
+            "firstTimePs": 50.0,
+            "id": 14,
+            "labels": {
+              "baseline cavity": 1,
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 120,
+            "lastTimePs": 60.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 14,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 348.309,
+              "maximum": 348.309,
+              "mean": 279.02750000000003,
+              "minimum": 209.746,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -53.968,
+              "maximum": 32.012,
+              "mean": -10.978000000000002,
+              "minimum": -53.968,
+              "samples": 2
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 15,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 15,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 245.158,
+              "maximum": 331.138,
+              "mean": 288.14799999999997,
+              "minimum": 245.158,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -53.308,
+              "maximum": -37.427,
+              "mean": -45.3675,
+              "minimum": -53.308,
+              "samples": 2
+            },
+            "firstFrameSeq": 220,
+            "firstTimePs": 110.0,
+            "id": 23,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 260,
+            "lastTimePs": 130.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 220,
+              "pocketId": 23,
+              "timePs": 110.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 245.818,
+              "maximum": 261.699,
+              "mean": 253.75850000000003,
+              "minimum": 245.818,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -8.291,
+              "maximum": 83.844,
+              "mean": 37.7765,
+              "minimum": -8.291,
+              "samples": 2
+            },
+            "firstFrameSeq": 300,
+            "firstTimePs": 150.0,
+            "id": 28,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 320,
+            "lastTimePs": 160.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 300,
+              "pocketId": 28,
+              "timePs": 150.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 327.627,
+              "maximum": 419.762,
+              "mean": 373.6945,
+              "minimum": 327.627,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 400,
+            "firstTimePs": 200.0,
+            "id": 31,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 440,
+            "lastTimePs": 220.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 440,
+              "pocketId": 31,
+              "timePs": 220.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 132.444,
+              "maximum": 132.444,
+              "mean": 128.0425,
+              "minimum": 123.641,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 480,
+            "firstTimePs": 240.0,
+            "id": 35,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 520,
+            "lastTimePs": 260.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 520,
+              "pocketId": 35,
+              "timePs": 260.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 317.849,
+              "maximum": 317.849,
+              "mean": 296.3375,
+              "minimum": 274.826,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 560,
+            "firstTimePs": 280.0,
+            "id": 37,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 600,
+            "lastTimePs": 300.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 560,
+              "pocketId": 37,
+              "timePs": 280.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 223.941,
+              "maximum": 342.628,
+              "mean": 283.2845,
+              "minimum": 223.941,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 700,
+            "firstTimePs": 350.0,
+            "id": 42,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 720,
+            "lastTimePs": 360.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 720,
+              "pocketId": 42,
+              "timePs": 360.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 440.718,
+              "maximum": 440.718,
+              "mean": 329.1375,
+              "minimum": 217.557,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 780,
+            "firstTimePs": 390.0,
+            "id": 45,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 820,
+            "lastTimePs": 410.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 780,
+              "pocketId": 45,
+              "timePs": 390.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 260.494,
+              "maximum": 466.148,
+              "mean": 363.321,
+              "minimum": 260.494,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -125.534,
+              "maximum": -45.249,
+              "mean": -85.39150000000001,
+              "minimum": -125.534,
+              "samples": 2
+            },
+            "firstFrameSeq": 940,
+            "firstTimePs": 470.0,
+            "id": 57,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 960,
+            "lastTimePs": 480.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 940,
+              "pocketId": 57,
+              "timePs": 470.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 210.384,
+              "maximum": 290.669,
+              "mean": 250.5265,
+              "minimum": 210.384,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 460,
+            "firstTimePs": 230.0,
+            "id": 34,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 520,
+            "lastTimePs": 260.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 460,
+              "pocketId": 34,
+              "timePs": 230.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 331.617,
+              "maximum": 336.381,
+              "mean": 333.999,
+              "minimum": 331.617,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 920,
+            "firstTimePs": 460.0,
+            "id": 55,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 980,
+            "lastTimePs": 490.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 980,
+              "pocketId": 55,
+              "timePs": 490.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0392156862745098,
+            "observedSamples": 2,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 209.597,
+              "maximum": 209.597,
+              "mean": 158.627,
+              "minimum": 107.657,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 1
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 3,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 0,
+            "lastTimePs": 0.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 3,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 335.918,
+              "maximum": 335.918,
+              "mean": 335.918,
+              "minimum": 335.918,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 5,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 40,
+            "lastTimePs": 20.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 5,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 364.187,
+              "maximum": 364.187,
+              "mean": 364.187,
+              "minimum": 364.187,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 60,
+            "firstTimePs": 30.0,
+            "id": 9,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 60,
+            "lastTimePs": 30.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 60,
+              "pocketId": 9,
+              "timePs": 30.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 229.643,
+              "maximum": 229.643,
+              "mean": 229.643,
+              "minimum": 229.643,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 10,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 10,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 185.743,
+              "maximum": 185.743,
+              "mean": 185.743,
+              "minimum": 185.743,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 11,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 11,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 322.204,
+              "maximum": 322.204,
+              "mean": 322.204,
+              "minimum": 322.204,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 35.529,
+              "maximum": 35.529,
+              "mean": 35.529,
+              "minimum": 35.529,
+              "samples": 1
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 12,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 12,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 371.447,
+              "maximum": 371.447,
+              "mean": 371.447,
+              "minimum": 371.447,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 13,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 13,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 188.367,
+              "maximum": 188.367,
+              "mean": 188.367,
+              "minimum": 188.367,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 140,
+            "firstTimePs": 70.0,
+            "id": 18,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 140,
+              "pocketId": 18,
+              "timePs": 70.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 286.572,
+              "maximum": 286.572,
+              "mean": 286.572,
+              "minimum": 286.572,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 160,
+            "firstTimePs": 80.0,
+            "id": 19,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 160,
+            "lastTimePs": 80.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 160,
+              "pocketId": 19,
+              "timePs": 80.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 202.758,
+              "maximum": 202.758,
+              "mean": 202.758,
+              "minimum": 202.758,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 220,
+            "firstTimePs": 110.0,
+            "id": 22,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 220,
+            "lastTimePs": 110.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 220,
+              "pocketId": 22,
+              "timePs": 110.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 415.833,
+              "maximum": 415.833,
+              "mean": 415.833,
+              "minimum": 415.833,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 280,
+            "firstTimePs": 140.0,
+            "id": 26,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 280,
+            "lastTimePs": 140.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 280,
+              "pocketId": 26,
+              "timePs": 140.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 232.839,
+              "maximum": 232.839,
+              "mean": 232.839,
+              "minimum": 232.839,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 420,
+            "firstTimePs": 210.0,
+            "id": 32,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 420,
+            "lastTimePs": 210.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 420,
+              "pocketId": 32,
+              "timePs": 210.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 179.309,
+              "maximum": 179.309,
+              "mean": 179.309,
+              "minimum": 179.309,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 500,
+            "firstTimePs": 250.0,
+            "id": 36,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 500,
+            "lastTimePs": 250.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 500,
+              "pocketId": 36,
+              "timePs": 250.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 337.95,
+              "maximum": 337.95,
+              "mean": 337.95,
+              "minimum": 337.95,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 620,
+            "firstTimePs": 310.0,
+            "id": 39,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 620,
+            "lastTimePs": 310.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 620,
+              "pocketId": 39,
+              "timePs": 310.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 310.574,
+              "maximum": 310.574,
+              "mean": 310.574,
+              "minimum": 310.574,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -39.976,
+              "maximum": -39.976,
+              "mean": -39.976,
+              "minimum": -39.976,
+              "samples": 1
+            },
+            "firstFrameSeq": 680,
+            "firstTimePs": 340.0,
+            "id": 40,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 680,
+            "lastTimePs": 340.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 680,
+              "pocketId": 40,
+              "timePs": 340.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.0196078431372549,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 295.942,
+              "maximum": 295.942,
+              "mean": 295.942,
+              "minimum": 295.942,
+              "samples": 1
+            }
+          }
+        ],
+        "status": "completed",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 57,
+        "trajectoryObservationsIncluded": true
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "calibration",
+      "runId": "c14df761-60a5-431b-ac6b-1c5cba8e973a",
+      "scheduledCommitToAnalysisStartMedianSeconds": 30.773369,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.5000000000016593,
+      "status": "completed",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 57
+    },
+    {
+      "analyzedFrames": 1,
+      "captureOverheadPercent": 0.005848720215995881,
+      "diagnostics": {
+        "maxProteinBondAngstrom": 1.8065261682633698,
+        "minProteinBondAngstrom": 1.183850870794759,
+        "potentialEnergyKjMol": -234342.28829448507,
+        "temperatureK": 300.59151349258605,
+        "timePs": 500.0000000016593,
+        "volumeNm3": 171.63943449523254
+      },
+      "error": "Cloud synchronization unavailable (OperationalError); retrying",
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": 79.493324,
+      "firstInvocationStartup": null,
+      "frameCount": 1,
+      "localAnalysisAvailabilityLagMedianSeconds": 8.968228816986084,
+      "localAnalysisLagSamples": 1,
+      "nsPerDay": 468.6057521935067,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 1,
+          "emptyFrames": 0,
+          "expectedFrames": 1,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 1,
+          "lastSuccessfulFrameSeq": 0,
+          "lastSuccessfulTimePs": 0.0,
+          "notScheduledFrames": 0,
+          "pendingFrames": 0,
+          "successfulFrames": 1,
+          "successfulSampleFraction": 1.0,
+          "successfulTimeRangePs": [
+            0.0,
+            0.0
+          ],
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 1,
+        "coordinateTimeRangePs": [
+          0.0,
+          0.0
+        ],
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": null,
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": 0.0,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "calibration",
+        "pocketObservations": 3,
+        "pocketVolumeAngstrom3": {
+          "last": 333.276,
+          "maximum": 359.545,
+          "mean": 326.17833333333334,
+          "minimum": 285.714,
+          "samples": 3
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "reportedWorkerTimePs": 500.0000000016593,
+        "rmsdAngstrom": {
+          "last": 1.8393409984347248e-14,
+          "maximum": 1.8393409984347248e-14,
+          "mean": 1.8393409984347248e-14,
+          "minimum": 1.8393409984347248e-14,
+          "samples": 1
+        },
+        "runId": "0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [
+          "2433d9e5-0304-4e84-8abc-e0b1d359b04f"
+        ],
+        "sites": [
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 1
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 1,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 0,
+            "lastTimePs": 0.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 1,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 1.0,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 285.714,
+              "maximum": 285.714,
+              "mean": 285.714,
+              "minimum": 285.714,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 1
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 2,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 0,
+            "lastTimePs": 0.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 2,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 1.0,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 359.545,
+              "maximum": 359.545,
+              "mean": 359.545,
+              "minimum": 359.545,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 1
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 3,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 0,
+            "lastTimePs": 0.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 3,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 1.0,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 333.276,
+              "maximum": 333.276,
+              "mean": 333.276,
+              "minimum": 333.276,
+              "samples": 1
+            }
+          }
+        ],
+        "status": "completed",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 3,
+        "trajectoryObservationsIncluded": true
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "baseline",
+      "runId": "0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec",
+      "scheduledCommitToAnalysisStartMedianSeconds": 7.560544,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.5000000000016593,
+      "status": "completed",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 3
+    },
+    {
+      "analyzedFrames": 11,
+      "captureOverheadPercent": 2.447578657228712,
+      "diagnostics": {
+        "maxProteinBondAngstrom": 1.8485375341525472,
+        "minProteinBondAngstrom": 1.1580562551342157,
+        "potentialEnergyKjMol": -234417.09592483507,
+        "temperatureK": 297.4940461064925,
+        "timePs": 99.99999999994834,
+        "volumeNm3": 171.83271507321479
+      },
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": 24.643966,
+      "firstInvocationStartup": null,
+      "frameCount": 201,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": 458.00881083898344,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 11,
+          "emptyFrames": 0,
+          "expectedFrames": 11,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 11,
+          "lastSuccessfulFrameSeq": 200,
+          "lastSuccessfulTimePs": 100.0,
+          "notScheduledFrames": 190,
+          "pendingFrames": 0,
+          "successfulFrames": 11,
+          "successfulSampleFraction": 1.0,
+          "successfulTimeRangePs": [
+            0.0,
+            100.0
+          ],
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 201,
+        "coordinateTimeRangePs": [
+          0.0,
+          100.0
+        ],
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": null,
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": 100.0,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 29,
+        "phase": "calibration",
+        "pocketObservations": 49,
+        "pocketVolumeAngstrom3": {
+          "last": 259.466,
+          "maximum": 410.011,
+          "mean": 284.5799387755102,
+          "minimum": 130.7,
+          "samples": 49
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "reportedWorkerTimePs": 99.99999999994834,
+        "rmsdAngstrom": {
+          "last": 1.2720141288995812,
+          "maximum": 1.369550573114863,
+          "mean": 0.8630101841316732,
+          "minimum": 1.8393409984347248e-14,
+          "samples": 201
+        },
+        "runId": "26f8ce1a-162a-4e1e-8d08-ed3dd9beff0a",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [
+          "0944e36f-50cd-4469-8893-90bb67298b38"
+        ],
+        "sites": [
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 7,
+            "labels": {
+              "candidate opening": 9
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 7,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.8181818181818182,
+            "observedSamples": 9,
+            "persistentSamples": 8,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.8888888888888888,
+              "minimum": 0.333333333333333,
+              "samples": 9
+            },
+            "volumeAngstrom3": {
+              "last": 269.159,
+              "maximum": 406.133,
+              "mean": 283.38888888888886,
+              "minimum": 206.702,
+              "samples": 9
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 6,
+            "labels": {
+              "candidate opening": 7
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 6,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.6363636363636364,
+            "observedSamples": 7,
+            "persistentSamples": 6,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 7
+            },
+            "volumeAngstrom3": {
+              "last": 259.466,
+              "maximum": 352.401,
+              "mean": 266.90914285714285,
+              "minimum": 133.461,
+              "samples": 7
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 60,
+            "firstTimePs": 30.0,
+            "id": 8,
+            "labels": {
+              "candidate opening": 4
+            },
+            "lastFrameSeq": 180,
+            "lastTimePs": 90.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 100,
+              "pocketId": 8,
+              "timePs": 50.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.36363636363636365,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5833333333333335,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 185.407,
+              "maximum": 388.886,
+              "mean": 247.68750000000003,
+              "minimum": 130.7,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -220.538,
+              "maximum": -77.532,
+              "mean": -143.28666666666666,
+              "minimum": -220.538,
+              "samples": 3
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 16,
+            "labels": {
+              "baseline cavity": 3,
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 200,
+              "pocketId": 16,
+              "timePs": 100.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.36363636363636365,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 341.681,
+              "maximum": 341.681,
+              "mean": 249.05399999999997,
+              "minimum": 140.927,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 17,
+            "labels": {
+              "candidate opening": 4
+            },
+            "lastFrameSeq": 180,
+            "lastTimePs": 90.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 160,
+              "pocketId": 17,
+              "timePs": 80.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.36363636363636365,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.75,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 346.487,
+              "maximum": 399.527,
+              "mean": 307.75875,
+              "minimum": 216.618,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -8.505,
+              "maximum": 0.0,
+              "mean": -4.2525,
+              "minimum": -8.505,
+              "samples": 2
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 1,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 20,
+            "lastTimePs": 10.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 1,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 277.954,
+              "maximum": 286.459,
+              "mean": 282.2065,
+              "minimum": 277.954,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 4.74000000000001,
+              "maximum": 4.74000000000001,
+              "mean": 2.370000000000005,
+              "minimum": 0.0,
+              "samples": 2
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 2,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 40,
+            "lastTimePs": 20.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 2,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.8333333333333335,
+              "minimum": 0.666666666666667,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 366.205,
+              "maximum": 366.205,
+              "mean": 363.835,
+              "minimum": 361.465,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 20,
+            "firstTimePs": 10.0,
+            "id": 4,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 60,
+            "lastTimePs": 30.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 60,
+              "pocketId": 4,
+              "timePs": 30.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5833333333333335,
+              "minimum": 0.5,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 390.398,
+              "maximum": 390.398,
+              "mean": 323.74,
+              "minimum": 257.082,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -151.719,
+              "maximum": -151.719,
+              "mean": -151.719,
+              "minimum": -151.719,
+              "samples": 1
+            },
+            "firstFrameSeq": 100,
+            "firstTimePs": 50.0,
+            "id": 14,
+            "labels": {
+              "baseline cavity": 1,
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 120,
+            "lastTimePs": 60.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 14,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 346.991,
+              "maximum": 346.991,
+              "mean": 278.3685,
+              "minimum": 209.746,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -43.989,
+              "maximum": 43.574,
+              "mean": -0.20749999999999602,
+              "minimum": -43.989,
+              "samples": 2
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 15,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 15,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 242.47,
+              "maximum": 330.033,
+              "mean": 286.2515,
+              "minimum": 242.47,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 77.565,
+              "maximum": 77.565,
+              "mean": 33.1605,
+              "minimum": -11.244,
+              "samples": 2
+            },
+            "firstFrameSeq": 180,
+            "firstTimePs": 90.0,
+            "id": 20,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 200,
+              "pocketId": 20,
+              "timePs": 100.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 410.011,
+              "maximum": 410.011,
+              "mean": 365.6065,
+              "minimum": 321.202,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 1
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 3,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 0,
+            "lastTimePs": 0.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 3,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 332.446,
+              "maximum": 332.446,
+              "mean": 332.446,
+              "minimum": 332.446,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 5,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 40,
+            "lastTimePs": 20.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 5,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 376.298,
+              "maximum": 376.298,
+              "mean": 376.298,
+              "minimum": 376.298,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 60,
+            "firstTimePs": 30.0,
+            "id": 9,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 60,
+            "lastTimePs": 30.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 60,
+              "pocketId": 9,
+              "timePs": 30.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 235.884,
+              "maximum": 235.884,
+              "mean": 235.884,
+              "minimum": 235.884,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 10,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 10,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 181.208,
+              "maximum": 181.208,
+              "mean": 181.208,
+              "minimum": 181.208,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 11,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 11,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 328.62,
+              "maximum": 328.62,
+              "mean": 328.62,
+              "minimum": 328.62,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 43.218,
+              "maximum": 43.218,
+              "mean": 43.218,
+              "minimum": 43.218,
+              "samples": 1
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 12,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 12,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 375.664,
+              "maximum": 375.664,
+              "mean": 375.664,
+              "minimum": 375.664,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 13,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 13,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 184.744,
+              "maximum": 184.744,
+              "mean": 184.744,
+              "minimum": 184.744,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 140,
+            "firstTimePs": 70.0,
+            "id": 18,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 140,
+              "pocketId": 18,
+              "timePs": 70.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 287.211,
+              "maximum": 287.211,
+              "mean": 287.211,
+              "minimum": 287.211,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 160,
+            "firstTimePs": 80.0,
+            "id": 19,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 160,
+            "lastTimePs": 80.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 160,
+              "pocketId": 19,
+              "timePs": 80.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 205.461,
+              "maximum": 205.461,
+              "mean": 205.461,
+              "minimum": 205.461,
+              "samples": 1
+            }
+          }
+        ],
+        "status": "completed",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 20,
+        "trajectoryObservationsIncluded": true
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "calibration",
+      "runId": "26f8ce1a-162a-4e1e-8d08-ed3dd9beff0a",
+      "scheduledCommitToAnalysisStartMedianSeconds": 13.863421,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.09999999999994834,
+      "status": "completed",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 20
+    },
+    {
+      "analyzedFrames": 0,
+      "captureOverheadPercent": null,
+      "diagnostics": null,
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": null,
+      "firstInvocationStartup": null,
+      "frameCount": 0,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": null,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 0,
+          "emptyFrames": 0,
+          "expectedFrames": 0,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 0,
+          "lastSuccessfulFrameSeq": null,
+          "lastSuccessfulTimePs": null,
+          "notScheduledFrames": 0,
+          "pendingFrames": 0,
+          "successfulFrames": 0,
+          "successfulSampleFraction": null,
+          "successfulTimeRangePs": null,
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 0,
+        "coordinateTimeRangePs": null,
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": "Fixture or auxiliary preparation/calibration/analysis allocation; not a fresh trajectory.",
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": null,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "production",
+        "pocketObservations": 0,
+        "pocketVolumeAngstrom3": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "rmsdAngstrom": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "runId": "ce1b093a-1083-446d-8d53-f42692e822c3",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [],
+        "sites": [],
+        "status": "completed",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 0,
+        "trajectoryObservationsIncluded": false
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "analysis",
+      "runId": "ce1b093a-1083-446d-8d53-f42692e822c3",
+      "scheduledCommitToAnalysisStartMedianSeconds": null,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.0,
+      "status": "completed",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 0
+    },
+    {
+      "analyzedFrames": 0,
+      "captureOverheadPercent": null,
+      "diagnostics": null,
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": null,
+      "firstInvocationStartup": null,
+      "frameCount": 0,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": null,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 0,
+          "emptyFrames": 0,
+          "expectedFrames": 0,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 0,
+          "lastSuccessfulFrameSeq": null,
+          "lastSuccessfulTimePs": null,
+          "notScheduledFrames": 0,
+          "pendingFrames": 0,
+          "successfulFrames": 0,
+          "successfulSampleFraction": null,
+          "successfulTimeRangePs": null,
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 0,
+        "coordinateTimeRangePs": null,
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": "Fixture or auxiliary preparation/calibration/analysis allocation; not a fresh trajectory.",
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": null,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "calibration",
+        "pocketObservations": 0,
+        "pocketVolumeAngstrom3": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "rmsdAngstrom": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "runId": "4716e224-ab97-4537-b1b1-b70443bb5677",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [],
+        "sites": [],
+        "status": "pending_review",
+        "targetId": "3DMV",
+        "totalTrackedSites": 0,
+        "trajectoryObservationsIncluded": false
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "prepare",
+      "runId": "4716e224-ab97-4537-b1b1-b70443bb5677",
+      "scheduledCommitToAnalysisStartMedianSeconds": null,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.0,
+      "status": "pending_review",
+      "targetId": "3DMV",
+      "trackedSiteCount": 0
+    },
+    {
+      "analyzedFrames": 0,
+      "captureOverheadPercent": 0.0540688057173887,
+      "diagnostics": {
+        "maxProteinBondAngstrom": 1.8485375341525472,
+        "minProteinBondAngstrom": 1.158056255134216,
+        "potentialEnergyKjMol": -234417.09592483507,
+        "temperatureK": 297.4940461064925,
+        "timePs": 99.99999999994834,
+        "volumeNm3": 171.83271507321479
+      },
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": 34.548057,
+      "firstInvocationStartup": null,
+      "frameCount": 1,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": 456.63660303447807,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 0,
+          "emptyFrames": 0,
+          "expectedFrames": 1,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 0,
+          "lastSuccessfulFrameSeq": null,
+          "lastSuccessfulTimePs": null,
+          "notScheduledFrames": 0,
+          "pendingFrames": 1,
+          "successfulFrames": 0,
+          "successfulSampleFraction": 0.0,
+          "successfulTimeRangePs": null,
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 1,
+        "coordinateTimeRangePs": [
+          0.0,
+          0.0
+        ],
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": null,
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": 0.0,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "calibration",
+        "pocketObservations": 0,
+        "pocketVolumeAngstrom3": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "reportedWorkerTimePs": 99.99999999994834,
+        "rmsdAngstrom": {
+          "last": 1.5995000695894877e-14,
+          "maximum": 1.5995000695894877e-14,
+          "mean": 1.5995000695894877e-14,
+          "minimum": 1.5995000695894877e-14,
+          "samples": 1
+        },
+        "runId": "0ba8f2e0-205e-47ba-b28d-82a621e5bf01",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [
+          "59f5f87f-b44b-4af1-840d-dcb6a4261297"
+        ],
+        "sites": [],
+        "status": "completed",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 0,
+        "trajectoryObservationsIncluded": true
+      },
+      "pendingAnalysisFrames": 1,
+      "phase": "baseline",
+      "runId": "0ba8f2e0-205e-47ba-b28d-82a621e5bf01",
+      "scheduledCommitToAnalysisStartMedianSeconds": null,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.09999999999994834,
+      "status": "completed",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 0
+    },
+    {
+      "analyzedFrames": 11,
+      "captureOverheadPercent": 57.218996916113305,
+      "diagnostics": {
+        "maxProteinBondAngstrom": 1.8485375341525472,
+        "minProteinBondAngstrom": 1.158056255134216,
+        "potentialEnergyKjMol": -234417.0959248353,
+        "temperatureK": 297.4940461064925,
+        "timePs": 99.99999999994834,
+        "volumeNm3": 171.83271507321479
+      },
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": 27.887558,
+      "firstInvocationStartup": null,
+      "frameCount": 201,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": 270.9596067154937,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 11,
+          "emptyFrames": 0,
+          "expectedFrames": 11,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 11,
+          "lastSuccessfulFrameSeq": 200,
+          "lastSuccessfulTimePs": 100.0,
+          "notScheduledFrames": 190,
+          "pendingFrames": 0,
+          "successfulFrames": 11,
+          "successfulSampleFraction": 1.0,
+          "successfulTimeRangePs": [
+            0.0,
+            100.0
+          ],
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 201,
+        "coordinateTimeRangePs": [
+          0.0,
+          100.0
+        ],
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": null,
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": 100.0,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 29,
+        "phase": "calibration",
+        "pocketObservations": 49,
+        "pocketVolumeAngstrom3": {
+          "last": 259.466,
+          "maximum": 413.51,
+          "mean": 285.59944897959184,
+          "minimum": 131.447,
+          "samples": 49
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "reportedWorkerTimePs": 99.99999999994834,
+        "rmsdAngstrom": {
+          "last": 1.2720141288995834,
+          "maximum": 1.3695505731148632,
+          "mean": 0.8630101841316732,
+          "minimum": 1.5509361611616747e-14,
+          "samples": 201
+        },
+        "runId": "7b9ed408-339a-43ea-82fb-3fff8f27978d",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [
+          "1200868b-f63c-4a64-af56-06b09cb455b2"
+        ],
+        "sites": [
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 7,
+            "labels": {
+              "candidate opening": 9
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 7,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.8181818181818182,
+            "observedSamples": 9,
+            "persistentSamples": 8,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.8888888888888888,
+              "minimum": 0.333333333333333,
+              "samples": 9
+            },
+            "volumeAngstrom3": {
+              "last": 265.47,
+              "maximum": 413.51,
+              "mean": 282.4094444444445,
+              "minimum": 201.274,
+              "samples": 9
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 6,
+            "labels": {
+              "candidate opening": 7
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 6,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.6363636363636364,
+            "observedSamples": 7,
+            "persistentSamples": 6,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 7
+            },
+            "volumeAngstrom3": {
+              "last": 259.466,
+              "maximum": 355.492,
+              "mean": 268.30242857142855,
+              "minimum": 133.168,
+              "samples": 7
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 60,
+            "firstTimePs": 30.0,
+            "id": 8,
+            "labels": {
+              "candidate opening": 4
+            },
+            "lastFrameSeq": 180,
+            "lastTimePs": 90.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 100,
+              "pocketId": 8,
+              "timePs": 50.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.36363636363636365,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5833333333333335,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 189.107,
+              "maximum": 394.334,
+              "mean": 252.99325,
+              "minimum": 131.447,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -219.965,
+              "maximum": -79.624,
+              "mean": -143.92633333333333,
+              "minimum": -219.965,
+              "samples": 3
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 16,
+            "labels": {
+              "baseline cavity": 3,
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 200,
+              "pocketId": 16,
+              "timePs": 100.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.36363636363636365,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.6666666666666667,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 341.537,
+              "maximum": 341.537,
+              "mean": 248.83825000000002,
+              "minimum": 141.9,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 17,
+            "labels": {
+              "candidate opening": 4
+            },
+            "lastFrameSeq": 180,
+            "lastTimePs": 90.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 160,
+              "pocketId": 17,
+              "timePs": 80.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.36363636363636365,
+            "observedSamples": 4,
+            "persistentSamples": 3,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 0.75,
+              "minimum": 0.333333333333333,
+              "samples": 4
+            },
+            "volumeAngstrom3": {
+              "last": 351.539,
+              "maximum": 401.607,
+              "mean": 310.19325000000003,
+              "minimum": 218.154,
+              "samples": 4
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 1.22000000000003,
+              "maximum": 1.22000000000003,
+              "mean": 0.610000000000015,
+              "minimum": 0.0,
+              "samples": 2
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 1,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 20,
+            "lastTimePs": 10.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 20,
+              "pocketId": 1,
+              "timePs": 10.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 291.54,
+              "maximum": 291.54,
+              "mean": 290.93,
+              "minimum": 290.32,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 2.214,
+              "maximum": 2.214,
+              "mean": 1.107,
+              "minimum": 0.0,
+              "samples": 2
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 2,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 40,
+            "lastTimePs": 20.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 2,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 1.0,
+              "mean": 0.8333333333333335,
+              "minimum": 0.666666666666667,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 364.079,
+              "maximum": 364.079,
+              "mean": 362.972,
+              "minimum": 361.865,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 20,
+            "firstTimePs": 10.0,
+            "id": 4,
+            "labels": {
+              "candidate opening": 2
+            },
+            "lastFrameSeq": 60,
+            "lastTimePs": 30.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 60,
+              "pocketId": 4,
+              "timePs": 30.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5833333333333335,
+              "minimum": 0.5,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 376.436,
+              "maximum": 376.436,
+              "mean": 312.2385,
+              "minimum": 248.041,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -154.5,
+              "maximum": -154.5,
+              "mean": -154.5,
+              "minimum": -154.5,
+              "samples": 1
+            },
+            "firstFrameSeq": 100,
+            "firstTimePs": 50.0,
+            "id": 14,
+            "labels": {
+              "baseline cavity": 1,
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 120,
+            "lastTimePs": 60.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 14,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 356.296,
+              "maximum": 356.296,
+              "mean": 281.83050000000003,
+              "minimum": 207.365,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": -40.704,
+              "maximum": 46.977,
+              "mean": 3.136499999999998,
+              "minimum": -40.704,
+              "samples": 2
+            },
+            "firstFrameSeq": 120,
+            "firstTimePs": 60.0,
+            "id": 15,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 120,
+              "pocketId": 15,
+              "timePs": 60.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 249.616,
+              "maximum": 337.297,
+              "mean": 293.4565,
+              "minimum": 249.616,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 62.806,
+              "maximum": 62.806,
+              "mean": 21.139499999999998,
+              "minimum": -20.527,
+              "samples": 2
+            },
+            "firstFrameSeq": 180,
+            "firstTimePs": 90.0,
+            "id": 20,
+            "labels": {
+              "baseline cavity": 2
+            },
+            "lastFrameSeq": 200,
+            "lastTimePs": 100.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 200,
+              "pocketId": 20,
+              "timePs": 100.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.18181818181818182,
+            "observedSamples": 2,
+            "persistentSamples": 1,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.666666666666667,
+              "maximum": 0.666666666666667,
+              "mean": 0.5,
+              "minimum": 0.333333333333333,
+              "samples": 2
+            },
+            "volumeAngstrom3": {
+              "last": 404.535,
+              "maximum": 404.535,
+              "mean": 362.86850000000004,
+              "minimum": 321.202,
+              "samples": 2
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 1
+            },
+            "firstFrameSeq": 0,
+            "firstTimePs": 0.0,
+            "id": 3,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 0,
+            "lastTimePs": 0.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 0,
+              "pocketId": 3,
+              "timePs": 0.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 1.0,
+              "maximum": 1.0,
+              "mean": 1.0,
+              "minimum": 1.0,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 341.729,
+              "maximum": 341.729,
+              "mean": 341.729,
+              "minimum": 341.729,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 40,
+            "firstTimePs": 20.0,
+            "id": 5,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 40,
+            "lastTimePs": 20.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 40,
+              "pocketId": 5,
+              "timePs": 20.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 376.144,
+              "maximum": 376.144,
+              "mean": 376.144,
+              "minimum": 376.144,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 60,
+            "firstTimePs": 30.0,
+            "id": 9,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 60,
+            "lastTimePs": 30.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 60,
+              "pocketId": 9,
+              "timePs": 30.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 229.376,
+              "maximum": 229.376,
+              "mean": 229.376,
+              "minimum": 229.376,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 10,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 10,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 182.011,
+              "maximum": 182.011,
+              "mean": 182.011,
+              "minimum": 182.011,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 11,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 11,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 326.374,
+              "maximum": 326.374,
+              "mean": 326.374,
+              "minimum": 326.374,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": 36.925,
+              "maximum": 36.925,
+              "mean": 36.925,
+              "minimum": 36.925,
+              "samples": 1
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 12,
+            "labels": {
+              "baseline cavity": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 12,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 378.654,
+              "maximum": 378.654,
+              "mean": 378.654,
+              "minimum": 378.654,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 80,
+            "firstTimePs": 40.0,
+            "id": 13,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 80,
+            "lastTimePs": 40.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 80,
+              "pocketId": 13,
+              "timePs": 40.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 185.566,
+              "maximum": 185.566,
+              "mean": 185.566,
+              "minimum": 185.566,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 140,
+            "firstTimePs": 70.0,
+            "id": 18,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 140,
+            "lastTimePs": 70.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 140,
+              "pocketId": 18,
+              "timePs": 70.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 293.533,
+              "maximum": 293.533,
+              "mean": 293.533,
+              "minimum": 293.533,
+              "samples": 1
+            }
+          },
+          {
+            "deltaVolumeAngstrom3": {
+              "last": null,
+              "maximum": null,
+              "mean": null,
+              "minimum": null,
+              "samples": 0
+            },
+            "firstFrameSeq": 160,
+            "firstTimePs": 80.0,
+            "id": 19,
+            "labels": {
+              "candidate opening": 1
+            },
+            "lastFrameSeq": 160,
+            "lastTimePs": 80.0,
+            "maximumVolumeFrame": {
+              "frameSeq": 160,
+              "pocketId": 19,
+              "timePs": 80.0
+            },
+            "observedFractionOfSuccessfulSamples": 0.09090909090909091,
+            "observedSamples": 1,
+            "persistentSamples": 0,
+            "preparationSensitiveResidues": [],
+            "preparationSensitiveSamples": 0,
+            "preparationSensitivityUnknownSamples": 0,
+            "referenceSites": [],
+            "rollingSamplePersistence": {
+              "last": 0.333333333333333,
+              "maximum": 0.333333333333333,
+              "mean": 0.333333333333333,
+              "minimum": 0.333333333333333,
+              "samples": 1
+            },
+            "volumeAngstrom3": {
+              "last": 204.493,
+              "maximum": 204.493,
+              "mean": 204.493,
+              "minimum": 204.493,
+              "samples": 1
+            }
+          }
+        ],
+        "status": "completed",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 20,
+        "trajectoryObservationsIncluded": true
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "calibration",
+      "runId": "7b9ed408-339a-43ea-82fb-3fff8f27978d",
+      "scheduledCommitToAnalysisStartMedianSeconds": 907.079293,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.09999999999994834,
+      "status": "completed",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 20
+    },
+    {
+      "analyzedFrames": 0,
+      "captureOverheadPercent": null,
+      "diagnostics": null,
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": null,
+      "firstInvocationStartup": null,
+      "frameCount": 0,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": null,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 0,
+          "emptyFrames": 0,
+          "expectedFrames": 0,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 0,
+          "lastSuccessfulFrameSeq": null,
+          "lastSuccessfulTimePs": null,
+          "notScheduledFrames": 0,
+          "pendingFrames": 0,
+          "successfulFrames": 0,
+          "successfulSampleFraction": null,
+          "successfulTimeRangePs": null,
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 0,
+        "coordinateTimeRangePs": null,
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": "Fixture or auxiliary preparation/calibration/analysis allocation; not a fresh trajectory.",
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": null,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "calibration",
+        "pocketObservations": 0,
+        "pocketVolumeAngstrom3": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "rmsdAngstrom": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "runId": "2f36009c-aa9f-4f9b-be1c-32476ca7662a",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [],
+        "sites": [],
+        "status": "pending_review",
+        "targetId": "1PY2",
+        "totalTrackedSites": 0,
+        "trajectoryObservationsIncluded": false
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "calibrate",
+      "runId": "2f36009c-aa9f-4f9b-be1c-32476ca7662a",
+      "scheduledCommitToAnalysisStartMedianSeconds": null,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.0,
+      "status": "pending_review",
+      "targetId": "1PY2",
+      "trackedSiteCount": 0
+    },
+    {
+      "analyzedFrames": 0,
+      "captureOverheadPercent": null,
+      "diagnostics": null,
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": null,
+      "firstInvocationStartup": null,
+      "frameCount": 0,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": null,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 0,
+          "emptyFrames": 0,
+          "expectedFrames": 0,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 0,
+          "lastSuccessfulFrameSeq": null,
+          "lastSuccessfulTimePs": null,
+          "notScheduledFrames": 0,
+          "pendingFrames": 0,
+          "successfulFrames": 0,
+          "successfulSampleFraction": null,
+          "successfulTimeRangePs": null,
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 0,
+        "coordinateTimeRangePs": null,
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": "Fixture or auxiliary preparation/calibration/analysis allocation; not a fresh trajectory.",
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": null,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "calibration",
+        "pocketObservations": 0,
+        "pocketVolumeAngstrom3": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "rmsdAngstrom": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "runId": "334c8598-001e-4233-9a63-28b46259d830",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [],
+        "sites": [],
+        "status": "pending_review",
+        "targetId": "3DMX",
+        "totalTrackedSites": 0,
+        "trajectoryObservationsIncluded": false
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "calibrate",
+      "runId": "334c8598-001e-4233-9a63-28b46259d830",
+      "scheduledCommitToAnalysisStartMedianSeconds": null,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.0,
+      "status": "pending_review",
+      "targetId": "3DMX",
+      "trackedSiteCount": 0
+    },
+    {
+      "analyzedFrames": 0,
+      "captureOverheadPercent": null,
+      "diagnostics": null,
+      "error": null,
+      "failedAnalysisFrames": 0,
+      "firstFrameLatencySeconds": null,
+      "firstInvocationStartup": null,
+      "frameCount": 0,
+      "localAnalysisAvailabilityLagMedianSeconds": null,
+      "localAnalysisLagSamples": 0,
+      "nsPerDay": null,
+      "observations": {
+        "analysis": {
+          "calibratedFrames": 0,
+          "emptyFrames": 0,
+          "expectedFrames": 0,
+          "failedFrames": 0,
+          "failedSamples": [],
+          "framesWithPockets": 0,
+          "lastSuccessfulFrameSeq": null,
+          "lastSuccessfulTimePs": null,
+          "notScheduledFrames": 0,
+          "pendingFrames": 0,
+          "successfulFrames": 0,
+          "successfulSampleFraction": null,
+          "successfulTimeRangePs": null,
+          "uncalibratedOrUnknownFrames": 0,
+          "unknownStatusFrames": 0
+        },
+        "coordinateFrames": 0,
+        "coordinateTimeRangePs": null,
+        "detailLimitNotice": "Only detailed site records are limited. Aggregate statistics include all stored observations; full per-frame measurements remain in SQLite.",
+        "detailedSitesLimit": 50,
+        "detailedSitesRanking": "observedSamples descending, persistentSamples descending, id ascending",
+        "eligibleForReplicaSummary": false,
+        "exclusionReason": "Fixture or auxiliary preparation/calibration/analysis allocation; not a fresh trajectory.",
+        "interpretation": "Descriptive observations of stored simulation frames only. Sample fractions and rolling persistence are not equilibrium populations. Time-range endpoints do not imply continuous analysis coverage. Reference residue overlap does not establish matching geometry, affinity, novelty, pocket discovery or ensemble convergence.",
+        "latestCoordinateTimePs": null,
+        "omittedDetailedSites": 0,
+        "persistentPocketObservations": 0,
+        "phase": "calibration",
+        "pocketObservations": 0,
+        "pocketVolumeAngstrom3": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "preparationSensitivePocketObservations": 0,
+        "preparationSensitivityUnknownObservations": 0,
+        "referenceComparisonBasis": "Report-time residue comparison against the pinned static ligand neighborhoods; no geometry is generated.",
+        "referenceOverlapPocketObservations": 0,
+        "rmsdAngstrom": {
+          "last": null,
+          "maximum": null,
+          "mean": null,
+          "minimum": null,
+          "samples": 0
+        },
+        "runId": "10eca7eb-693a-445b-835c-386617094ae1",
+        "schemaVersion": 1,
+        "seed": 42,
+        "segmentIds": [],
+        "sites": [],
+        "status": "pending_review",
+        "targetId": "1UBQ",
+        "totalTrackedSites": 0,
+        "trajectoryObservationsIncluded": false
+      },
+      "pendingAnalysisFrames": 0,
+      "phase": "prepare",
+      "runId": "10eca7eb-693a-445b-835c-386617094ae1",
+      "scheduledCommitToAnalysisStartMedianSeconds": null,
+      "seed": 42,
+      "segmentHistory": [],
+      "simulatedNs": 0.0,
+      "status": "pending_review",
+      "targetId": "1UBQ",
+      "trackedSiteCount": 0
+    }
+  ],
+  "schemaVersion": 1,
+  "startupMedianSeconds": null,
+  "startupRangeSeconds": null,
+  "throughputMedianNsPerDay": null,
+  "totalProductionNs": 0
+}

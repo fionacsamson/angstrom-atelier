@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { canInterpolate, type Trajectory } from '@/lib/molecular';
+import { canInterpolate, latestAnalysisFrame, type Frame, type Trajectory } from '@/lib/molecular';
 
-type Props = { data: Trajectory; position: number; selected: number | null; onSelect: (id: number) => void; showPockets: boolean; representation: string; rotate: boolean; reset: number; focus: number; onFps?: (fps: number) => void };
+type Props = { data: Trajectory; position: number; measurementFrame?: Frame; selected: number | null; onSelect: (id: number) => void; showPockets: boolean; representation: string; rotate: boolean; reset: number; focus: number; onFps?: (fps: number) => void };
 
 export default function ProteinViewer(props: Props) {
   const host = useRef<HTMLDivElement>(null), labels = useRef<HTMLDivElement>(null), latest = useRef(props);
@@ -91,11 +91,17 @@ export default function ProteinViewer(props: Props) {
     let raf = 0, lastGeometry = '', lastPocketKey = '', previousPockets: unknown = null, lastFocus = props.focus, lastReset = props.reset;
     let fpsStart = performance.now(), fpsFrames = 0, molecularUpdates = 0;
     const draw = (now: number) => {
-      const p = latest.current, frameIndex = Math.max(0, Math.min(p.data.frames.length - 1, Math.floor(p.position))), f = p.data.frames[frameIndex];
-      if (!f) { raf = requestAnimationFrame(draw); return; }
-      const next = p.data.frames[Math.min(frameIndex + 1, p.data.frames.length - 1)];
-      const fraction = canInterpolate(f, next) ? p.position - frameIndex : 0;
-      const geomKey = `${f.seq}:${fraction.toFixed(5)}:${p.representation}:${p.selected}:${p.showPockets}`;
+      const p = latest.current;
+      // A target switch can update props before React disposes this renderer.
+      // Its atom and ribbon buffers belong exclusively to the original topology.
+      if (p.data.runId !== data.runId || p.data.pdbId !== data.pdbId || p.data.metadata.topologyHash !== data.metadata.topologyHash) { raf = requestAnimationFrame(draw); return; }
+      const frameIndex = Math.max(0, Math.min(p.data.frames.length - 1, Math.floor(p.position))), f = p.data.frames[frameIndex];
+      if (!f || f.xyz.length !== coords.length) { raf = requestAnimationFrame(draw); return; }
+      const measurement = latestAnalysisFrame(p.measurementFrame ? [p.measurementFrame] : [], f);
+      const candidate = p.data.frames[Math.min(frameIndex + 1, p.data.frames.length - 1)];
+      const next = canInterpolate(f, candidate) ? candidate : f;
+      const fraction = next !== f ? p.position - frameIndex : 0;
+      const geomKey = `${f.segmentId}:${f.seq}:${fraction.toFixed(5)}:${p.representation}:${p.selected}:${p.showPockets}:${measurement?.seq}`;
       if (geomKey !== lastGeometry) {
         lastGeometry = geomKey; molecularUpdates++;
         for (let i = 0; i < coords.length; i++) { const a = f.xyz[i], b = next.xyz[i]; coords[i].set(a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction, a[2] + (b[2] - a[2]) * fraction); }
@@ -121,7 +127,7 @@ export default function ProteinViewer(props: Props) {
         if (atoms.visible) {
           heavy.forEach((index, i) => { dummy.position.copy(coords[index]); dummy.scale.setScalar(p.representation === 'spacefill' ? vdw[data.atoms[index].element] || 1.7 : .34); dummy.updateMatrix(); atoms.setMatrixAt(i, dummy.matrix); }); atoms.instanceMatrix.needsUpdate = true;
         }
-        const selected = f.pockets.find(pk => pk.id === p.selected), residues = new Set(selected?.residues || []);
+        const selected = measurement?.pockets.find(pk => pk.id === p.selected), residues = new Set(selected?.residues || []);
         let offset = 0;
         for (const [a, b] of data.bonds) {
           if (data.atoms[a].element === 'H' || data.atoms[b].element === 'H') continue;
@@ -131,27 +137,32 @@ export default function ProteinViewer(props: Props) {
         }
         lineGeo.setDrawRange(0, offset / 3); lineGeo.attributes.position.needsUpdate = true;
       }
-      const pkKey = `${f.seq}:${p.selected}:${p.showPockets}`;
-      if (pkKey !== lastPocketKey || previousPockets !== f.pockets) {
-        lastPocketKey = pkKey; previousPockets = f.pockets; clearPockets();
-        if (p.showPockets) for (const pk of f.pockets) {
+      const pkKey = `${measurement?.segmentId}:${measurement?.seq}:${p.selected}:${p.showPockets}`;
+      if (pkKey !== lastPocketKey || previousPockets !== measurement?.pockets) {
+        lastPocketKey = pkKey; previousPockets = measurement?.pockets; clearPockets();
+        if (p.showPockets) for (const pk of measurement?.pockets || []) {
           if (pk.persistent === false) continue;
           const cloud = new THREE.InstancedMesh(pocketGeo, pk.id === p.selected ? chosenMat : pocketMat, pk.points.length); cloud.frustumCulled = false;
           pk.points.forEach((v, i) => { dummy.position.set(v[0], v[1], v[2]); dummy.scale.setScalar(pk.radii?.[i] ?? 1); dummy.updateMatrix(); cloud.setMatrixAt(i, dummy.matrix); }); pocketGroup.add(cloud);
           const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: pk.id === p.selected ? .65 : .4 })); sprite.position.set(pk.center[0], pk.center[1], pk.center[2]); sprite.scale.setScalar(12); pocketGroup.add(sprite);
         }
       }
-      // A held measurement is not a computed intermediate cavity; fade its geometry between keyframes.
-      pocketGroup.visible = p.showPockets; pocketMat.opacity = .21 * (1 - fraction * .8); chosenMat.opacity = .3 * (1 - fraction * .8);
+      // Keep the most recent measured alpha spheres fixed, not interpolated with
+      // the moving protein. Their source time is displayed by the parent view.
+      // Alpha spheres overlap heavily; low opacity keeps their measured extent
+      // visible without obscuring the protein behind accumulated layers.
+      pocketGroup.visible = p.showPockets && !!measurement; pocketMat.opacity = .025; chosenMat.opacity = .035;
       if (p.reset !== lastReset) { lastReset = p.reset; controls.target.copy(center); camera.position.copy(defaultPosition); }
-      if (p.focus !== lastFocus) { lastFocus = p.focus; const pk = f.pockets.find(x => x.id === p.selected); if (pk) { projected.copy(camera.position).sub(controls.target).normalize(); controls.target.set(pk.center[0], pk.center[1], pk.center[2]); camera.position.copy(controls.target).addScaledVector(projected, 28); } }
+      if (p.focus !== lastFocus) { lastFocus = p.focus; const pk = measurement?.pockets.find(x => x.id === p.selected); if (pk) { projected.copy(camera.position).sub(controls.target).normalize(); controls.target.set(pk.center[0], pk.center[1], pk.center[2]); camera.position.copy(controls.target).addScaledVector(projected, 28); } }
       controls.autoRotate = p.rotate; controls.update(); renderer.render(scene, camera);
-      labels.current?.querySelectorAll<HTMLButtonElement>('button').forEach(button => { const pk = f.pockets.find(x => String(x.id) === button.dataset.id); if (!pk) { button.style.visibility = 'hidden'; return; } projected.set(pk.center[0], pk.center[1], pk.center[2]).project(camera); button.style.left = `${(projected.x * .5 + .5) * el.clientWidth}px`; button.style.top = `${(-projected.y * .5 + .5) * el.clientHeight}px`; button.style.visibility = projected.z > 1 || Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1 ? 'hidden' : 'visible'; });
+      labels.current?.querySelectorAll<HTMLButtonElement>('button').forEach(button => { const pk = measurement?.pockets.find(x => String(x.id) === button.dataset.id); if (!pk) { button.style.visibility = 'hidden'; return; } projected.set(pk.center[0], pk.center[1], pk.center[2]).project(camera); button.style.left = `${(projected.x * .5 + .5) * el.clientWidth}px`; button.style.top = `${(-projected.y * .5 + .5) * el.clientHeight}px`; button.style.visibility = projected.z > 1 || Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1 ? 'hidden' : 'visible'; });
       fpsFrames++;
       if (now - fpsStart >= 1000) {
         const fps = Math.round(fpsFrames * 1000 / (now - fpsStart)); p.onFps?.(fps);
         renderer.domElement.dataset.renderFps = String(fps); renderer.domElement.dataset.molecularUpdatesPerSecond = String(molecularUpdates * 1000 / (now - fpsStart)); renderer.domElement.dataset.geometries = String(renderer.info.memory.geometries); renderer.domElement.dataset.textures = String(renderer.info.memory.textures);
-        (window as Window & { atelierDiagnostics?: unknown }).atelierDiagnostics = { fps, molecularUpdatesPerSecond: molecularUpdates * 1000 / (now - fpsStart), geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, atomCount: coords.length, topologyHash: p.data.metadata.topologyHash, frameSeq: f.seq, measuredPocketFrameSeq: f.seq, interpolationFraction: fraction };
+        renderer.domElement.dataset.measuredPocketFrameSeq = measurement ? String(measurement.seq) : '';
+        renderer.domElement.dataset.measuredPocketTimePs = measurement ? String(measurement.timePs) : '';
+        (window as Window & { atelierDiagnostics?: unknown }).atelierDiagnostics = { fps, molecularUpdatesPerSecond: molecularUpdates * 1000 / (now - fpsStart), geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, atomCount: coords.length, topologyHash: p.data.metadata.topologyHash, frameSeq: f.seq, measuredPocketFrameSeq: measurement?.seq ?? null, measuredPocketTimePs: measurement?.timePs ?? null, interpolationFraction: fraction };
         fpsStart = now; fpsFrames = 0; molecularUpdates = 0;
       }
       raf = requestAnimationFrame(draw);
@@ -160,5 +171,6 @@ export default function ProteinViewer(props: Props) {
     return () => { cancelAnimationFrame(raf); observer.disconnect(); controls.dispose(); clearPockets(); for (const r of ribbons) r.mesh.geometry.dispose(); ribbonMat.dispose(); atoms.dispose(); atomGeo.dispose(); atomMat.dispose(); lineGeo.dispose(); lineMat.dispose(); pocketGeo.dispose(); pocketMat.dispose(); chosenMat.dispose(); glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   }, [props.data.metadata.topologyHash, props.data.runId, props.data.pdbId]);
   const frame = props.data.frames[Math.max(0, Math.min(props.data.frames.length - 1, Math.floor(props.position)))];
-  return <><div ref={host} className="protein-canvas" /><div ref={labels} className="pocket-labels">{props.showPockets && frame?.pockets.filter(p => p.persistent !== false).map(p => <button key={p.id} className={`pocket-pin ${props.selected === p.id ? 'selected' : ''}`} data-id={p.id} onClick={() => props.onSelect(p.id)} aria-label={`Select cavity ${p.id} measured at ${frame.timePs} picoseconds`}><span />P{String(p.id).padStart(2, '0')}</button>)}</div>{error && <div role="alert" className="viewer-error">{error}</div>}</>;
+  const measurement = latestAnalysisFrame(props.measurementFrame ? [props.measurementFrame] : [], frame);
+  return <><div ref={host} className="protein-canvas" /><div ref={labels} className="pocket-labels">{props.showPockets && measurement?.pockets.filter(p => p.persistent !== false).map(p => <button key={p.id} className={`pocket-pin ${props.selected === p.id ? 'selected' : ''}`} data-id={p.id} onClick={() => props.onSelect(p.id)} aria-label={`Select cavity ${p.id} measured at ${measurement.timePs} picoseconds`}><span />P{String(p.id).padStart(2, '0')}</button>)}</div>{error && <div role="alert" className="viewer-error">{error}</div>}</>;
 }

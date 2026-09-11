@@ -148,6 +148,25 @@ def _versions() -> dict:
         if distribution.metadata.get("Name", "").lower().startswith(("nvidia-", "openmm-cuda"))))
     return result
 
+def source_provenance(source_directory: Path | None = None) -> dict:
+    """Hash packaged source bytes on this worker, separately from preparation identity.
+
+    This is evaluated per production segment so deployments changing between
+    preparation and production or continuation remain distinguishable. Missing
+    files are explicit; a dependency version is never substituted for source.
+    """
+    directory = Path(source_directory) if source_directory is not None else Path(__file__).resolve().parent
+    sources, unavailable = {}, []
+    for filename in ('simulation.py', 'targets.py', 'pockets.py', 'reference_sites.py', 'modal_app.py'):
+        key = 'backend/' + filename
+        try:
+            sources[key] = sha256((directory / filename).read_bytes())
+        except OSError as error:
+            sources[key] = None
+            unavailable.append({'path': key, 'errorType': type(error).__name__})
+    return {'algorithm': 'sha256', 'files': sources, 'complete': not unavailable,
+            'unavailable': unavailable, 'basis': 'Exact source bytes packaged in this worker invocation'}
+
 def runtime_provenance(platform_name: str, simulation=None) -> dict:
     """Record observed hardware per segment, without changing immutable run topology."""
     hardware = {"openmmPlatform": platform_name, "machine": hardware_platform.machine(),
@@ -173,7 +192,7 @@ def runtime_provenance(platform_name: str, simulation=None) -> dict:
             hardware['gpus'] = []
             hardware['gpuQueryStatus'] = 'unavailable'
             hardware['gpuQueryErrorType'] = type(error).__name__
-    return {'software': _versions(), 'hardware': hardware}
+    return {'software': _versions(), 'hardware': hardware, 'source': source_provenance()}
 
 def analysis_status_for_time(time_ps: float) -> str:
     sample = time_ps / PROTOCOL['analysisIntervalPs']

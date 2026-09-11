@@ -20,7 +20,7 @@ The fixture uses implicit solvent and a heuristic cavity detector. It is labeled
 
 ## Run fresh MD
 
-Authenticate the local Modal SDK, configure the workspace's **$50 usage limit**, and follow [the cloud setup guide](docs/setup.md). The CLI reserves budget before dispatch and requires a completed preparation that passes the recorded protocol checks. It never automatically replaces a run whose launch outcome is uncertain.
+Authenticate the local Modal SDK, configure a workspace usage limit **no greater than $50** (this pilot uses **$40**), and follow [the cloud setup guide](docs/setup.md). The CLI reserves budget before dispatch and requires a completed preparation that passes the recorded protocol checks. It never automatically replaces a run whose launch outcome is uncertain.
 
 ```sh
 .venv/bin/python -m backend.cli setup
@@ -52,7 +52,7 @@ npm run build
 
 Optional CPU scientific runtime: `.venv/bin/python -m pip install '.[science]'`. CI runs builds, local contracts, and a CPU checkpoint smoke; it has no Modal credentials or paid GPU benchmarks.
 
-Measured results and pending experiment items are recorded in [the feasibility report](docs/feasibility-report.md). The [approved implementation plan](docs/implementation-plan.md) distinguishes engineering success from pocket-discovery success.
+Measured calibration results are recorded in [the feasibility report](docs/feasibility-report.md), with a downloadable [fresh-MD design package](docs/validation/ubiquitin-500ps-design-package.zip). [The campaign report](docs/validation/campaign-report.md) records completed and incomplete production work. The long-running `scripts/run-pilot.py --publish-report` command saves local progress and publishes its measured final or partial report when the bounded campaign stops; see [the setup guide](docs/setup.md#full-bounded-campaign-and-final-report). The [approved implementation plan](docs/implementation-plan.md) distinguishes engineering success from pocket-discovery success.
 
 ## Repository map
 

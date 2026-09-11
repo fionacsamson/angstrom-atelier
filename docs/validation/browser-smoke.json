@@ -2,12 +2,30 @@
   "schemaVersion": 1,
   "measuredAt": "2026-09-11",
   "scope": "Local recorded-playback engineering smoke; not a fresh GPU throughput or sustained renderer benchmark",
-  "hardware": {"model": "MacBook Pro", "chip": "Apple M3 Pro", "cpuCores": 12, "memoryGiB": 18, "os": "macOS 14.4"},
+  "hardware": {
+    "model": "MacBook Pro",
+    "chip": "Apple M3 Pro",
+    "cpuCores": 12,
+    "memoryGiB": 18,
+    "os": "macOS 14.4"
+  },
   "browser": "Codex in-app browser",
-  "software": {"node": "24.12.0", "three": "0.186.0"},
-  "fixture": {"pdbId": "1UBQ", "frames": 41, "durationPs": 20, "source": "Recorded OpenMM implicit-solvent development fixture", "detector": "Historical heuristic void detector"},
+  "software": {
+    "node": "24.12.0",
+    "three": "0.186.0"
+  },
+  "fixture": {
+    "pdbId": "1UBQ",
+    "frames": 41,
+    "durationPs": 20,
+    "source": "Recorded OpenMM implicit-solvent development fixture",
+    "detector": "Historical heuristic void detector"
+  },
   "renderingSample": {
-    "viewportCssPixels": [1281, 823],
+    "viewportCssPixels": [
+      1281,
+      823
+    ],
     "playbackFramesPerSecond": 2,
     "sampledTrajectoryPosition": 36.57,
     "renderFramesPerSecond": 120,
@@ -23,10 +41,69 @@
     "selectedFrameTimePs": 20,
     "designPackageDownloaded": true,
     "desktopHorizontalOverflow": false,
-    "mobileViewportCssPixels": [390, 844],
+    "mobileViewportCssPixels": [
+      390,
+      844
+    ],
     "mobileContentWidthCssPixels": 390,
     "mobileHorizontalOverflow": false,
     "mobileViewerVisible": true
   },
-  "unmeasured": ["Fresh GPU stream rendering", "Long-duration memory profile", "Network-stall frequency", "Forced cancellation latency", "Cloud startup latency"]
+  "unmeasured": [
+    "Fresh GPU stream rendering",
+    "Long-duration memory profile",
+    "Network-stall frequency",
+    "Forced cancellation latency",
+    "Cloud startup latency"
+  ],
+  "freshTrajectorySmoke": {
+    "runId": "c14df761-60a5-431b-ac6b-1c5cba8e973a",
+    "sampledAt": "2026-09-11T02:39:38.465Z",
+    "trajectoryFrame": 664.8,
+    "measuredFramesStored": 1001,
+    "playbackFrameRate": 8,
+    "renderFps": 120,
+    "molecularUpdatesPerSecond": 120.00396707328613,
+    "geometries": 4,
+    "textures": 2,
+    "laterSample": {
+      "sampledAt": "2026-09-11T02:40:52.028Z",
+      "frame": 1000,
+      "renderFps": 120,
+      "molecularUpdatesPerSecond": 0,
+      "playbackEnded": true,
+      "geometries": 4,
+      "textures": 2,
+      "visibleErrors": []
+    },
+    "targetSwitchRetest": "IL-2 deposited structure to saved ubiquitin MD passed after renderer ownership guard",
+    "exactPocketSelection": {
+      "frameSeq": 1000,
+      "timePs": 500,
+      "pocketId": 47
+    },
+    "export": "fresh-export-check.json",
+    "scope": "Sampled performance during saved playback of fresh explicit-solvent MD; not a continuous frame-time trace or live network stall benchmark"
+  },
+  "heldAnalysisSmoke": {
+    "sampledAt": "2026-09-11T03:00:15.255Z",
+    "proteinFramePosition": 952.53,
+    "measuredPocketFrameSeq": 940,
+    "measuredPocketTimePs": 470,
+    "renderFps": 120,
+    "molecularUpdatesPerSecond": 120.05159241989402,
+    "geometries": 4,
+    "textures": 2,
+    "visibleErrors": [],
+    "clickTest": {
+      "pausedProteinPosition": 722.2,
+      "heldMeasurementFrameSeq": 720,
+      "selectedPocketId": 42,
+      "afterClickProteinPosition": 720,
+      "inspectorTimePs": 360,
+      "exportFrameSeq": 720,
+      "coordinateBytesExact": true
+    },
+    "scope": "UI source-time label, held-site pin click and exported bytes verified; measurements remain on exact analysis frames"
+  }
 }

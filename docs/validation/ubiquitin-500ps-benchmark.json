@@ -1,0 +1,2269 @@
+{
+  "schemaVersion": 1,
+  "auditAt": "2026-09-11T02:43:56.130808+00:00",
+  "source": "Read-only SQLite snapshot and checksummed local artifacts",
+  "durationPs": 500,
+  "streamingRunId": "c14df761-60a5-431b-ac6b-1c5cba8e973a",
+  "baselineRunId": "0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec",
+  "matchingConditions": {
+    "targetId": "1UBQ",
+    "seed": 42,
+    "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+    "samePreparation": true,
+    "sameSeed": true,
+    "sameGpuUuid": true,
+    "sameRuntimeSoftware": true,
+    "hardware": {
+      "openmmPlatform": "CUDA",
+      "machine": "x86_64",
+      "operatingSystem": "Linux",
+      "processor": "x86_64",
+      "platformProperties": {
+        "DeviceIndex": "0",
+        "DeviceName": "NVIDIA L4",
+        "UseBlockingSync": "false",
+        "Precision": "mixed",
+        "UseCpuPme": "false",
+        "CudaCompiler": "",
+        "TempDirectory": "/tmp",
+        "CudaHostCompiler": "",
+        "DisablePmeStream": "false",
+        "DeterministicForces": "true"
+      },
+      "gpus": [
+        {
+          "index": "0",
+          "model": "NVIDIA L4",
+          "driverVersion": "580.95.05",
+          "uuid": "GPU-f61033fd-bdb2-d507-e6a3-ab128623c31c"
+        }
+      ],
+      "gpuQueryStatus": "observed"
+    },
+    "software": {
+      "python": "3.13.0",
+      "machine": "x86_64",
+      "OpenMM": "8.6.0",
+      "pdbfixer": "1.12.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "modal": "1.5.5",
+      "cudaPackages": {
+        "OpenMM-CUDA-12": "8.6.0",
+        "nvidia-cuda-cupti-cu12": "12.9.79",
+        "nvidia-cuda-nvcc-cu12": "12.9.86",
+        "nvidia-cuda-nvrtc-cu12": "12.9.86",
+        "nvidia-cuda-runtime-cu12": "12.9.79",
+        "nvidia-cufft-cu12": "11.4.1.4",
+        "nvidia-nvjitlink-cu12": "12.9.86"
+      }
+    }
+  },
+  "performance": {
+    "baseline": {
+      "productionWallSeconds": 92.18836900299999,
+      "simulationSeconds": 85.94100614100009,
+      "nsPerDay": 468.6057521935067,
+      "integrationNsPerDay": 502.67040077779393,
+      "computeSeconds": 104.28585386276245,
+      "volumeCommitSeconds": 3.5041234380000077,
+      "volumeCommitWaitSeconds": 0.8410000289999999,
+      "frames": 1
+    },
+    "streaming": {
+      "productionWallSeconds": 99.74770575,
+      "simulationSeconds": 89.68713919099986,
+      "nsPerDay": 433.0926678997163,
+      "integrationNsPerDay": 481.6744116248777,
+      "computeSeconds": 106.4876081943512,
+      "streamingSeconds": 3.5345136829989627,
+      "coordinateCaptureSeconds": 1.996977237999559,
+      "coordinateProcessingSeconds": 1.1366407209998783,
+      "checkpointSeconds": 0.3981176120000214,
+      "diagnosticsSeconds": 0.05092658800001004,
+      "volumeCommitSeconds": 24.778072641999984,
+      "volumeCommitWaitSeconds": 1.9892468870000073,
+      "volumeCommitCount": 22,
+      "chunkWriteSeconds": 0.29648872300001017,
+      "notificationSeconds": 0.6915910369999665,
+      "frames": 1001
+    },
+    "productionWallOverheadFraction": 0.08199881209259718,
+    "provisionalGoalFraction": 0.15,
+    "singlePairWithinGoal": true,
+    "streamFirstFrameLatencySeconds": 15.566637,
+    "startupClassification": "Warm/cold state was not independently classified; this is one launch, not the nine-launch distribution."
+  },
+  "integrity": {
+    "allLocalArtifactHashesVerified": true,
+    "verifiedArtifactCount": 92,
+    "framesContiguous": true,
+    "coordinateUnit": "angstrom",
+    "dtype": "float32-le",
+    "frameCount": 1001,
+    "atomCount": 602,
+    "frameIntervalPs": 0.5,
+    "firstFrameBytesExactlyEqual": true,
+    "analyzedFrameLinkChecksPassed": 51,
+    "reconstructedFpocketInputHashesMatched": 51,
+    "maximumRmsdDifferenceFromFloat32QuantizationAngstrom": 2.961954934009528e-07
+  },
+  "finalStateComparison": {
+    "reportedCheckpointHashesEqual": true,
+    "checkpointSha256": "70362d976af4dc157f3e863cc86d96889c8f8285d41a1cdeadcef1fc985c0d0c",
+    "reportedPortableStateHashesEqual": true,
+    "portableStateSha256": "d6a982ce0843a89fe364b436553860b8542bf889915e49e8badc771d1e3f95ec",
+    "independentLocalFinalPositionComparison": false,
+    "interpretation": "Both workers report identical full-system binary checkpoint and portable XML state hashes. These state files were not present in the audited local artifact table; independent final-coordinate byte comparison is not claimed."
+  },
+  "analysis": {
+    "expectedSamples": 51,
+    "completedSamples": 51,
+    "missingFrameSeqs": [],
+    "failedSamples": [],
+    "statuses": {
+      "complete": 51
+    },
+    "lastAnalysisReceivedAt": "2026-09-11T02:34:57.284392+00:00",
+    "lastCloudAnalysisStartedAt": "2026-09-11T02:30:47.363492+00:00",
+    "workerFinishedAt": "2026-09-11T02:30:00.354458+00:00",
+    "analysisTimestampNotice": "analyzedAt is recorded before the detector subprocess, not after completion. Local arrival timestamps cover an intentional coordinator restart and arrival-column migration; this run does not give a clean steady-state end-to-end latency estimate.",
+    "zeroPocketTimePs": [
+      450.0
+    ],
+    "pocketsPerSample": {
+      "count": 51,
+      "minimum": 0.0,
+      "mean": 3.7450980392156863,
+      "median": 4.0,
+      "maximum": 7.0
+    },
+    "detectorSecondsPerSample": {
+      "count": 51,
+      "minimum": 0.20253943899999882,
+      "mean": 0.23429445445098085,
+      "median": 0.23351178800000127,
+      "maximum": 0.2796286020000007
+    },
+    "detectedVolumeStatsAngstrom3": {
+      "count": 191,
+      "minimum": 92.144,
+      "mean": 288.7737591623037,
+      "median": 282.14,
+      "maximum": 647.1
+    },
+    "trackedIds": 57,
+    "candidateOpeningLabeledIds": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      30,
+      31,
+      32,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      49,
+      51,
+      52,
+      53,
+      55,
+      56
+    ],
+    "baselineCavityLabeledIds": [
+      1,
+      2,
+      3,
+      12,
+      14,
+      15,
+      16,
+      20,
+      23,
+      24,
+      28,
+      29,
+      33,
+      40,
+      41,
+      48,
+      50,
+      54,
+      57
+    ],
+    "events": {
+      "disappearance": 110,
+      "merge": 11,
+      "split": 4
+    },
+    "samples": [
+      {
+        "seq": 0,
+        "timePs": 0.0,
+        "pocketCount": 3,
+        "persistentCount": 0,
+        "candidateOpeningLabelCount": 0,
+        "pocketVolumeAngstrom3": [
+          299.126,
+          361.465,
+          335.918
+        ],
+        "rmsdAngstrom": 2.961955117943628e-07,
+        "analysisSeconds": 0.2153213140000001
+      },
+      {
+        "seq": 20,
+        "timePs": 10.0,
+        "pocketCount": 2,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          257.913,
+          285.384
+        ],
+        "rmsdAngstrom": 0.6413979666073143,
+        "analysisSeconds": 0.23192164900000023
+      },
+      {
+        "seq": 40,
+        "timePs": 20.0,
+        "pocketCount": 4,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          365.066,
+          364.187,
+          186.731,
+          409.146
+        ],
+        "rmsdAngstrom": 0.7241992582952737,
+        "analysisSeconds": 0.20959804100000046
+      },
+      {
+        "seq": 60,
+        "timePs": 30.0,
+        "pocketCount": 5,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 5,
+        "pocketVolumeAngstrom3": [
+          328.415,
+          129.052,
+          229.643,
+          396.0,
+          259.961
+        ],
+        "rmsdAngstrom": 0.7038453063012743,
+        "analysisSeconds": 0.21989702700000002
+      },
+      {
+        "seq": 80,
+        "timePs": 40.0,
+        "pocketCount": 5,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 4,
+        "pocketVolumeAngstrom3": [
+          185.743,
+          322.204,
+          202.183,
+          371.447,
+          188.367
+        ],
+        "rmsdAngstrom": 0.7221637909230729,
+        "analysisSeconds": 0.22063628999999985
+      },
+      {
+        "seq": 100,
+        "timePs": 50.0,
+        "pocketCount": 4,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          389.212,
+          366.48,
+          332.532,
+          209.746
+        ],
+        "rmsdAngstrom": 0.8829585818243406,
+        "analysisSeconds": 0.20253943899999882
+      },
+      {
+        "seq": 120,
+        "timePs": 60.0,
+        "pocketCount": 6,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 4,
+        "pocketVolumeAngstrom3": [
+          354.239,
+          331.138,
+          227.79,
+          215.924,
+          348.309,
+          217.768
+        ],
+        "rmsdAngstrom": 0.8806593916085432,
+        "analysisSeconds": 0.22468180599999954
+      },
+      {
+        "seq": 140,
+        "timePs": 70.0,
+        "pocketCount": 7,
+        "persistentCount": 6,
+        "candidateOpeningLabelCount": 5,
+        "pocketVolumeAngstrom3": [
+          284.643,
+          293.406,
+          347.421,
+          286.572,
+          282.241,
+          245.158,
+          262.208
+        ],
+        "rmsdAngstrom": 0.9461948365639087,
+        "analysisSeconds": 0.2190582859999992
+      },
+      {
+        "seq": 160,
+        "timePs": 80.0,
+        "pocketCount": 4,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          138.449,
+          208.829,
+          399.874,
+          202.758
+        ],
+        "rmsdAngstrom": 0.9988444344149869,
+        "analysisSeconds": 0.2621670800000002
+      },
+      {
+        "seq": 180,
+        "timePs": 90.0,
+        "pocketCount": 5,
+        "persistentCount": 4,
+        "candidateOpeningLabelCount": 4,
+        "pocketVolumeAngstrom3": [
+          185.544,
+          349.426,
+          327.282,
+          261.745,
+          135.398
+        ],
+        "rmsdAngstrom": 1.0770295288802971,
+        "analysisSeconds": 0.24439791300000024
+      },
+      {
+        "seq": 200,
+        "timePs": 100.0,
+        "pocketCount": 4,
+        "persistentCount": 4,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          404.788,
+          261.408,
+          337.345,
+          264.599
+        ],
+        "rmsdAngstrom": 1.2720141209994338,
+        "analysisSeconds": 0.25221733800000035
+      },
+      {
+        "seq": 220,
+        "timePs": 110.0,
+        "pocketCount": 5,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          560.782,
+          415.833,
+          261.699,
+          367.657,
+          266.435
+        ],
+        "rmsdAngstrom": 1.3586974793888675,
+        "analysisSeconds": 0.2265623080000001
+      },
+      {
+        "seq": 240,
+        "timePs": 120.0,
+        "pocketCount": 3,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          461.472,
+          326.136,
+          204.617
+        ],
+        "rmsdAngstrom": 1.4314200953437943,
+        "analysisSeconds": 0.22979925299999948
+      },
+      {
+        "seq": 260,
+        "timePs": 130.0,
+        "pocketCount": 2,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 0,
+        "pocketVolumeAngstrom3": [
+          183.415,
+          245.818
+        ],
+        "rmsdAngstrom": 1.2972215011473835,
+        "analysisSeconds": 0.23135880699999944
+      },
+      {
+        "seq": 280,
+        "timePs": 140.0,
+        "pocketCount": 5,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 4,
+        "pocketVolumeAngstrom3": [
+          246.958,
+          179.831,
+          232.839,
+          339.824,
+          200.585
+        ],
+        "rmsdAngstrom": 1.096660352587935,
+        "analysisSeconds": 0.23686859100000035
+      },
+      {
+        "seq": 300,
+        "timePs": 150.0,
+        "pocketCount": 5,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          275.61,
+          419.762,
+          408.345,
+          263.332,
+          206.789
+        ],
+        "rmsdAngstrom": 1.258919817348705,
+        "analysisSeconds": 0.23096775800000202
+      },
+      {
+        "seq": 320,
+        "timePs": 160.0,
+        "pocketCount": 4,
+        "persistentCount": 4,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          542.039,
+          255.785,
+          327.627,
+          295.462
+        ],
+        "rmsdAngstrom": 1.379711552346482,
+        "analysisSeconds": 0.22704669100000174
+      },
+      {
+        "seq": 340,
+        "timePs": 170.0,
+        "pocketCount": 5,
+        "persistentCount": 4,
+        "candidateOpeningLabelCount": 4,
+        "pocketVolumeAngstrom3": [
+          290.261,
+          237.265,
+          311.356,
+          316.972,
+          350.256
+        ],
+        "rmsdAngstrom": 1.4927371151946673,
+        "analysisSeconds": 0.2191711440000006
+      },
+      {
+        "seq": 360,
+        "timePs": 180.0,
+        "pocketCount": 3,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          251.276,
+          309.167,
+          339.778
+        ],
+        "rmsdAngstrom": 1.3532608924672314,
+        "analysisSeconds": 0.23141649600000136
+      },
+      {
+        "seq": 380,
+        "timePs": 190.0,
+        "pocketCount": 5,
+        "persistentCount": 5,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          300.328,
+          259.925,
+          358.53,
+          266.342,
+          271.718
+        ],
+        "rmsdAngstrom": 1.4846299692602367,
+        "analysisSeconds": 0.24238023200000214
+      },
+      {
+        "seq": 400,
+        "timePs": 200.0,
+        "pocketCount": 3,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          451.708,
+          287.021,
+          123.641
+        ],
+        "rmsdAngstrom": 1.6122460391506297,
+        "analysisSeconds": 0.24748359100000172
+      },
+      {
+        "seq": 420,
+        "timePs": 210.0,
+        "pocketCount": 3,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          304.924,
+          175.325,
+          179.309
+        ],
+        "rmsdAngstrom": 1.6952974928669884,
+        "analysisSeconds": 0.24333889300000067
+      },
+      {
+        "seq": 440,
+        "timePs": 220.0,
+        "pocketCount": 5,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          343.829,
+          301.235,
+          289.866,
+          369.058,
+          132.444
+        ],
+        "rmsdAngstrom": 1.6911216141141123,
+        "analysisSeconds": 0.23150739699999434
+      },
+      {
+        "seq": 460,
+        "timePs": 230.0,
+        "pocketCount": 3,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          225.761,
+          336.381,
+          171.158
+        ],
+        "rmsdAngstrom": 1.518353589251278,
+        "analysisSeconds": 0.23538719399999763
+      },
+      {
+        "seq": 480,
+        "timePs": 240.0,
+        "pocketCount": 6,
+        "persistentCount": 5,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          228.021,
+          400.573,
+          377.834,
+          288.573,
+          173.443,
+          274.826
+        ],
+        "rmsdAngstrom": 1.343508902336524,
+        "analysisSeconds": 0.25011137599999955
+      },
+      {
+        "seq": 500,
+        "timePs": 250.0,
+        "pocketCount": 2,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          512.395,
+          337.95
+        ],
+        "rmsdAngstrom": 1.0368851132947294,
+        "analysisSeconds": 0.22611754799999773
+      },
+      {
+        "seq": 520,
+        "timePs": 260.0,
+        "pocketCount": 5,
+        "persistentCount": 4,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          340.778,
+          268.372,
+          184.77,
+          331.617,
+          317.849
+        ],
+        "rmsdAngstrom": 1.2649425073715284,
+        "analysisSeconds": 0.24586317199999996
+      },
+      {
+        "seq": 540,
+        "timePs": 270.0,
+        "pocketCount": 4,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          279.048,
+          92.144,
+          224.312,
+          288.24
+        ],
+        "rmsdAngstrom": 1.2422309977552903,
+        "analysisSeconds": 0.22900966800000333
+      },
+      {
+        "seq": 560,
+        "timePs": 280.0,
+        "pocketCount": 3,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          434.702,
+          342.628,
+          304.138
+        ],
+        "rmsdAngstrom": 1.4265196661596327,
+        "analysisSeconds": 0.23351178800000127
+      },
+      {
+        "seq": 580,
+        "timePs": 290.0,
+        "pocketCount": 2,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          223.956,
+          165.179
+        ],
+        "rmsdAngstrom": 1.4113756418577414,
+        "analysisSeconds": 0.21704783700000263
+      },
+      {
+        "seq": 600,
+        "timePs": 300.0,
+        "pocketCount": 2,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          140.551,
+          223.941
+        ],
+        "rmsdAngstrom": 1.347044098277819,
+        "analysisSeconds": 0.21071902100000273
+      },
+      {
+        "seq": 620,
+        "timePs": 310.0,
+        "pocketCount": 4,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          240.915,
+          287.211,
+          207.982,
+          310.574
+        ],
+        "rmsdAngstrom": 1.1833512471174161,
+        "analysisSeconds": 0.23544514299999975
+      },
+      {
+        "seq": 640,
+        "timePs": 320.0,
+        "pocketCount": 1,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 0,
+        "pocketVolumeAngstrom3": [
+          533.257
+        ],
+        "rmsdAngstrom": 1.05678723297816,
+        "analysisSeconds": 0.23689208900000835
+      },
+      {
+        "seq": 660,
+        "timePs": 330.0,
+        "pocketCount": 1,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 0,
+        "pocketVolumeAngstrom3": [
+          245.951
+        ],
+        "rmsdAngstrom": 0.9842644401988275,
+        "analysisSeconds": 0.2256452480000064
+      },
+      {
+        "seq": 680,
+        "timePs": 340.0,
+        "pocketCount": 4,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          324.794,
+          295.942,
+          213.396,
+          298.134
+        ],
+        "rmsdAngstrom": 0.9207690341605483,
+        "analysisSeconds": 0.23741483000000585
+      },
+      {
+        "seq": 700,
+        "timePs": 350.0,
+        "pocketCount": 4,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          258.944,
+          266.955,
+          217.557,
+          192.757
+        ],
+        "rmsdAngstrom": 0.907146472239791,
+        "analysisSeconds": 0.22965264100000127
+      },
+      {
+        "seq": 720,
+        "timePs": 360.0,
+        "pocketCount": 3,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          440.718,
+          357.166,
+          199.828
+        ],
+        "rmsdAngstrom": 1.1377443120019968,
+        "analysisSeconds": 0.23080023299999652
+      },
+      {
+        "seq": 740,
+        "timePs": 370.0,
+        "pocketCount": 3,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          574.42,
+          279.775,
+          200.089
+        ],
+        "rmsdAngstrom": 1.071429704821335,
+        "analysisSeconds": 0.23993240499999047
+      },
+      {
+        "seq": 760,
+        "timePs": 380.0,
+        "pocketCount": 2,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 1,
+        "pocketVolumeAngstrom3": [
+          357.9,
+          222.894
+        ],
+        "rmsdAngstrom": 0.9906716855152613,
+        "analysisSeconds": 0.24008527300000537
+      },
+      {
+        "seq": 780,
+        "timePs": 390.0,
+        "pocketCount": 3,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          381.156,
+          466.148,
+          398.525
+        ],
+        "rmsdAngstrom": 1.1687399373347016,
+        "analysisSeconds": 0.25143854500000007
+      },
+      {
+        "seq": 800,
+        "timePs": 400.0,
+        "pocketCount": 3,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          175.224,
+          241.193,
+          170.019
+        ],
+        "rmsdAngstrom": 1.2984720714291225,
+        "analysisSeconds": 0.2509262629999993
+      },
+      {
+        "seq": 820,
+        "timePs": 410.0,
+        "pocketCount": 7,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 4,
+        "pocketVolumeAngstrom3": [
+          341.471,
+          453.72,
+          307.97,
+          320.922,
+          288.407,
+          222.888,
+          260.494
+        ],
+        "rmsdAngstrom": 1.1431939999305907,
+        "analysisSeconds": 0.2402932369999995
+      },
+      {
+        "seq": 840,
+        "timePs": 420.0,
+        "pocketCount": 3,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          481.725,
+          276.868,
+          127.336
+        ],
+        "rmsdAngstrom": 1.026044951478185,
+        "analysisSeconds": 0.23962981100000036
+      },
+      {
+        "seq": 860,
+        "timePs": 430.0,
+        "pocketCount": 3,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          117.628,
+          380.737,
+          221.814
+        ],
+        "rmsdAngstrom": 0.7908560647785972,
+        "analysisSeconds": 0.2796286020000007
+      },
+      {
+        "seq": 880,
+        "timePs": 440.0,
+        "pocketCount": 4,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          432.35,
+          238.914,
+          282.14,
+          218.361
+        ],
+        "rmsdAngstrom": 0.8872986439713666,
+        "analysisSeconds": 0.24227621
+      },
+      {
+        "seq": 900,
+        "timePs": 450.0,
+        "pocketCount": 0,
+        "persistentCount": 0,
+        "candidateOpeningLabelCount": 0,
+        "pocketVolumeAngstrom3": [],
+        "rmsdAngstrom": 1.0298423645013857,
+        "analysisSeconds": 0.22336754699999872
+      },
+      {
+        "seq": 920,
+        "timePs": 460.0,
+        "pocketCount": 6,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 5,
+        "pocketVolumeAngstrom3": [
+          340.226,
+          262.294,
+          230.074,
+          171.528,
+          107.657,
+          225.073
+        ],
+        "rmsdAngstrom": 1.1297593824851044,
+        "analysisSeconds": 0.2383746120000012
+      },
+      {
+        "seq": 940,
+        "timePs": 470.0,
+        "pocketCount": 5,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          436.594,
+          298.048,
+          230.731,
+          290.669,
+          241.066
+        ],
+        "rmsdAngstrom": 1.0882209593426146,
+        "analysisSeconds": 0.2599477030000017
+      },
+      {
+        "seq": 960,
+        "timePs": 480.0,
+        "pocketCount": 3,
+        "persistentCount": 3,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          210.384,
+          177.241,
+          194.013
+        ],
+        "rmsdAngstrom": 1.0320968553784566,
+        "analysisSeconds": 0.23770672299999873
+      },
+      {
+        "seq": 980,
+        "timePs": 490.0,
+        "pocketCount": 4,
+        "persistentCount": 1,
+        "candidateOpeningLabelCount": 3,
+        "pocketVolumeAngstrom3": [
+          301.137,
+          209.597,
+          283.769,
+          200.095
+        ],
+        "rmsdAngstrom": 1.0129824096079818,
+        "analysisSeconds": 0.22072157199999864
+      },
+      {
+        "seq": 1000,
+        "timePs": 500.0,
+        "pocketCount": 4,
+        "persistentCount": 2,
+        "candidateOpeningLabelCount": 2,
+        "pocketVolumeAngstrom3": [
+          494.066,
+          647.1,
+          259.937,
+          261.811
+        ],
+        "rmsdAngstrom": 1.3589283762176143,
+        "analysisSeconds": 0.24073354200000097
+      }
+    ],
+    "tracks": [
+      {
+        "id": 1,
+        "observedTimePs": [
+          0.0,
+          10.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 285.384,
+          "mean": 292.255,
+          "median": 292.255,
+          "maximum": 299.126
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 2,
+        "observedTimePs": [
+          0.0,
+          20.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 361.465,
+          "mean": 363.2655,
+          "median": 363.2655,
+          "maximum": 365.066
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 3,
+        "observedTimePs": [
+          0.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 335.918,
+          "mean": 335.918,
+          "median": 335.918,
+          "maximum": 335.918
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 4,
+        "observedTimePs": [
+          10.0,
+          30.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 257.913,
+          "mean": 326.9565,
+          "median": 326.9565,
+          "maximum": 396.0
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 5,
+        "observedTimePs": [
+          20.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 364.187,
+          "mean": 364.187,
+          "median": 364.187,
+          "maximum": 364.187
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 6,
+        "observedTimePs": [
+          20.0,
+          30.0,
+          50.0,
+          60.0,
+          70.0,
+          90.0,
+          100.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 6,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 7,
+          "minimum": 135.398,
+          "mean": 269.50814285714284,
+          "median": 284.643,
+          "maximum": 354.239
+        },
+        "observedFraction": 0.13725490196078433
+      },
+      {
+        "id": 7,
+        "observedTimePs": [
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0,
+          110.0,
+          120.0,
+          140.0,
+          150.0,
+          170.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 13,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 14,
+          "minimum": 202.183,
+          "mean": 282.8146428571428,
+          "median": 262.5385,
+          "maximum": 409.146
+        },
+        "observedFraction": 0.27450980392156865
+      },
+      {
+        "id": 8,
+        "observedTimePs": [
+          30.0,
+          50.0,
+          70.0,
+          90.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 3,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 4,
+          "minimum": 129.052,
+          "mean": 249.3035,
+          "median": 239.47500000000002,
+          "maximum": 389.212
+        },
+        "observedFraction": 0.0784313725490196
+      },
+      {
+        "id": 9,
+        "observedTimePs": [
+          30.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 229.643,
+          "mean": 229.643,
+          "median": 229.643,
+          "maximum": 229.643
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 10,
+        "observedTimePs": [
+          40.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 185.743,
+          "mean": 185.743,
+          "median": 185.743,
+          "maximum": 185.743
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 11,
+        "observedTimePs": [
+          40.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 322.204,
+          "mean": 322.204,
+          "median": 322.204,
+          "maximum": 322.204
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 12,
+        "observedTimePs": [
+          40.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 371.447,
+          "mean": 371.447,
+          "median": 371.447,
+          "maximum": 371.447
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 13,
+        "observedTimePs": [
+          40.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 188.367,
+          "mean": 188.367,
+          "median": 188.367,
+          "maximum": 188.367
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 14,
+        "observedTimePs": [
+          50.0,
+          60.0
+        ],
+        "labels": [
+          "baseline cavity",
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 209.746,
+          "mean": 279.02750000000003,
+          "median": 279.02750000000003,
+          "maximum": 348.309
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 15,
+        "observedTimePs": [
+          60.0,
+          70.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 245.158,
+          "mean": 288.14799999999997,
+          "median": 288.14799999999997,
+          "maximum": 331.138
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 16,
+        "observedTimePs": [
+          60.0,
+          70.0,
+          80.0,
+          100.0,
+          120.0,
+          130.0,
+          150.0,
+          160.0,
+          170.0,
+          190.0,
+          200.0,
+          220.0,
+          240.0,
+          260.0,
+          270.0,
+          280.0,
+          310.0,
+          340.0
+        ],
+        "labels": [
+          "baseline cavity",
+          "candidate opening"
+        ],
+        "persistentSampleCount": 15,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 18,
+          "minimum": 138.449,
+          "mean": 291.81294444444444,
+          "median": 280.6445,
+          "maximum": 451.708
+        },
+        "observedFraction": 0.35294117647058826
+      },
+      {
+        "id": 17,
+        "observedTimePs": [
+          60.0,
+          70.0,
+          80.0,
+          90.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 3,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 4,
+          "minimum": 215.924,
+          "mean": 306.858,
+          "median": 305.817,
+          "maximum": 399.874
+        },
+        "observedFraction": 0.0784313725490196
+      },
+      {
+        "id": 18,
+        "observedTimePs": [
+          70.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 286.572,
+          "mean": 286.572,
+          "median": 286.572,
+          "maximum": 286.572
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 19,
+        "observedTimePs": [
+          80.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 202.758,
+          "mean": 202.758,
+          "median": 202.758,
+          "maximum": 202.758
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 20,
+        "observedTimePs": [
+          90.0,
+          100.0,
+          110.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 2,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 3,
+          "minimum": 327.282,
+          "mean": 366.5756666666666,
+          "median": 367.657,
+          "maximum": 404.788
+        },
+        "observedFraction": 0.058823529411764705
+      },
+      {
+        "id": 21,
+        "observedTimePs": [
+          110.0,
+          120.0,
+          150.0,
+          160.0,
+          180.0,
+          190.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 4,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 6,
+          "minimum": 259.925,
+          "mean": 428.72350000000006,
+          "median": 434.9085,
+          "maximum": 560.782
+        },
+        "observedFraction": 0.11764705882352941
+      },
+      {
+        "id": 22,
+        "observedTimePs": [
+          110.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 415.833,
+          "mean": 415.833,
+          "median": 415.833,
+          "maximum": 415.833
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 23,
+        "observedTimePs": [
+          110.0,
+          130.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 245.818,
+          "mean": 253.75850000000003,
+          "median": 253.75850000000003,
+          "maximum": 261.699
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 24,
+        "observedTimePs": [
+          140.0,
+          170.0,
+          190.0
+        ],
+        "labels": [
+          "baseline cavity",
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 3,
+          "minimum": 246.958,
+          "mean": 276.7573333333333,
+          "median": 266.342,
+          "maximum": 316.972
+        },
+        "observedFraction": 0.058823529411764705
+      },
+      {
+        "id": 25,
+        "observedTimePs": [
+          140.0,
+          160.0,
+          170.0,
+          180.0,
+          190.0,
+          220.0,
+          240.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 5,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 7,
+          "minimum": 173.443,
+          "mean": 273.9507142857143,
+          "median": 295.462,
+          "maximum": 358.53
+        },
+        "observedFraction": 0.13725490196078433
+      },
+      {
+        "id": 26,
+        "observedTimePs": [
+          140.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 232.839,
+          "mean": 232.839,
+          "median": 232.839,
+          "maximum": 232.839
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 27,
+        "observedTimePs": [
+          140.0,
+          150.0,
+          170.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 2,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 3,
+          "minimum": 200.585,
+          "mean": 232.545,
+          "median": 206.789,
+          "maximum": 290.261
+        },
+        "observedFraction": 0.058823529411764705
+      },
+      {
+        "id": 28,
+        "observedTimePs": [
+          150.0,
+          160.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 327.627,
+          "mean": 373.6945,
+          "median": 373.6945,
+          "maximum": 419.762
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 29,
+        "observedTimePs": [
+          180.0,
+          190.0,
+          210.0,
+          220.0,
+          230.0,
+          240.0,
+          250.0,
+          260.0,
+          270.0,
+          290.0,
+          300.0,
+          310.0,
+          320.0,
+          330.0,
+          340.0,
+          350.0,
+          360.0,
+          370.0,
+          390.0,
+          410.0,
+          420.0,
+          430.0,
+          440.0,
+          470.0,
+          500.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 22,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 25,
+          "minimum": 92.144,
+          "mean": 306.13379999999995,
+          "median": 298.048,
+          "maximum": 533.257
+        },
+        "observedFraction": 0.49019607843137253
+      },
+      {
+        "id": 30,
+        "observedTimePs": [
+          200.0,
+          210.0,
+          230.0,
+          240.0,
+          270.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 3,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 5,
+          "minimum": 171.158,
+          "mean": 229.2778,
+          "median": 224.312,
+          "maximum": 288.573
+        },
+        "observedFraction": 0.09803921568627451
+      },
+      {
+        "id": 31,
+        "observedTimePs": [
+          200.0,
+          220.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 123.641,
+          "mean": 128.0425,
+          "median": 128.0425,
+          "maximum": 132.444
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 32,
+        "observedTimePs": [
+          210.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 179.309,
+          "mean": 179.309,
+          "median": 179.309,
+          "maximum": 179.309
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 33,
+        "observedTimePs": [
+          220.0,
+          240.0,
+          260.0,
+          270.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 3,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 4,
+          "minimum": 184.77,
+          "mean": 310.66025,
+          "median": 328.649,
+          "maximum": 400.573
+        },
+        "observedFraction": 0.0784313725490196
+      },
+      {
+        "id": 34,
+        "observedTimePs": [
+          230.0,
+          260.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 331.617,
+          "mean": 333.999,
+          "median": 333.999,
+          "maximum": 336.381
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 35,
+        "observedTimePs": [
+          240.0,
+          260.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 274.826,
+          "mean": 296.3375,
+          "median": 296.3375,
+          "maximum": 317.849
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 36,
+        "observedTimePs": [
+          250.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 337.95,
+          "mean": 337.95,
+          "median": 337.95,
+          "maximum": 337.95
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 37,
+        "observedTimePs": [
+          280.0,
+          300.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 223.941,
+          "mean": 283.2845,
+          "median": 283.2845,
+          "maximum": 342.628
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 38,
+        "observedTimePs": [
+          280.0,
+          290.0,
+          310.0,
+          340.0,
+          360.0,
+          370.0,
+          390.0,
+          400.0,
+          410.0,
+          420.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 8,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 10,
+          "minimum": 127.336,
+          "mean": 228.8609,
+          "median": 206.7425,
+          "maximum": 398.525
+        },
+        "observedFraction": 0.19607843137254902
+      },
+      {
+        "id": 39,
+        "observedTimePs": [
+          310.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 310.574,
+          "mean": 310.574,
+          "median": 310.574,
+          "maximum": 310.574
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 40,
+        "observedTimePs": [
+          340.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 295.942,
+          "mean": 295.942,
+          "median": 295.942,
+          "maximum": 295.942
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 41,
+        "observedTimePs": [
+          350.0,
+          370.0,
+          380.0,
+          400.0,
+          420.0
+        ],
+        "labels": [
+          "baseline cavity",
+          "candidate opening"
+        ],
+        "persistentSampleCount": 4,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 5,
+          "minimum": 241.193,
+          "mean": 343.4672,
+          "median": 276.868,
+          "maximum": 574.42
+        },
+        "observedFraction": 0.09803921568627451
+      },
+      {
+        "id": 42,
+        "observedTimePs": [
+          350.0,
+          360.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 217.557,
+          "mean": 329.1375,
+          "median": 329.1375,
+          "maximum": 440.718
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 43,
+        "observedTimePs": [
+          350.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 192.757,
+          "mean": 192.757,
+          "median": 192.757,
+          "maximum": 192.757
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 44,
+        "observedTimePs": [
+          380.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 222.894,
+          "mean": 222.894,
+          "median": 222.894,
+          "maximum": 222.894
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 45,
+        "observedTimePs": [
+          390.0,
+          410.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 260.494,
+          "mean": 363.321,
+          "median": 363.321,
+          "maximum": 466.148
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 46,
+        "observedTimePs": [
+          400.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 175.224,
+          "mean": 175.224,
+          "median": 175.224,
+          "maximum": 175.224
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 47,
+        "observedTimePs": [
+          410.0,
+          430.0,
+          460.0,
+          490.0,
+          500.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 2,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 5,
+          "minimum": 221.814,
+          "mean": 373.73940000000005,
+          "median": 283.769,
+          "maximum": 647.1
+        },
+        "observedFraction": 0.09803921568627451
+      },
+      {
+        "id": 48,
+        "observedTimePs": [
+          410.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 307.97,
+          "mean": 307.97,
+          "median": 307.97,
+          "maximum": 307.97
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 49,
+        "observedTimePs": [
+          410.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 320.922,
+          "mean": 320.922,
+          "median": 320.922,
+          "maximum": 320.922
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 50,
+        "observedTimePs": [
+          410.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 288.407,
+          "mean": 288.407,
+          "median": 288.407,
+          "maximum": 288.407
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 51,
+        "observedTimePs": [
+          430.0,
+          440.0,
+          460.0,
+          470.0,
+          480.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 4,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 5,
+          "minimum": 194.013,
+          "mean": 326.74199999999996,
+          "median": 340.226,
+          "maximum": 436.594
+        },
+        "observedFraction": 0.09803921568627451
+      },
+      {
+        "id": 52,
+        "observedTimePs": [
+          440.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 1,
+          "minimum": 238.914,
+          "mean": 238.914,
+          "median": 238.914,
+          "maximum": 238.914
+        },
+        "observedFraction": 0.0196078431372549
+      },
+      {
+        "id": 53,
+        "observedTimePs": [
+          440.0,
+          460.0,
+          470.0,
+          480.0,
+          490.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 4,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 5,
+          "minimum": 177.241,
+          "mean": 213.3674,
+          "median": 218.361,
+          "maximum": 241.066
+        },
+        "observedFraction": 0.09803921568627451
+      },
+      {
+        "id": 54,
+        "observedTimePs": [
+          460.0,
+          490.0,
+          500.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 3,
+          "minimum": 171.528,
+          "mean": 244.8253333333333,
+          "median": 261.811,
+          "maximum": 301.137
+        },
+        "observedFraction": 0.058823529411764705
+      },
+      {
+        "id": 55,
+        "observedTimePs": [
+          460.0,
+          490.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 0,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 107.657,
+          "mean": 158.627,
+          "median": 158.627,
+          "maximum": 209.597
+        },
+        "observedFraction": 0.0392156862745098
+      },
+      {
+        "id": 56,
+        "observedTimePs": [
+          460.0,
+          470.0,
+          500.0
+        ],
+        "labels": [
+          "candidate opening"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 3,
+          "minimum": 225.073,
+          "mean": 238.58033333333333,
+          "median": 230.731,
+          "maximum": 259.937
+        },
+        "observedFraction": 0.058823529411764705
+      },
+      {
+        "id": 57,
+        "observedTimePs": [
+          470.0,
+          480.0
+        ],
+        "labels": [
+          "baseline cavity"
+        ],
+        "persistentSampleCount": 1,
+        "preparationSensitive": false,
+        "volumeStatsAngstrom3": {
+          "count": 2,
+          "minimum": 210.384,
+          "mean": 250.5265,
+          "median": 250.5265,
+          "maximum": 290.669
+        },
+        "observedFraction": 0.0392156862745098
+      }
+    ],
+    "interpretation": "Cavity labels and persistence describe detector observations within one short trajectory. Unmatched baseline geometry is not evidence of a functional cryptic binding site, affinity or equilibrium populations."
+  },
+  "protein": {
+    "caRmsdAngstrom": {
+      "count": 1001,
+      "minimum": 2.961955117943628e-07,
+      "mean": 1.1572682382933521,
+      "median": 1.1377779033090256,
+      "maximum": 1.852038298292897
+    },
+    "initialCaRmsdAngstrom": 2.961955117943628e-07,
+    "finalCaRmsdAngstrom": 1.3589283762176143,
+    "successive125psCaRmsdStatsAngstrom": [
+      {
+        "count": 250,
+        "minimum": 2.961955117943628e-07,
+        "mean": 0.9632882428395287,
+        "median": 0.8887331623072835,
+        "maximum": 1.5264697827013618
+      },
+      {
+        "count": 250,
+        "minimum": 1.0009303040579849,
+        "mean": 1.4185087821498918,
+        "median": 1.3980006857051217,
+        "maximum": 1.852038298292897
+      },
+      {
+        "count": 250,
+        "minimum": 0.8070853148726612,
+        "mean": 1.1647138651325173,
+        "median": 1.15835865297449,
+        "maximum": 1.5800643650791761
+      },
+      {
+        "count": 250,
+        "minimum": 0.7908560647785972,
+        "mean": 1.0817554224997734,
+        "median": 1.0731238577911615,
+        "maximum": 1.4357587445187074
+      }
+    ],
+    "geometricHeavyAtomRadiusOfGyrationAngstrom": {
+      "count": 1001,
+      "minimum": 11.711029052734375,
+      "mean": 11.88627345078475,
+      "median": 11.883458137512207,
+      "maximum": 12.083704948425293
+    },
+    "minimumProteinBondAcrossFramesAngstrom": 1.1310210227966309,
+    "maximumProteinBondAcrossFramesAngstrom": 1.9377171993255615,
+    "finalStateDiagnostics": {
+      "timePs": 500.0000000016593,
+      "potentialEnergyKjMol": -234342.28829448565,
+      "temperatureK": 300.59151349258605,
+      "volumeNm3": 171.63943449523254,
+      "maxProteinBondAngstrom": 1.8065261682633698,
+      "minProteinBondAngstrom": 1.183850870794759
+    },
+    "diagnosticLimit": "C-alpha RMSD and covalent distances were recomputed for every stored frame. Production thermodynamic diagnostics are a final snapshot, not a temperature/energy/volume time series."
+  },
+  "limitations": [
+    "One sequential matched pair, not independent replicas or a confidence interval.",
+    "The 500 ps pair uses the same seed to isolate reporting effects and is not counted toward the nine-replica campaign.",
+    "Overlapping Volume commit time must not be added to production wall time.",
+    "No all-resource provider billing or validated affinity claim is inferred."
+  ]
+}

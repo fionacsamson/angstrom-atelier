@@ -1,19 +1,494 @@
 {
-  "generatedAt": "2026-09-11T02:13:11.841904+00:00",
-  "scope": "Interim account-backed observations; no nine-replica campaign results yet",
+  "generatedAt": "2026-09-11T02:53:51.772851+00:00",
+  "scope": "Completed preparation and engineering calibration; campaign production will be reported separately",
   "budget": {
     "pilotCapUsd": 50,
     "computeCapUsd": 40,
     "calibrationCapUsd": 5,
     "otherServicesReserveUsd": 5,
     "marginUsd": 5,
-    "committedUsd": 1.416668,
-    "settledUsd": 0.791668,
-    "availableUsd": 38.583332,
-    "calibrationCommittedUsd": 1.416668,
-    "calibrationAvailableUsd": 3.583332
+    "committedUsd": 2.395836,
+    "settledUsd": 2.395836,
+    "availableUsd": 37.604164,
+    "calibrationCommittedUsd": 2.354169,
+    "calibrationAvailableUsd": 2.645831
   },
   "runs": [
+    {
+      "runId": "86ec92f4-d5d4-4a23-9863-5229e698b592",
+      "targetId": "1UBQ",
+      "phase": "calibration",
+      "workerPhase": "production",
+      "profile": null,
+      "seed": 2026,
+      "status": "cancelled",
+      "firstFrameLatencySeconds": 33.035801,
+      "frameCount": 142,
+      "worker": {
+        "checkpointPath": "runs/86ec92f4-d5d4-4a23-9863-5229e698b592/checkpoints/checkpoint-5249be00-843a-4455-9e53-b2838768d996-000000035250-b7b405cca383c419.chk",
+        "checkpointSeconds": 0.21821959899999754,
+        "checkpointSha256": "b7b405cca383c419c67fb2d536a40f7400a49a3279acbfa68aa544437c2b5e86",
+        "chunkWriteSeconds": 0.038695670999999265,
+        "commitTimingNote": "Commit wall time can overlap MD; do not add it to integration or production wall time.",
+        "computeSeconds": 32.23937368392944,
+        "coordinateCaptureSeconds": 0.3179542580000163,
+        "coordinateProcessingSeconds": 0.1764375869999899,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "costUsd": 0.0111942278014289,
+        "diagnostics": {
+          "maxProteinBondAngstrom": 1.8433804277064998,
+          "minProteinBondAngstrom": 1.1694407691867237,
+          "potentialEnergyKjMol": -233847.81293382787,
+          "temperatureK": 303.5017797259662,
+          "timePs": 70.5000000000171,
+          "volumeNm3": 170.98927476684662
+        },
+        "diagnosticsSeconds": 0.05535449099999923,
+        "durationPs": 70.5000000000171,
+        "finishedAt": "2026-09-11T02:47:44.191691+00:00",
+        "frames": 142,
+        "integrationNsPerDay": 452.28978335482253,
+        "nextSeq": 142,
+        "notificationSeconds": 0.08529240500000057,
+        "nsPerDay": 353.76395981272844,
+        "portableStatePath": "runs/86ec92f4-d5d4-4a23-9863-5229e698b592/checkpoints/state-5249be00-843a-4455-9e53-b2838768d996-000000035250-24533730fa04013b.xml",
+        "portableStateSha256": "24533730fa04013ba33ba491a73dd8884b8f921b9acb80d91fc43a89aeba7abc",
+        "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "productionWallSeconds": 17.218260456000003,
+        "provenanceId": "7246541a15b98c718ccec5a35b193170503bfe43323511a3e3a567b2f6998526",
+        "restartKind": "portable-state",
+        "runId": "86ec92f4-d5d4-4a23-9863-5229e698b592",
+        "runtime": {
+          "hardware": {
+            "gpuQueryStatus": "observed",
+            "gpus": [
+              {
+                "driverVersion": "580.95.05",
+                "index": "0",
+                "model": "NVIDIA L4",
+                "uuid": "GPU-1d212565-fbb7-2e6a-ff27-ef3e7c1b90ce"
+              }
+            ],
+            "machine": "x86_64",
+            "openmmPlatform": "CUDA",
+            "operatingSystem": "Linux",
+            "platformProperties": {
+              "CudaCompiler": "",
+              "CudaHostCompiler": "",
+              "DeterministicForces": "true",
+              "DeviceIndex": "0",
+              "DeviceName": "NVIDIA L4",
+              "DisablePmeStream": "false",
+              "Precision": "mixed",
+              "TempDirectory": "/tmp",
+              "UseBlockingSync": "false",
+              "UseCpuPme": "false"
+            },
+            "processor": "x86_64"
+          },
+          "software": {
+            "OpenMM": "8.6.0",
+            "cudaPackages": {
+              "OpenMM-CUDA-12": "8.6.0",
+              "nvidia-cuda-cupti-cu12": "12.9.79",
+              "nvidia-cuda-nvcc-cu12": "12.9.86",
+              "nvidia-cuda-nvrtc-cu12": "12.9.86",
+              "nvidia-cuda-runtime-cu12": "12.9.79",
+              "nvidia-cufft-cu12": "11.4.1.4",
+              "nvidia-nvjitlink-cu12": "12.9.86"
+            },
+            "machine": "x86_64",
+            "modal": "1.5.5",
+            "numpy": "2.5.3",
+            "pdbfixer": "1.12.0",
+            "python": "3.13.0",
+            "scipy": "1.18.1"
+          }
+        },
+        "segmentId": "5249be00-843a-4455-9e53-b2838768d996",
+        "segmentProvenancePath": "runs/86ec92f4-d5d4-4a23-9863-5229e698b592/segments/5249be00-843a-4455-9e53-b2838768d996.json",
+        "segments": [
+          "5249be00-843a-4455-9e53-b2838768d996"
+        ],
+        "simulationSeconds": 13.46747201499998,
+        "startedTimePs": 0.0,
+        "status": "cancelled",
+        "streamingSeconds": 0.5375699090000143,
+        "throughputWindow": "Production frames through final coordinate/checkpoint commit and diagnostics; excludes system setup and final status write",
+        "volumeCommitCount": 4,
+        "volumeCommitSeconds": 6.900138671000001,
+        "volumeCommitWaitSeconds": 1.292205206000002,
+        "workerStartup": {
+          "classification": "first_invocation_in_worker_process",
+          "classificationBasis": "Process-local UUID and invocation counter; not a claim of CUDA or physical cold/warm state",
+          "clockStatus": "wall_clock_interval_observed",
+          "invocationNumber": 1,
+          "latencyBasis": "Caller wall-clock request timestamp to worker function entry; includes dispatch, queue and startup",
+          "requestToWorkerStartSeconds": 6.339410066604614,
+          "requestedAt": "2026-09-11T02:47:05.612896+00:00",
+          "workerSessionId": "92f608ee-260a-4835-b91c-763662fd7504",
+          "workerStartedAt": "2026-09-11T02:47:11.952306+00:00"
+        }
+      }
+    },
+    {
+      "runId": "e466c52c-5cd9-4240-a708-ae5cff87e245",
+      "targetId": "1M47",
+      "phase": "calibration",
+      "workerPhase": "prepare",
+      "profile": null,
+      "seed": 42,
+      "status": "pending_review",
+      "firstFrameLatencySeconds": null,
+      "frameCount": 0,
+      "worker": {
+        "computeSeconds": 742.2742245197296,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "costUsd": 0.25773410606715413,
+        "finishedAt": "2026-09-11T02:42:23.640048+00:00",
+        "phase": "prepare",
+        "preparationHash": "ab181d7bc79b6a7693cf96a5d29a87a710058793ddf6c2cb5dc7759d3a6f81d7",
+        "preparationPath": "preparations/1M47/ab181d7bc79b6a7693cf96a5d29a87a710058793ddf6c2cb5dc7759d3a6f81d7",
+        "runId": "e466c52c-5cd9-4240-a708-ae5cff87e245",
+        "segmentId": "0d70b744-3d1a-48a9-a7e8-0e90e10517d9",
+        "status": "pending_review"
+      }
+    },
+    {
+      "runId": "c14df761-60a5-431b-ac6b-1c5cba8e973a",
+      "targetId": "1UBQ",
+      "phase": "calibration",
+      "workerPhase": "production",
+      "profile": "streaming",
+      "seed": 42,
+      "status": "completed",
+      "firstFrameLatencySeconds": 15.566637,
+      "frameCount": 1001,
+      "worker": {
+        "runId": "c14df761-60a5-431b-ac6b-1c5cba8e973a",
+        "segmentId": "b3647566-9516-404e-8813-3241e10e9981",
+        "status": "completed",
+        "restartKind": "portable-state",
+        "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "startedTimePs": 0.0,
+        "segments": [
+          "b3647566-9516-404e-8813-3241e10e9981"
+        ],
+        "simulationSeconds": 89.68713919099986,
+        "streamingSeconds": 3.5345136829989627,
+        "frames": 1001,
+        "runtime": {
+          "software": {
+            "python": "3.13.0",
+            "machine": "x86_64",
+            "OpenMM": "8.6.0",
+            "pdbfixer": "1.12.0",
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "modal": "1.5.5",
+            "cudaPackages": {
+              "OpenMM-CUDA-12": "8.6.0",
+              "nvidia-cuda-cupti-cu12": "12.9.79",
+              "nvidia-cuda-nvcc-cu12": "12.9.86",
+              "nvidia-cuda-nvrtc-cu12": "12.9.86",
+              "nvidia-cuda-runtime-cu12": "12.9.79",
+              "nvidia-cufft-cu12": "11.4.1.4",
+              "nvidia-nvjitlink-cu12": "12.9.86"
+            }
+          },
+          "hardware": {
+            "openmmPlatform": "CUDA",
+            "machine": "x86_64",
+            "operatingSystem": "Linux",
+            "processor": "x86_64",
+            "platformProperties": {
+              "DeviceIndex": "0",
+              "DeviceName": "NVIDIA L4",
+              "UseBlockingSync": "false",
+              "Precision": "mixed",
+              "UseCpuPme": "false",
+              "CudaCompiler": "",
+              "TempDirectory": "/tmp",
+              "CudaHostCompiler": "",
+              "DisablePmeStream": "false",
+              "DeterministicForces": "true"
+            },
+            "gpus": [
+              {
+                "index": "0",
+                "model": "NVIDIA L4",
+                "driverVersion": "580.95.05",
+                "uuid": "GPU-f61033fd-bdb2-d507-e6a3-ab128623c31c"
+              }
+            ],
+            "gpuQueryStatus": "observed"
+          }
+        },
+        "segmentProvenancePath": "runs/c14df761-60a5-431b-ac6b-1c5cba8e973a/segments/b3647566-9516-404e-8813-3241e10e9981.json",
+        "provenanceId": "3fb8c796b2f2f609bb70b95d157189765d2421244c7691f287c5cf8ccab34021",
+        "coordinateCaptureSeconds": 1.996977237999559,
+        "coordinateProcessingSeconds": 1.1366407209998783,
+        "checkpointSeconds": 0.3981176120000214,
+        "checkpointPath": "runs/c14df761-60a5-431b-ac6b-1c5cba8e973a/checkpoints/checkpoint-b3647566-9516-404e-8813-3241e10e9981-000000250000-70362d976af4dc15.chk",
+        "checkpointSha256": "70362d976af4dc157f3e863cc86d96889c8f8285d41a1cdeadcef1fc985c0d0c",
+        "portableStatePath": "runs/c14df761-60a5-431b-ac6b-1c5cba8e973a/checkpoints/state-b3647566-9516-404e-8813-3241e10e9981-000000250000-d6a982ce0843a89f.xml",
+        "portableStateSha256": "d6a982ce0843a89fe364b436553860b8542bf889915e49e8badc771d1e3f95ec",
+        "nextSeq": 1001,
+        "durationPs": 500.0000000016593,
+        "diagnostics": {
+          "timePs": 500.0000000016593,
+          "potentialEnergyKjMol": -234342.28829448565,
+          "temperatureK": 300.59151349258605,
+          "volumeNm3": 171.63943449523254,
+          "maxProteinBondAngstrom": 1.8065261682633698,
+          "minProteinBondAngstrom": 1.183850870794759
+        },
+        "diagnosticsSeconds": 0.05092658800001004,
+        "productionWallSeconds": 99.74770575,
+        "nsPerDay": 433.0926678997163,
+        "integrationNsPerDay": 481.6744116248777,
+        "throughputWindow": "Production frames through final coordinate/checkpoint commit and diagnostics; excludes system setup and final status write",
+        "volumeCommitSeconds": 24.778072641999984,
+        "volumeCommitWaitSeconds": 1.9892468870000073,
+        "volumeCommitCount": 22,
+        "chunkWriteSeconds": 0.29648872300001017,
+        "notificationSeconds": 0.6915910369999665,
+        "commitTimingNote": "Commit wall time can overlap MD; do not add it to integration or production wall time.",
+        "computeSeconds": 106.4876081943512,
+        "costUsd": 0.03697486437029309,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "finishedAt": "2026-09-11T02:30:00.354458+00:00"
+      }
+    },
+    {
+      "runId": "0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec",
+      "targetId": "1UBQ",
+      "phase": "calibration",
+      "workerPhase": "production",
+      "profile": "baseline",
+      "seed": 42,
+      "status": "completed",
+      "firstFrameLatencySeconds": 79.493324,
+      "frameCount": 1,
+      "worker": {
+        "runId": "0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec",
+        "segmentId": "2433d9e5-0304-4e84-8abc-e0b1d359b04f",
+        "status": "completed",
+        "restartKind": "portable-state",
+        "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "startedTimePs": 0.0,
+        "segments": [
+          "2433d9e5-0304-4e84-8abc-e0b1d359b04f"
+        ],
+        "simulationSeconds": 85.94100614100009,
+        "streamingSeconds": 0.005026448999998934,
+        "frames": 1,
+        "runtime": {
+          "software": {
+            "python": "3.13.0",
+            "machine": "x86_64",
+            "OpenMM": "8.6.0",
+            "pdbfixer": "1.12.0",
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "modal": "1.5.5",
+            "cudaPackages": {
+              "OpenMM-CUDA-12": "8.6.0",
+              "nvidia-cuda-cupti-cu12": "12.9.79",
+              "nvidia-cuda-nvcc-cu12": "12.9.86",
+              "nvidia-cuda-nvrtc-cu12": "12.9.86",
+              "nvidia-cuda-runtime-cu12": "12.9.79",
+              "nvidia-cufft-cu12": "11.4.1.4",
+              "nvidia-nvjitlink-cu12": "12.9.86"
+            }
+          },
+          "hardware": {
+            "openmmPlatform": "CUDA",
+            "machine": "x86_64",
+            "operatingSystem": "Linux",
+            "processor": "x86_64",
+            "platformProperties": {
+              "DeviceIndex": "0",
+              "DeviceName": "NVIDIA L4",
+              "UseBlockingSync": "false",
+              "Precision": "mixed",
+              "UseCpuPme": "false",
+              "CudaCompiler": "",
+              "TempDirectory": "/tmp",
+              "CudaHostCompiler": "",
+              "DisablePmeStream": "false",
+              "DeterministicForces": "true"
+            },
+            "gpus": [
+              {
+                "index": "0",
+                "model": "NVIDIA L4",
+                "driverVersion": "580.95.05",
+                "uuid": "GPU-f61033fd-bdb2-d507-e6a3-ab128623c31c"
+              }
+            ],
+            "gpuQueryStatus": "observed"
+          }
+        },
+        "segmentProvenancePath": "runs/0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec/segments/2433d9e5-0304-4e84-8abc-e0b1d359b04f.json",
+        "provenanceId": "cf171fc46f93a39b450ad249ef6fdc44b6728ba1fa7348f9951a76f8bd833a5a",
+        "coordinateCaptureSeconds": 0.0019228269999995717,
+        "coordinateProcessingSeconds": 0.0030093220000004806,
+        "checkpointSeconds": 0.4607084770000114,
+        "checkpointPath": "runs/0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec/checkpoints/checkpoint-2433d9e5-0304-4e84-8abc-e0b1d359b04f-000000250000-70362d976af4dc15.chk",
+        "checkpointSha256": "70362d976af4dc157f3e863cc86d96889c8f8285d41a1cdeadcef1fc985c0d0c",
+        "portableStatePath": "runs/0f34799a-8f7a-4331-8cdb-f24cfa9ec7ec/checkpoints/state-2433d9e5-0304-4e84-8abc-e0b1d359b04f-000000250000-d6a982ce0843a89f.xml",
+        "portableStateSha256": "d6a982ce0843a89fe364b436553860b8542bf889915e49e8badc771d1e3f95ec",
+        "nextSeq": 1,
+        "durationPs": 500.0000000016593,
+        "diagnostics": {
+          "timePs": 500.0000000016593,
+          "potentialEnergyKjMol": -234342.28829448507,
+          "temperatureK": 300.59151349258605,
+          "volumeNm3": 171.63943449523254,
+          "maxProteinBondAngstrom": 1.8065261682633698,
+          "minProteinBondAngstrom": 1.183850870794759
+        },
+        "diagnosticsSeconds": 0.05429232699999886,
+        "productionWallSeconds": 92.18836900299999,
+        "nsPerDay": 468.6057521935067,
+        "integrationNsPerDay": 502.67040077779393,
+        "throughputWindow": "Production frames through final coordinate/checkpoint commit and diagnostics; excludes system setup and final status write",
+        "volumeCommitSeconds": 3.5041234380000077,
+        "volumeCommitWaitSeconds": 0.8410000289999999,
+        "volumeCommitCount": 3,
+        "chunkWriteSeconds": 0.009482723999994391,
+        "notificationSeconds": 0.03427068700000291,
+        "commitTimingNote": "Commit wall time can overlap MD; do not add it to integration or production wall time.",
+        "computeSeconds": 104.28585386276245,
+        "costUsd": 0.03621036683519681,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "finishedAt": "2026-09-11T02:28:10.892499+00:00"
+      }
+    },
+    {
+      "runId": "26f8ce1a-162a-4e1e-8d08-ed3dd9beff0a",
+      "targetId": "1UBQ",
+      "phase": "calibration",
+      "workerPhase": "production",
+      "profile": "streaming",
+      "seed": 42,
+      "status": "completed",
+      "firstFrameLatencySeconds": 24.643966,
+      "frameCount": 201,
+      "worker": {
+        "runId": "26f8ce1a-162a-4e1e-8d08-ed3dd9beff0a",
+        "segmentId": "0944e36f-50cd-4469-8893-90bb67298b38",
+        "status": "completed",
+        "restartKind": "portable-state",
+        "preparationHash": "4a9ec11a9ec716eb044df31e4904dae8d4b97d989e8498532fdd7ccbfec8fe2c",
+        "startedTimePs": 0.0,
+        "segments": [
+          "0944e36f-50cd-4469-8893-90bb67298b38"
+        ],
+        "simulationSeconds": 15.611527370999996,
+        "streamingSeconds": 0.38210441200001455,
+        "frames": 201,
+        "runtime": {
+          "software": {
+            "python": "3.13.0",
+            "machine": "x86_64",
+            "OpenMM": "8.6.0",
+            "pdbfixer": "1.12.0",
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "modal": "1.5.5",
+            "cudaPackages": {
+              "OpenMM-CUDA-12": "8.6.0",
+              "nvidia-cuda-cupti-cu12": "12.9.79",
+              "nvidia-cuda-nvcc-cu12": "12.9.86",
+              "nvidia-cuda-nvrtc-cu12": "12.9.86",
+              "nvidia-cuda-runtime-cu12": "12.9.79",
+              "nvidia-cufft-cu12": "11.4.1.4",
+              "nvidia-nvjitlink-cu12": "12.9.86"
+            }
+          },
+          "hardware": {
+            "openmmPlatform": "CUDA",
+            "machine": "x86_64",
+            "operatingSystem": "Linux",
+            "processor": "x86_64",
+            "platformProperties": {
+              "DeviceIndex": "0",
+              "DeviceName": "NVIDIA L4",
+              "UseBlockingSync": "false",
+              "Precision": "mixed",
+              "UseCpuPme": "false",
+              "CudaCompiler": "",
+              "TempDirectory": "/tmp",
+              "CudaHostCompiler": "",
+              "DisablePmeStream": "false",
+              "DeterministicForces": "true"
+            },
+            "gpus": [
+              {
+                "index": "0",
+                "model": "NVIDIA L4",
+                "driverVersion": "580.95.05",
+                "uuid": "GPU-7ddfe414-b3a5-d5fa-09ed-2270178f32f0"
+              }
+            ],
+            "gpuQueryStatus": "observed"
+          }
+        },
+        "segmentProvenancePath": "runs/26f8ce1a-162a-4e1e-8d08-ed3dd9beff0a/segments/0944e36f-50cd-4469-8893-90bb67298b38.json",
+        "provenanceId": "8d098bf7378797684c19c5755a3c7e36c10991757b7c8f74dbcbf19640c5e9fb",
+        "coordinateCaptureSeconds": 0.19507476400001877,
+        "coordinateProcessingSeconds": 0.1452208649999882,
+        "checkpointSeconds": 0.1838536270000013,
+        "checkpointPath": "runs/26f8ce1a-162a-4e1e-8d08-ed3dd9beff0a/checkpoints/checkpoint-0944e36f-50cd-4469-8893-90bb67298b38-000000050000-79885dd846558843.chk",
+        "checkpointSha256": "79885dd846558843922e2cf236fb6ca8eeb4d68c9392a35fb8c102236e7b0e6f",
+        "portableStatePath": "runs/26f8ce1a-162a-4e1e-8d08-ed3dd9beff0a/checkpoints/state-0944e36f-50cd-4469-8893-90bb67298b38-000000050000-5e4de200db5f8f9a.xml",
+        "portableStateSha256": "5e4de200db5f8f9aa9ddb574cc4396e206c39cdd7581abb14403575860ea5b91",
+        "nextSeq": 201,
+        "durationPs": 99.99999999994834,
+        "diagnostics": {
+          "timePs": 99.99999999994834,
+          "potentialEnergyKjMol": -234417.09592483507,
+          "temperatureK": 297.4940461064925,
+          "volumeNm3": 171.83271507321479,
+          "maxProteinBondAngstrom": 1.8485375341525472,
+          "minProteinBondAngstrom": 1.1580562551342157
+        },
+        "diagnosticsSeconds": 0.0488534759999979,
+        "productionWallSeconds": 18.864265917,
+        "nsPerDay": 458.00881083898344,
+        "integrationNsPerDay": 553.4372002604446,
+        "throughputWindow": "Production frames through final coordinate/checkpoint commit and diagnostics; excludes system setup and final status write",
+        "volumeCommitSeconds": 6.612413000999997,
+        "volumeCommitWaitSeconds": 1.0987103779999998,
+        "volumeCommitCount": 5,
+        "chunkWriteSeconds": 0.03352779299999398,
+        "notificationSeconds": 0.12778790599999823,
+        "commitTimingNote": "Commit wall time can overlap MD; do not add it to integration or production wall time.",
+        "computeSeconds": 29.8034086227417,
+        "costUsd": 0.010348406268490686,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "finishedAt": "2026-09-11T02:23:38.403290+00:00"
+      }
+    },
+    {
+      "runId": "ce1b093a-1083-446d-8d53-f42692e822c3",
+      "targetId": "1UBQ",
+      "phase": "production",
+      "workerPhase": "analysis",
+      "profile": null,
+      "seed": 42,
+      "status": "completed",
+      "firstFrameLatencySeconds": null,
+      "frameCount": 0,
+      "worker": {
+        "status": "completed",
+        "analyzedFrames": 11,
+        "failedFrameSeqs": [],
+        "computeSeconds": 20.316551685333252
+      }
+    },
     {
       "runId": "4716e224-ab97-4537-b1b1-b70443bb5677",
       "targetId": "3DMV",
@@ -21,14 +496,20 @@
       "workerPhase": "prepare",
       "profile": null,
       "seed": 42,
-      "status": "running",
+      "status": "pending_review",
       "firstFrameLatencySeconds": null,
       "frameCount": 0,
       "worker": {
-        "phase": "prepare",
         "runId": "4716e224-ab97-4537-b1b1-b70443bb5677",
         "segmentId": "a35a66fb-4128-4ad6-83c7-e99121929912",
-        "status": "running"
+        "status": "pending_review",
+        "phase": "prepare",
+        "preparationPath": "preparations/3DMV/6aa46a537ec28fd6287b9c784af92dc622359e5f84ed145665705bcb9380f34d",
+        "preparationHash": "6aa46a537ec28fd6287b9c784af92dc622359e5f84ed145665705bcb9380f34d",
+        "computeSeconds": 577.3186745643616,
+        "costUsd": 0.20045787352654668,
+        "costBasis": "Estimate using caller confirmed combined ceiling, not authoritative Modal billing",
+        "finishedAt": "2026-09-11T02:21:08.226793+00:00"
       }
     },
     {
@@ -236,6 +717,1497 @@
       "worker": {
         "status": "pending_review",
         "path": "calibrations/35081e4d9b21fac07ae6d8088acfb92222d9a9f9ad98a6bdd3bd34726674fae0/1PY2-6ca18ef1eadc9e5acf05fac0e256fba528bef6d0edb6724058b85a46c601dd5b.json",
+        "result": {
+          "schemaVersion": 2,
+          "sourceSha256": "6ca18ef1eadc9e5acf05fac0e256fba528bef6d0edb6724058b85a46c601dd5b",
+          "detector": {
+            "name": "fpocket",
+            "version": "4.2.3",
+            "settings": {
+              "minRadius": 3.4,
+              "maxRadius": 6.2,
+              "minSpheres": 15
+            },
+            "settingsHash": "35081e4d9b21fac07ae6d8088acfb92222d9a9f9ad98a6bdd3bd34726674fae0",
+            "analysisSeconds": 0.30190673399999923,
+            "inputPdbSha256": "b5aafccae0f5a23f92b63a70b47bf2ce64988b4b1bf3a3fdd659ebbd82ac4e3a",
+            "inputPrecisionAngstrom": 0.001,
+            "alphaSphereRadiusPrecisionAngstrom": 0.01,
+            "calibrated": false,
+            "volumeMethod": "fpocket Monte Carlo estimate",
+            "noPocketsReported": false
+          },
+          "referenceResidues": [
+            "A:111:",
+            "A:34:",
+            "A:35:",
+            "A:38:",
+            "A:39:",
+            "A:41:",
+            "A:42:",
+            "A:43:",
+            "A:44:",
+            "A:45:",
+            "A:62:",
+            "A:65:",
+            "A:69:",
+            "A:72:",
+            "A:73:"
+          ],
+          "comparisons": [
+            {
+              "rawId": 1,
+              "ligandAtomCoverage": 0.5111111111111111,
+              "minimumLigandToSphereSurfaceAngstrom": -4.02897800379343,
+              "liningResidueJaccard": 0.5333333333333333,
+              "referenceResidueRecall": 0.5333333333333333,
+              "volumeAngstrom3": 389.354,
+              "overlappingResidues": [
+                "A:35:",
+                "A:38:",
+                "A:39:",
+                "A:41:",
+                "A:42:",
+                "A:69:",
+                "A:72:",
+                "A:73:"
+              ]
+            },
+            {
+              "rawId": 2,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 9.988915403867582,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 220.739,
+              "overlappingResidues": []
+            },
+            {
+              "rawId": 3,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 10.575370535595317,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 130.376,
+              "overlappingResidues": []
+            },
+            {
+              "rawId": 4,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 4.752882910233135,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 348.194,
+              "overlappingResidues": []
+            },
+            {
+              "rawId": 5,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 22.185002745691964,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 374.011,
+              "overlappingResidues": []
+            },
+            {
+              "rawId": 6,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 7.707659979671147,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 327.968,
+              "overlappingResidues": []
+            },
+            {
+              "rawId": 7,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 22.453389913291275,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 242.141,
+              "overlappingResidues": []
+            }
+          ],
+          "pockets": [
+            {
+              "rawId": 1,
+              "center": [
+                33.92311363636364,
+                10.52743181818182,
+                11.098681818181818
+              ],
+              "volume": 389.354,
+              "residues": [
+                "A:35:",
+                "A:38:",
+                "A:39:",
+                "A:41:",
+                "A:42:",
+                "A:69:",
+                "A:72:",
+                "A:73:"
+              ],
+              "points": [
+                [
+                  33.948,
+                  10.781,
+                  12.898
+                ],
+                [
+                  38.139,
+                  11.848,
+                  11.808
+                ],
+                [
+                  33.81,
+                  10.619,
+                  12.903
+                ],
+                [
+                  38.036,
+                  11.869,
+                  11.683
+                ],
+                [
+                  35.174,
+                  11.984,
+                  14.007
+                ],
+                [
+                  35.282,
+                  11.4,
+                  13.492
+                ],
+                [
+                  35.633,
+                  11.44,
+                  13.732
+                ],
+                [
+                  33.251,
+                  10.169,
+                  12.695
+                ],
+                [
+                  33.4,
+                  10.257,
+                  12.681
+                ],
+                [
+                  33.585,
+                  10.648,
+                  12.331
+                ],
+                [
+                  33.355,
+                  9.155,
+                  11.383
+                ],
+                [
+                  37.006,
+                  11.798,
+                  9.925
+                ],
+                [
+                  33.835,
+                  10.841,
+                  11.552
+                ],
+                [
+                  33.806,
+                  10.792,
+                  11.406
+                ],
+                [
+                  33.459,
+                  10.464,
+                  8.655
+                ],
+                [
+                  33.919,
+                  10.892,
+                  11.448
+                ],
+                [
+                  32.917,
+                  10.731,
+                  8.107
+                ],
+                [
+                  33.156,
+                  11.35,
+                  7.564
+                ],
+                [
+                  34.957,
+                  11.467,
+                  10.846
+                ],
+                [
+                  35.394,
+                  11.558,
+                  10.172
+                ],
+                [
+                  33.364,
+                  10.599,
+                  8.287
+                ],
+                [
+                  33.898,
+                  11.321,
+                  7.687
+                ],
+                [
+                  35.977,
+                  12.085,
+                  9.035
+                ],
+                [
+                  33.311,
+                  10.291,
+                  9.262
+                ],
+                [
+                  32.298,
+                  10.782,
+                  8.261
+                ],
+                [
+                  33.768,
+                  10.742,
+                  11.347
+                ],
+                [
+                  33.742,
+                  10.421,
+                  10.512
+                ],
+                [
+                  33.095,
+                  9.394,
+                  9.969
+                ],
+                [
+                  33.188,
+                  9.96,
+                  9.714
+                ],
+                [
+                  33.255,
+                  9.266,
+                  10.583
+                ],
+                [
+                  33.356,
+                  9.518,
+                  10.654
+                ],
+                [
+                  33.505,
+                  10.076,
+                  10.579
+                ],
+                [
+                  33.056,
+                  8.955,
+                  10.925
+                ],
+                [
+                  33.186,
+                  9.126,
+                  10.778
+                ],
+                [
+                  33.37,
+                  10.377,
+                  12.104
+                ],
+                [
+                  32.942,
+                  10.46,
+                  12.231
+                ],
+                [
+                  32.618,
+                  9.903,
+                  12.994
+                ],
+                [
+                  33.23,
+                  9.292,
+                  11.164
+                ],
+                [
+                  33.237,
+                  9.29,
+                  11.113
+                ],
+                [
+                  33.252,
+                  10.211,
+                  12.496
+                ],
+                [
+                  33.271,
+                  10.04,
+                  12.213
+                ],
+                [
+                  33.286,
+                  10.238,
+                  12.459
+                ],
+                [
+                  33.336,
+                  10.365,
+                  12.323
+                ],
+                [
+                  33.014,
+                  10.432,
+                  12.364
+                ]
+              ],
+              "radii": [
+                4.06,
+                4.5,
+                4.03,
+                4.49,
+                3.82,
+                4.17,
+                4.22,
+                3.98,
+                4.03,
+                4.11,
+                3.45,
+                4.62,
+                4.1,
+                4.09,
+                3.99,
+                4.1,
+                3.75,
+                3.64,
+                4.2,
+                4.38,
+                3.96,
+                3.95,
+                4.69,
+                3.96,
+                3.49,
+                4.09,
+                4.09,
+                3.67,
+                3.89,
+                3.71,
+                3.8,
+                4.01,
+                3.51,
+                3.63,
+                4.07,
+                3.73,
+                3.66,
+                3.66,
+                3.66,
+                4.05,
+                3.94,
+                4.07,
+                4.1,
+                3.84
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.235,
+                "Druggability Score": 0.238,
+                "Number of Alpha Spheres": 44.0,
+                "Total SASA": 118.225,
+                "Polar SASA": 40.937,
+                "Apolar SASA": 77.288,
+                "Volume": 389.354,
+                "Mean local hydrophobic density": 18.0,
+                "Mean alpha sphere radius": 3.976,
+                "Mean alp. sph. solvent access": 0.482,
+                "Apolar alpha sphere proportion": 0.432,
+                "Hydrophobicity score": 45.5,
+                "Volume score": 4.75,
+                "Polarity score": 3.0,
+                "Charge score": 2.0,
+                "Proportion of polar atoms": 33.333,
+                "Alpha sphere density": 2.817,
+                "Cent. of mass - Alpha Sphere max dist": 6.917,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 2,
+              "center": [
+                11.66456,
+                4.41396,
+                0.69316
+              ],
+              "volume": 220.739,
+              "residues": [
+                "A:120:",
+                "A:121:",
+                "A:123:",
+                "A:124:",
+                "A:127:",
+                "A:47:",
+                "A:50:"
+              ],
+              "points": [
+                [
+                  9.126,
+                  3.337,
+                  1.438
+                ],
+                [
+                  10.546,
+                  5.04,
+                  1.369
+                ],
+                [
+                  10.543,
+                  4.793,
+                  1.43
+                ],
+                [
+                  9.8,
+                  3.744,
+                  2.058
+                ],
+                [
+                  8.892,
+                  3.83,
+                  1.514
+                ],
+                [
+                  8.054,
+                  3.417,
+                  2.601
+                ],
+                [
+                  9.205,
+                  3.223,
+                  1.422
+                ],
+                [
+                  11.113,
+                  4.201,
+                  1.191
+                ],
+                [
+                  11.534,
+                  3.941,
+                  0.971
+                ],
+                [
+                  9.505,
+                  3.871,
+                  1.561
+                ],
+                [
+                  9.616,
+                  3.848,
+                  1.668
+                ],
+                [
+                  9.699,
+                  3.999,
+                  1.548
+                ],
+                [
+                  15.544,
+                  3.732,
+                  -0.134
+                ],
+                [
+                  12.379,
+                  3.977,
+                  0.396
+                ],
+                [
+                  12.324,
+                  4.645,
+                  0.272
+                ],
+                [
+                  12.542,
+                  4.643,
+                  0.244
+                ],
+                [
+                  10.842,
+                  4.64,
+                  2.04
+                ],
+                [
+                  10.982,
+                  5.382,
+                  2.111
+                ],
+                [
+                  15.846,
+                  3.932,
+                  -0.336
+                ],
+                [
+                  15.756,
+                  3.886,
+                  -0.36
+                ],
+                [
+                  13.584,
+                  5.758,
+                  -1.195
+                ],
+                [
+                  12.172,
+                  5.296,
+                  -0.463
+                ],
+                [
+                  14.68,
+                  5.619,
+                  -1.51
+                ],
+                [
+                  13.7,
+                  5.786,
+                  -1.267
+                ],
+                [
+                  13.63,
+                  5.809,
+                  -1.24
+                ]
+              ],
+              "radii": [
+                3.95,
+                4.35,
+                4.26,
+                3.61,
+                4.24,
+                3.64,
+                3.89,
+                3.79,
+                3.57,
+                4.1,
+                3.99,
+                4.08,
+                3.41,
+                3.46,
+                3.69,
+                3.6,
+                3.71,
+                3.81,
+                3.41,
+                3.44,
+                3.43,
+                3.65,
+                3.4,
+                3.43,
+                3.43
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.224,
+                "Druggability Score": 0.005,
+                "Number of Alpha Spheres": 25.0,
+                "Total SASA": 77.385,
+                "Polar SASA": 19.419,
+                "Apolar SASA": 57.966,
+                "Volume": 220.739,
+                "Mean local hydrophobic density": 6.0,
+                "Mean alpha sphere radius": 3.733,
+                "Mean alp. sph. solvent access": 0.499,
+                "Apolar alpha sphere proportion": 0.28,
+                "Hydrophobicity score": 26.571,
+                "Volume score": 4.429,
+                "Polarity score": 4.0,
+                "Charge score": 1.0,
+                "Proportion of polar atoms": 35.0,
+                "Alpha sphere density": 3.3,
+                "Cent. of mass - Alpha Sphere max dist": 8.342,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 3,
+              "center": [
+                14.368736842105264,
+                4.5961578947368436,
+                -8.802789473684209
+              ],
+              "volume": 130.376,
+              "residues": [
+                "A:103:",
+                "A:105:",
+                "A:106:",
+                "A:47:",
+                "A:48:",
+                "A:49:",
+                "A:55:"
+              ],
+              "points": [
+                [
+                  13.641,
+                  5.428,
+                  -9.234
+                ],
+                [
+                  11.926,
+                  6.439,
+                  -9.254
+                ],
+                [
+                  11.909,
+                  6.573,
+                  -9.393
+                ],
+                [
+                  11.758,
+                  6.702,
+                  -9.54
+                ],
+                [
+                  15.869,
+                  3.37,
+                  -8.197
+                ],
+                [
+                  15.209,
+                  3.211,
+                  -9.703
+                ],
+                [
+                  13.777,
+                  5.288,
+                  -9.165
+                ],
+                [
+                  14.492,
+                  3.967,
+                  -9.112
+                ],
+                [
+                  15.934,
+                  2.935,
+                  -6.893
+                ],
+                [
+                  15.833,
+                  3.441,
+                  -7.453
+                ],
+                [
+                  15.647,
+                  3.572,
+                  -7.462
+                ],
+                [
+                  15.02,
+                  3.746,
+                  -9.236
+                ],
+                [
+                  15.05,
+                  3.906,
+                  -8.932
+                ],
+                [
+                  14.16,
+                  5.22,
+                  -9.067
+                ],
+                [
+                  14.485,
+                  5.238,
+                  -8.833
+                ],
+                [
+                  14.751,
+                  4.024,
+                  -9.019
+                ],
+                [
+                  14.897,
+                  4.016,
+                  -8.89
+                ],
+                [
+                  14.174,
+                  5.173,
+                  -9.05
+                ],
+                [
+                  14.474,
+                  5.078,
+                  -8.82
+                ]
+              ],
+              "radii": [
+                3.52,
+                3.43,
+                3.56,
+                3.65,
+                3.51,
+                3.46,
+                3.54,
+                3.63,
+                3.4,
+                3.58,
+                3.58,
+                3.62,
+                3.68,
+                3.58,
+                3.49,
+                3.72,
+                3.72,
+                3.59,
+                3.56
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.215,
+                "Druggability Score": 0.003,
+                "Number of Alpha Spheres": 19.0,
+                "Total SASA": 39.25,
+                "Polar SASA": 5.357,
+                "Apolar SASA": 33.893,
+                "Volume": 130.376,
+                "Mean local hydrophobic density": 4.0,
+                "Mean alpha sphere radius": 3.571,
+                "Mean alp. sph. solvent access": 0.383,
+                "Apolar alpha sphere proportion": 0.263,
+                "Hydrophobicity score": 4.857,
+                "Volume score": 4.571,
+                "Polarity score": 4.0,
+                "Charge score": 2.0,
+                "Proportion of polar atoms": 33.333,
+                "Alpha sphere density": 2.288,
+                "Cent. of mass - Alpha Sphere max dist": 6.216,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 4,
+              "center": [
+                31.779928571428577,
+                -5.694607142857143,
+                0.5528571428571428
+              ],
+              "volume": 348.194,
+              "residues": [
+                "A:60:",
+                "A:61:",
+                "A:63:",
+                "A:64:",
+                "A:67:",
+                "A:83:",
+                "A:86:",
+                "A:87:",
+                "A:90:"
+              ],
+              "points": [
+                [
+                  34.708,
+                  -8.2,
+                  3.497
+                ],
+                [
+                  34.524,
+                  -7.551,
+                  2.781
+                ],
+                [
+                  30.343,
+                  -1.612,
+                  -4.04
+                ],
+                [
+                  30.164,
+                  -5.129,
+                  0.538
+                ],
+                [
+                  31.603,
+                  -5.975,
+                  0.808
+                ],
+                [
+                  32.041,
+                  -5.555,
+                  -1.22
+                ],
+                [
+                  31.382,
+                  -5.026,
+                  0.018
+                ],
+                [
+                  31.706,
+                  -5.341,
+                  0.192
+                ],
+                [
+                  30.898,
+                  -4.408,
+                  -0.157
+                ],
+                [
+                  34.488,
+                  -7.542,
+                  2.827
+                ],
+                [
+                  32.945,
+                  -7.055,
+                  2.982
+                ],
+                [
+                  34.692,
+                  -8.197,
+                  3.518
+                ],
+                [
+                  31.55,
+                  -6.212,
+                  1.174
+                ],
+                [
+                  31.492,
+                  -6.133,
+                  1.789
+                ],
+                [
+                  31.917,
+                  -6.52,
+                  0.862
+                ],
+                [
+                  32.523,
+                  -6.905,
+                  2.654
+                ],
+                [
+                  31.353,
+                  -7.554,
+                  0.951
+                ],
+                [
+                  31.814,
+                  -6.872,
+                  0.836
+                ],
+                [
+                  32.127,
+                  -6.693,
+                  0.757
+                ],
+                [
+                  32.094,
+                  -6.666,
+                  0.766
+                ],
+                [
+                  30.291,
+                  -2.577,
+                  -2.777
+                ],
+                [
+                  30.874,
+                  -4.033,
+                  0.032
+                ],
+                [
+                  30.406,
+                  -3.639,
+                  -2.254
+                ],
+                [
+                  30.168,
+                  -3.596,
+                  -2.0
+                ],
+                [
+                  30.759,
+                  -3.962,
+                  -1.482
+                ],
+                [
+                  30.772,
+                  -4.116,
+                  -0.822
+                ],
+                [
+                  31.128,
+                  -6.213,
+                  1.441
+                ],
+                [
+                  31.076,
+                  -6.167,
+                  1.809
+                ]
+              ],
+              "radii": [
+                3.77,
+                4.11,
+                3.89,
+                3.6,
+                4.38,
+                4.69,
+                4.43,
+                4.56,
+                4.2,
+                4.08,
+                3.5,
+                3.76,
+                4.27,
+                3.86,
+                4.52,
+                3.58,
+                3.84,
+                4.35,
+                4.63,
+                4.62,
+                3.7,
+                3.96,
+                4.17,
+                3.99,
+                4.15,
+                4.11,
+                3.91,
+                3.66
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.213,
+                "Druggability Score": 0.01,
+                "Number of Alpha Spheres": 28.0,
+                "Total SASA": 93.551,
+                "Polar SASA": 56.114,
+                "Apolar SASA": 37.436,
+                "Volume": 348.194,
+                "Mean local hydrophobic density": 9.0,
+                "Mean alpha sphere radius": 4.081,
+                "Mean alp. sph. solvent access": 0.598,
+                "Apolar alpha sphere proportion": 0.357,
+                "Hydrophobicity score": 3.667,
+                "Volume score": 4.444,
+                "Polarity score": 7.0,
+                "Charge score": -1.0,
+                "Proportion of polar atoms": 50.0,
+                "Alpha sphere density": 3.473,
+                "Cent. of mass - Alpha Sphere max dist": 10.926,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 5,
+              "center": [
+                15.300238095238095,
+                -17.97138095238095,
+                -1.2862857142857147
+              ],
+              "volume": 374.011,
+              "residues": [
+                "A:10:",
+                "A:13:",
+                "A:6:",
+                "A:95:",
+                "A:9:"
+              ],
+              "points": [
+                [
+                  15.123,
+                  -16.882,
+                  -2.001
+                ],
+                [
+                  15.588,
+                  -16.725,
+                  -1.072
+                ],
+                [
+                  16.876,
+                  -16.696,
+                  -1.695
+                ],
+                [
+                  15.125,
+                  -16.883,
+                  -2.009
+                ],
+                [
+                  15.173,
+                  -16.805,
+                  -2.195
+                ],
+                [
+                  14.791,
+                  -18.719,
+                  -1.72
+                ],
+                [
+                  15.121,
+                  -16.885,
+                  -2.003
+                ],
+                [
+                  14.477,
+                  -17.054,
+                  -1.351
+                ],
+                [
+                  17.387,
+                  -17.055,
+                  -2.09
+                ],
+                [
+                  17.277,
+                  -16.719,
+                  -1.667
+                ],
+                [
+                  17.915,
+                  -17.586,
+                  -3.074
+                ],
+                [
+                  18.193,
+                  -17.184,
+                  -2.933
+                ],
+                [
+                  17.457,
+                  -16.353,
+                  -1.472
+                ],
+                [
+                  13.616,
+                  -22.26,
+                  0.223
+                ],
+                [
+                  14.002,
+                  -20.538,
+                  -0.969
+                ],
+                [
+                  14.386,
+                  -16.945,
+                  -1.03
+                ],
+                [
+                  14.118,
+                  -17.694,
+                  -1.003
+                ],
+                [
+                  13.696,
+                  -19.062,
+                  -0.613
+                ],
+                [
+                  13.149,
+                  -21.541,
+                  1.206
+                ],
+                [
+                  13.167,
+                  -21.386,
+                  1.011
+                ],
+                [
+                  14.668,
+                  -16.427,
+                  -0.555
+                ]
+              ],
+              "radii": [
+                4.62,
+                3.82,
+                4.03,
+                4.63,
+                4.68,
+                4.06,
+                4.63,
+                4.12,
+                4.18,
+                3.99,
+                4.6,
+                4.22,
+                3.7,
+                4.65,
+                4.1,
+                3.92,
+                3.75,
+                3.53,
+                4.03,
+                3.96,
+                3.72
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.138,
+                "Druggability Score": 0.0,
+                "Number of Alpha Spheres": 21.0,
+                "Total SASA": 87.704,
+                "Polar SASA": 62.344,
+                "Apolar SASA": 25.36,
+                "Volume": 374.011,
+                "Mean local hydrophobic density": 2.0,
+                "Mean alpha sphere radius": 4.141,
+                "Mean alp. sph. solvent access": 0.606,
+                "Apolar alpha sphere proportion": 0.143,
+                "Hydrophobicity score": -11.2,
+                "Volume score": 3.8,
+                "Polarity score": 5.0,
+                "Charge score": 0.0,
+                "Proportion of polar atoms": 62.5,
+                "Alpha sphere density": 3.253,
+                "Cent. of mass - Alpha Sphere max dist": 7.846,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 6,
+              "center": [
+                19.037631578947366,
+                12.905105263157894,
+                10.332
+              ],
+              "volume": 327.968,
+              "residues": [
+                "A:113:",
+                "A:115:",
+                "A:116:",
+                "A:119:",
+                "A:29:",
+                "A:36:",
+                "A:40:"
+              ],
+              "points": [
+                [
+                  21.762,
+                  12.108,
+                  14.266
+                ],
+                [
+                  20.589,
+                  13.159,
+                  14.239
+                ],
+                [
+                  22.085,
+                  14.27,
+                  13.494
+                ],
+                [
+                  22.043,
+                  13.85,
+                  13.429
+                ],
+                [
+                  22.002,
+                  13.824,
+                  13.425
+                ],
+                [
+                  18.855,
+                  13.453,
+                  8.853
+                ],
+                [
+                  19.134,
+                  13.247,
+                  8.892
+                ],
+                [
+                  20.734,
+                  14.066,
+                  11.837
+                ],
+                [
+                  19.796,
+                  14.904,
+                  10.375
+                ],
+                [
+                  18.914,
+                  13.392,
+                  8.671
+                ],
+                [
+                  18.21,
+                  13.067,
+                  8.814
+                ],
+                [
+                  18.01,
+                  12.969,
+                  8.818
+                ],
+                [
+                  17.976,
+                  12.875,
+                  8.803
+                ],
+                [
+                  17.905,
+                  12.559,
+                  8.618
+                ],
+                [
+                  17.73,
+                  12.557,
+                  8.798
+                ],
+                [
+                  16.879,
+                  11.309,
+                  8.972
+                ],
+                [
+                  16.435,
+                  11.79,
+                  9.015
+                ],
+                [
+                  16.59,
+                  10.595,
+                  8.458
+                ],
+                [
+                  16.066,
+                  11.203,
+                  8.531
+                ]
+              ],
+              "radii": [
+                3.46,
+                4.37,
+                4.05,
+                3.99,
+                4.01,
+                4.0,
+                3.75,
+                3.98,
+                4.69,
+                3.86,
+                3.94,
+                3.96,
+                3.92,
+                3.67,
+                3.85,
+                3.77,
+                4.26,
+                3.44,
+                4.02
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.107,
+                "Druggability Score": 0.067,
+                "Number of Alpha Spheres": 19.0,
+                "Total SASA": 102.731,
+                "Polar SASA": 27.858,
+                "Apolar SASA": 74.873,
+                "Volume": 327.968,
+                "Mean local hydrophobic density": 11.385,
+                "Mean alpha sphere radius": 3.947,
+                "Mean alp. sph. solvent access": 0.716,
+                "Apolar alpha sphere proportion": 0.684,
+                "Hydrophobicity score": 28.0,
+                "Volume score": 3.857,
+                "Polarity score": 4.0,
+                "Charge score": -1.0,
+                "Proportion of polar atoms": 33.333,
+                "Alpha sphere density": 3.858,
+                "Cent. of mass - Alpha Sphere max dist": 8.382,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 7,
+              "center": [
+                15.455529411764704,
+                -11.956764705882353,
+                12.034941176470586
+              ],
+              "volume": 242.141,
+              "residues": [
+                "A:12:",
+                "A:15:",
+                "A:16:",
+                "A:19:"
+              ],
+              "points": [
+                [
+                  15.231,
+                  -10.759,
+                  12.098
+                ],
+                [
+                  15.423,
+                  -11.171,
+                  12.079
+                ],
+                [
+                  15.731,
+                  -10.788,
+                  11.959
+                ],
+                [
+                  16.063,
+                  -10.609,
+                  11.885
+                ],
+                [
+                  16.435,
+                  -12.283,
+                  12.382
+                ],
+                [
+                  16.134,
+                  -12.096,
+                  11.533
+                ],
+                [
+                  15.51,
+                  -11.921,
+                  12.247
+                ],
+                [
+                  15.417,
+                  -11.976,
+                  11.816
+                ],
+                [
+                  15.933,
+                  -12.201,
+                  12.273
+                ],
+                [
+                  15.971,
+                  -12.266,
+                  12.129
+                ],
+                [
+                  14.112,
+                  -11.666,
+                  13.244
+                ],
+                [
+                  16.087,
+                  -12.373,
+                  12.148
+                ],
+                [
+                  17.71,
+                  -14.15,
+                  9.658
+                ],
+                [
+                  16.781,
+                  -13.529,
+                  11.739
+                ],
+                [
+                  13.765,
+                  -11.7,
+                  12.811
+                ],
+                [
+                  13.047,
+                  -11.984,
+                  12.637
+                ],
+                [
+                  13.394,
+                  -11.793,
+                  11.956
+                ]
+              ],
+              "radii": [
+                3.68,
+                3.94,
+                3.62,
+                3.45,
+                4.57,
+                3.96,
+                4.45,
+                4.17,
+                4.6,
+                4.53,
+                4.53,
+                4.57,
+                3.73,
+                4.57,
+                4.11,
+                3.65,
+                3.43
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.024,
+                "Druggability Score": 0.008,
+                "Number of Alpha Spheres": 17.0,
+                "Total SASA": 76.384,
+                "Polar SASA": 17.21,
+                "Apolar SASA": 59.174,
+                "Volume": 242.141,
+                "Mean local hydrophobic density": 9.0,
+                "Mean alpha sphere radius": 4.09,
+                "Mean alp. sph. solvent access": 0.732,
+                "Apolar alpha sphere proportion": 0.588,
+                "Hydrophobicity score": 42.75,
+                "Volume score": 4.5,
+                "Polarity score": 2.0,
+                "Charge score": 0.0,
+                "Proportion of polar atoms": 40.0,
+                "Alpha sphere density": 2.067,
+                "Cent. of mass - Alpha Sphere max dist": 5.943,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            }
+          ],
+          "reviewStatus": "pending",
+          "limitation": "Failure to detect a compact buried reference cavity is a detector limitation. Reference ligand coverage is not affinity validation.",
+          "referenceId": "1PY2",
+          "runId": "2f36009c-aa9f-4f9b-be1c-32476ca7662a",
+          "analyzedAt": "2026-09-11T02:00:01.280416+00:00"
+        },
         "referenceInputProvenance": {
           "referenceId": "1PY2",
           "expectedSha256": "6ca18ef1eadc9e5acf05fac0e256fba528bef6d0edb6724058b85a46c601dd5b",
@@ -279,6 +2251,2373 @@
       "worker": {
         "status": "pending_review",
         "path": "calibrations/35081e4d9b21fac07ae6d8088acfb92222d9a9f9ad98a6bdd3bd34726674fae0/3DMX-637a1108ff07940f722a84edde0fbb088fafc5ab694e60b6e16cc822df5fc451.json",
+        "result": {
+          "schemaVersion": 2,
+          "sourceSha256": "637a1108ff07940f722a84edde0fbb088fafc5ab694e60b6e16cc822df5fc451",
+          "detector": {
+            "name": "fpocket",
+            "version": "4.2.3",
+            "settings": {
+              "minRadius": 3.4,
+              "maxRadius": 6.2,
+              "minSpheres": 15
+            },
+            "settingsHash": "35081e4d9b21fac07ae6d8088acfb92222d9a9f9ad98a6bdd3bd34726674fae0",
+            "analysisSeconds": 0.6238927089999997,
+            "inputPdbSha256": "765940349443e1a7ed91e5389e0ca9f040fe04fd580ac3d96b1c9141547445e4",
+            "inputPrecisionAngstrom": 0.001,
+            "alphaSphereRadiusPrecisionAngstrom": 0.01,
+            "calibrated": false,
+            "volumeMethod": "fpocket Monte Carlo estimate",
+            "noPocketsReported": false
+          },
+          "referenceResidues": [
+            "A:102:",
+            "A:103:",
+            "A:111:",
+            "A:118:",
+            "A:121:",
+            "A:153:",
+            "A:78:",
+            "A:84:",
+            "A:87:",
+            "A:88:",
+            "A:91:",
+            "A:99:"
+          ],
+          "comparisons": [
+            {
+              "rawId": 2,
+              "ligandAtomCoverage": 1.0,
+              "minimumLigandToSphereSurfaceAngstrom": -3.6932387233218904,
+              "liningResidueJaccard": 0.8,
+              "referenceResidueRecall": 1.0,
+              "volumeAngstrom3": 217.212,
+              "overlappingResidues": [
+                "A:102:",
+                "A:103:",
+                "A:111:",
+                "A:118:",
+                "A:121:",
+                "A:153:",
+                "A:78:",
+                "A:84:",
+                "A:87:",
+                "A:88:",
+                "A:91:",
+                "A:99:"
+              ]
+            },
+            {
+              "rawId": 4,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 6.81270360475489,
+              "liningResidueJaccard": 0.047619047619047616,
+              "referenceResidueRecall": 0.08333333333333333,
+              "volumeAngstrom3": 323.12,
+              "overlappingResidues": [
+                "A:88:"
+              ]
+            },
+            {
+              "rawId": 1,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 6.618859166591774,
+              "liningResidueJaccard": 0.021739130434782608,
+              "referenceResidueRecall": 0.08333333333333333,
+              "volumeAngstrom3": 1789.44,
+              "overlappingResidues": [
+                "A:103:"
+              ]
+            },
+            {
+              "rawId": 3,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 6.90066405795262,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 341.371,
+              "overlappingResidues": []
+            },
+            {
+              "rawId": 5,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 11.36451858865999,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 219.401,
+              "overlappingResidues": []
+            },
+            {
+              "rawId": 6,
+              "ligandAtomCoverage": 0.0,
+              "minimumLigandToSphereSurfaceAngstrom": 16.696926594741193,
+              "liningResidueJaccard": 0.0,
+              "referenceResidueRecall": 0.0,
+              "volumeAngstrom3": 392.483,
+              "overlappingResidues": []
+            }
+          ],
+          "pockets": [
+            {
+              "rawId": 1,
+              "center": [
+                32.90014285714285,
+                17.64974285714286,
+                7.656525714285714
+              ],
+              "volume": 1789.44,
+              "residues": [
+                "A:103:",
+                "A:104:",
+                "A:105:",
+                "A:106:",
+                "A:107:",
+                "A:108:",
+                "A:10:",
+                "A:113:",
+                "A:114:",
+                "A:115:",
+                "A:116:",
+                "A:11:",
+                "A:132:",
+                "A:135:",
+                "A:136:",
+                "A:137:",
+                "A:138:",
+                "A:141:",
+                "A:142:",
+                "A:145:",
+                "A:14:",
+                "A:18:",
+                "A:19:",
+                "A:20:",
+                "A:21:",
+                "A:22:",
+                "A:24:",
+                "A:26:",
+                "A:30:",
+                "A:31:",
+                "A:32:",
+                "A:35:",
+                "A:70:",
+                "A:73:",
+                "A:74:"
+              ],
+              "points": [
+                [
+                  23.425,
+                  14.239,
+                  -4.235
+                ],
+                [
+                  26.178,
+                  16.471,
+                  -2.605
+                ],
+                [
+                  23.972,
+                  13.711,
+                  -4.81
+                ],
+                [
+                  28.985,
+                  18.555,
+                  -0.035
+                ],
+                [
+                  29.367,
+                  18.157,
+                  -0.479
+                ],
+                [
+                  27.807,
+                  18.47,
+                  -1.249
+                ],
+                [
+                  30.637,
+                  25.742,
+                  5.581
+                ],
+                [
+                  26.16,
+                  16.506,
+                  -3.084
+                ],
+                [
+                  26.231,
+                  16.769,
+                  -2.914
+                ],
+                [
+                  26.982,
+                  16.678,
+                  -2.929
+                ],
+                [
+                  26.256,
+                  17.418,
+                  -2.682
+                ],
+                [
+                  26.444,
+                  17.779,
+                  -2.549
+                ],
+                [
+                  24.816,
+                  15.819,
+                  -4.987
+                ],
+                [
+                  23.798,
+                  14.164,
+                  -4.235
+                ],
+                [
+                  23.892,
+                  14.226,
+                  -4.336
+                ],
+                [
+                  24.217,
+                  14.45,
+                  -4.471
+                ],
+                [
+                  24.096,
+                  14.15,
+                  -4.442
+                ],
+                [
+                  25.632,
+                  15.464,
+                  -4.071
+                ],
+                [
+                  25.523,
+                  15.381,
+                  -4.234
+                ],
+                [
+                  25.618,
+                  15.324,
+                  -4.187
+                ],
+                [
+                  23.81,
+                  14.074,
+                  -4.195
+                ],
+                [
+                  24.201,
+                  13.782,
+                  -4.318
+                ],
+                [
+                  33.235,
+                  18.985,
+                  4.594
+                ],
+                [
+                  28.936,
+                  18.641,
+                  0.039
+                ],
+                [
+                  29.15,
+                  19.012,
+                  1.837
+                ],
+                [
+                  30.821,
+                  23.411,
+                  6.873
+                ],
+                [
+                  30.823,
+                  23.415,
+                  6.871
+                ],
+                [
+                  30.552,
+                  25.39,
+                  5.696
+                ],
+                [
+                  33.169,
+                  19.027,
+                  4.567
+                ],
+                [
+                  33.294,
+                  18.986,
+                  4.411
+                ],
+                [
+                  30.211,
+                  19.691,
+                  2.798
+                ],
+                [
+                  30.146,
+                  19.71,
+                  2.82
+                ],
+                [
+                  31.266,
+                  20.134,
+                  2.165
+                ],
+                [
+                  31.143,
+                  20.231,
+                  2.183
+                ],
+                [
+                  26.93,
+                  14.584,
+                  -4.398
+                ],
+                [
+                  24.993,
+                  15.788,
+                  -6.467
+                ],
+                [
+                  30.927,
+                  23.363,
+                  6.998
+                ],
+                [
+                  31.111,
+                  23.501,
+                  7.032
+                ],
+                [
+                  35.857,
+                  19.467,
+                  3.745
+                ],
+                [
+                  35.93,
+                  19.655,
+                  3.386
+                ],
+                [
+                  25.784,
+                  15.62,
+                  -2.88
+                ],
+                [
+                  26.169,
+                  16.462,
+                  -2.569
+                ],
+                [
+                  26.177,
+                  16.472,
+                  -2.597
+                ],
+                [
+                  26.178,
+                  16.471,
+                  -2.605
+                ],
+                [
+                  26.469,
+                  16.051,
+                  -2.218
+                ],
+                [
+                  29.678,
+                  17.99,
+                  0.787
+                ],
+                [
+                  29.589,
+                  18.34,
+                  1.466
+                ],
+                [
+                  33.334,
+                  18.969,
+                  4.299
+                ],
+                [
+                  33.514,
+                  19.014,
+                  4.152
+                ],
+                [
+                  42.443,
+                  18.154,
+                  10.281
+                ],
+                [
+                  42.68,
+                  17.292,
+                  9.32
+                ],
+                [
+                  31.09,
+                  20.584,
+                  8.178
+                ],
+                [
+                  35.858,
+                  16.331,
+                  11.307
+                ],
+                [
+                  36.85,
+                  17.587,
+                  10.141
+                ],
+                [
+                  33.413,
+                  19.081,
+                  5.571
+                ],
+                [
+                  33.45,
+                  18.419,
+                  5.67
+                ],
+                [
+                  32.603,
+                  20.836,
+                  9.894
+                ],
+                [
+                  30.604,
+                  19.431,
+                  10.935
+                ],
+                [
+                  30.853,
+                  12.717,
+                  17.158
+                ],
+                [
+                  29.627,
+                  12.865,
+                  15.131
+                ],
+                [
+                  28.615,
+                  12.285,
+                  15.338
+                ],
+                [
+                  29.986,
+                  12.247,
+                  14.64
+                ],
+                [
+                  31.86,
+                  12.539,
+                  14.67
+                ],
+                [
+                  37.975,
+                  16.975,
+                  8.809
+                ],
+                [
+                  38.241,
+                  17.434,
+                  8.225
+                ],
+                [
+                  38.227,
+                  17.47,
+                  8.577
+                ],
+                [
+                  39.056,
+                  17.333,
+                  7.317
+                ],
+                [
+                  38.991,
+                  17.441,
+                  8.357
+                ],
+                [
+                  41.055,
+                  16.611,
+                  8.001
+                ],
+                [
+                  41.528,
+                  16.255,
+                  5.819
+                ],
+                [
+                  41.452,
+                  15.693,
+                  5.849
+                ],
+                [
+                  41.367,
+                  16.311,
+                  5.738
+                ],
+                [
+                  29.723,
+                  15.097,
+                  14.243
+                ],
+                [
+                  30.409,
+                  12.427,
+                  14.385
+                ],
+                [
+                  29.946,
+                  12.564,
+                  14.581
+                ],
+                [
+                  30.06,
+                  13.481,
+                  15.071
+                ],
+                [
+                  30.534,
+                  12.809,
+                  14.57
+                ],
+                [
+                  29.862,
+                  12.651,
+                  14.652
+                ],
+                [
+                  29.77,
+                  12.691,
+                  14.663
+                ],
+                [
+                  29.807,
+                  12.75,
+                  14.721
+                ],
+                [
+                  32.355,
+                  15.859,
+                  17.577
+                ],
+                [
+                  31.198,
+                  12.814,
+                  16.887
+                ],
+                [
+                  32.167,
+                  12.94,
+                  15.126
+                ],
+                [
+                  32.976,
+                  13.3,
+                  15.156
+                ],
+                [
+                  37.432,
+                  18.067,
+                  9.536
+                ],
+                [
+                  36.909,
+                  17.767,
+                  10.094
+                ],
+                [
+                  36.517,
+                  18.635,
+                  9.084
+                ],
+                [
+                  31.655,
+                  23.645,
+                  7.209
+                ],
+                [
+                  31.047,
+                  23.099,
+                  7.124
+                ],
+                [
+                  32.905,
+                  20.879,
+                  9.602
+                ],
+                [
+                  32.052,
+                  21.094,
+                  8.923
+                ],
+                [
+                  32.059,
+                  20.997,
+                  8.937
+                ],
+                [
+                  32.153,
+                  20.994,
+                  9.045
+                ],
+                [
+                  35.708,
+                  19.525,
+                  8.62
+                ],
+                [
+                  33.301,
+                  20.775,
+                  9.752
+                ],
+                [
+                  30.94,
+                  22.574,
+                  6.956
+                ],
+                [
+                  35.408,
+                  19.537,
+                  6.38
+                ],
+                [
+                  34.462,
+                  19.351,
+                  6.485
+                ],
+                [
+                  30.93,
+                  21.106,
+                  6.983
+                ],
+                [
+                  31.92,
+                  21.562,
+                  6.416
+                ],
+                [
+                  32.122,
+                  20.258,
+                  6.568
+                ],
+                [
+                  31.793,
+                  20.465,
+                  6.841
+                ],
+                [
+                  35.338,
+                  19.271,
+                  7.243
+                ],
+                [
+                  35.216,
+                  19.273,
+                  7.168
+                ],
+                [
+                  35.349,
+                  19.27,
+                  7.324
+                ],
+                [
+                  31.683,
+                  20.579,
+                  6.564
+                ],
+                [
+                  45.182,
+                  20.412,
+                  10.614
+                ],
+                [
+                  27.097,
+                  12.478,
+                  16.238
+                ],
+                [
+                  28.09,
+                  12.22,
+                  15.576
+                ],
+                [
+                  33.45,
+                  14.07,
+                  15.421
+                ],
+                [
+                  43.629,
+                  19.999,
+                  10.014
+                ],
+                [
+                  43.56,
+                  20.175,
+                  9.924
+                ],
+                [
+                  41.82,
+                  18.468,
+                  10.464
+                ],
+                [
+                  28.718,
+                  18.856,
+                  12.535
+                ],
+                [
+                  30.417,
+                  19.343,
+                  11.166
+                ],
+                [
+                  29.741,
+                  18.285,
+                  12.225
+                ],
+                [
+                  32.706,
+                  20.678,
+                  10.364
+                ],
+                [
+                  33.017,
+                  20.604,
+                  10.456
+                ],
+                [
+                  30.419,
+                  17.077,
+                  13.103
+                ],
+                [
+                  29.769,
+                  18.285,
+                  12.208
+                ],
+                [
+                  30.541,
+                  17.995,
+                  12.032
+                ],
+                [
+                  34.318,
+                  18.756,
+                  11.953
+                ],
+                [
+                  33.097,
+                  17.553,
+                  12.669
+                ],
+                [
+                  30.832,
+                  17.382,
+                  12.511
+                ],
+                [
+                  30.49,
+                  18.809,
+                  11.438
+                ],
+                [
+                  30.584,
+                  19.376,
+                  11.041
+                ],
+                [
+                  29.226,
+                  12.103,
+                  13.776
+                ],
+                [
+                  29.428,
+                  11.882,
+                  13.593
+                ],
+                [
+                  31.407,
+                  19.396,
+                  3.026
+                ],
+                [
+                  31.316,
+                  19.018,
+                  2.686
+                ],
+                [
+                  33.26,
+                  18.977,
+                  4.102
+                ],
+                [
+                  33.606,
+                  19.041,
+                  4.045
+                ],
+                [
+                  34.677,
+                  19.789,
+                  2.863
+                ],
+                [
+                  33.687,
+                  19.041,
+                  4.015
+                ],
+                [
+                  35.08,
+                  19.413,
+                  3.118
+                ],
+                [
+                  35.174,
+                  19.368,
+                  2.918
+                ],
+                [
+                  34.933,
+                  19.254,
+                  3.341
+                ],
+                [
+                  34.888,
+                  18.738,
+                  3.221
+                ],
+                [
+                  32.57,
+                  15.784,
+                  17.216
+                ],
+                [
+                  32.649,
+                  15.734,
+                  17.19
+                ],
+                [
+                  32.144,
+                  15.615,
+                  16.503
+                ],
+                [
+                  32.093,
+                  15.768,
+                  16.749
+                ],
+                [
+                  32.368,
+                  15.326,
+                  15.866
+                ],
+                [
+                  32.71,
+                  15.198,
+                  15.784
+                ],
+                [
+                  32.538,
+                  15.648,
+                  16.924
+                ],
+                [
+                  43.43,
+                  20.417,
+                  9.921
+                ],
+                [
+                  44.186,
+                  22.122,
+                  8.51
+                ],
+                [
+                  43.992,
+                  21.902,
+                  8.56
+                ],
+                [
+                  44.209,
+                  21.984,
+                  8.529
+                ],
+                [
+                  43.893,
+                  21.209,
+                  9.14
+                ],
+                [
+                  33.471,
+                  13.777,
+                  15.288
+                ],
+                [
+                  33.555,
+                  14.022,
+                  15.383
+                ],
+                [
+                  41.723,
+                  18.478,
+                  10.446
+                ],
+                [
+                  41.501,
+                  18.776,
+                  10.279
+                ],
+                [
+                  39.135,
+                  18.311,
+                  9.446
+                ],
+                [
+                  39.234,
+                  18.65,
+                  9.398
+                ],
+                [
+                  37.609,
+                  18.144,
+                  9.593
+                ],
+                [
+                  41.745,
+                  18.471,
+                  10.541
+                ],
+                [
+                  42.21,
+                  17.876,
+                  10.982
+                ],
+                [
+                  41.245,
+                  18.351,
+                  11.284
+                ],
+                [
+                  36.801,
+                  18.594,
+                  13.457
+                ],
+                [
+                  37.058,
+                  18.528,
+                  13.317
+                ],
+                [
+                  33.165,
+                  15.656,
+                  15.193
+                ],
+                [
+                  35.429,
+                  17.778,
+                  12.151
+                ],
+                [
+                  34.9,
+                  17.348,
+                  12.424
+                ],
+                [
+                  36.43,
+                  17.41,
+                  11.406
+                ],
+                [
+                  37.713,
+                  18.204,
+                  12.681
+                ],
+                [
+                  38.079,
+                  17.986,
+                  12.539
+                ],
+                [
+                  35.937,
+                  16.582,
+                  11.579
+                ],
+                [
+                  32.913,
+                  15.146,
+                  15.716
+                ],
+                [
+                  36.415,
+                  17.348,
+                  11.404
+                ],
+                [
+                  37.666,
+                  17.907,
+                  12.163
+                ],
+                [
+                  38.061,
+                  17.922,
+                  12.423
+                ],
+                [
+                  33.623,
+                  14.105,
+                  15.373
+                ],
+                [
+                  34.003,
+                  14.081,
+                  14.947
+                ]
+              ],
+              "radii": [
+                3.55,
+                4.1,
+                3.46,
+                3.81,
+                3.43,
+                4.05,
+                4.43,
+                4.32,
+                4.38,
+                3.9,
+                4.57,
+                4.62,
+                4.65,
+                3.67,
+                3.78,
+                3.97,
+                3.84,
+                4.35,
+                4.39,
+                4.35,
+                3.61,
+                3.61,
+                4.28,
+                3.87,
+                4.39,
+                4.55,
+                4.55,
+                4.45,
+                4.27,
+                4.26,
+                4.4,
+                4.43,
+                3.5,
+                3.48,
+                3.64,
+                4.37,
+                4.48,
+                4.31,
+                3.48,
+                3.44,
+                3.72,
+                4.08,
+                4.1,
+                4.1,
+                3.51,
+                3.46,
+                3.82,
+                4.24,
+                4.17,
+                4.11,
+                4.0,
+                4.41,
+                3.6,
+                4.0,
+                4.18,
+                3.77,
+                4.21,
+                4.13,
+                3.53,
+                4.34,
+                3.75,
+                3.88,
+                3.66,
+                3.47,
+                3.66,
+                3.79,
+                3.43,
+                3.67,
+                3.61,
+                3.96,
+                3.59,
+                3.91,
+                4.47,
+                3.97,
+                4.17,
+                4.69,
+                4.14,
+                4.24,
+                4.26,
+                4.31,
+                3.95,
+                3.51,
+                3.84,
+                3.66,
+                4.12,
+                4.09,
+                3.91,
+                3.87,
+                4.43,
+                4.17,
+                4.33,
+                4.38,
+                4.35,
+                3.83,
+                4.1,
+                4.56,
+                3.59,
+                3.89,
+                4.94,
+                3.92,
+                4.4,
+                4.51,
+                3.78,
+                3.79,
+                3.79,
+                4.56,
+                4.02,
+                3.63,
+                3.59,
+                3.87,
+                4.02,
+                3.9,
+                3.98,
+                4.59,
+                4.14,
+                4.28,
+                4.17,
+                4.11,
+                4.38,
+                4.27,
+                4.14,
+                3.75,
+                3.73,
+                4.2,
+                4.1,
+                4.16,
+                3.57,
+                3.4,
+                3.98,
+                3.65,
+                4.17,
+                4.12,
+                3.56,
+                4.09,
+                3.72,
+                3.58,
+                3.78,
+                3.49,
+                4.05,
+                4.01,
+                4.49,
+                4.44,
+                4.57,
+                4.41,
+                4.14,
+                3.69,
+                3.97,
+                3.81,
+                4.01,
+                3.76,
+                3.75,
+                3.84,
+                3.94,
+                3.65,
+                3.67,
+                3.44,
+                4.06,
+                3.93,
+                3.68,
+                3.58,
+                3.42,
+                3.42,
+                3.99,
+                4.03,
+                3.89,
+                4.15,
+                3.58,
+                3.6,
+                3.82,
+                4.32,
+                4.12,
+                3.74,
+                3.63,
+                3.84,
+                3.5
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.306,
+                "Druggability Score": 0.001,
+                "Number of Alpha Spheres": 175.0,
+                "Total SASA": 442.073,
+                "Polar SASA": 239.192,
+                "Apolar SASA": 202.882,
+                "Volume": 1789.44,
+                "Mean local hydrophobic density": 11.389,
+                "Mean alpha sphere radius": 3.985,
+                "Mean alp. sph. solvent access": 0.53,
+                "Apolar alpha sphere proportion": 0.206,
+                "Hydrophobicity score": 10.343,
+                "Volume score": 4.2,
+                "Polarity score": 25.0,
+                "Charge score": 1.0,
+                "Proportion of polar atoms": 45.283,
+                "Alpha sphere density": 10.718,
+                "Cent. of mass - Alpha Sphere max dist": 27.068,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 2,
+              "center": [
+                26.561973684210532,
+                6.618842105263158,
+                3.936868421052631
+              ],
+              "volume": 217.212,
+              "residues": [
+                "A:102:",
+                "A:103:",
+                "A:111:",
+                "A:114:",
+                "A:117:",
+                "A:118:",
+                "A:121:",
+                "A:133:",
+                "A:153:",
+                "A:78:",
+                "A:84:",
+                "A:87:",
+                "A:88:",
+                "A:91:",
+                "A:99:"
+              ],
+              "points": [
+                [
+                  25.688,
+                  5.861,
+                  5.798
+                ],
+                [
+                  25.706,
+                  5.494,
+                  5.835
+                ],
+                [
+                  26.896,
+                  4.999,
+                  2.832
+                ],
+                [
+                  27.584,
+                  4.865,
+                  2.649
+                ],
+                [
+                  26.812,
+                  5.23,
+                  2.881
+                ],
+                [
+                  26.629,
+                  7.06,
+                  6.114
+                ],
+                [
+                  26.029,
+                  5.86,
+                  6.247
+                ],
+                [
+                  25.817,
+                  6.109,
+                  5.959
+                ],
+                [
+                  25.703,
+                  5.025,
+                  4.969
+                ],
+                [
+                  26.16,
+                  4.409,
+                  3.884
+                ],
+                [
+                  25.737,
+                  5.2,
+                  4.221
+                ],
+                [
+                  25.466,
+                  5.221,
+                  4.216
+                ],
+                [
+                  25.674,
+                  5.286,
+                  4.365
+                ],
+                [
+                  25.668,
+                  6.031,
+                  5.358
+                ],
+                [
+                  25.658,
+                  5.976,
+                  4.901
+                ],
+                [
+                  25.711,
+                  7.017,
+                  6.329
+                ],
+                [
+                  25.936,
+                  6.45,
+                  5.881
+                ],
+                [
+                  26.17,
+                  7.334,
+                  6.19
+                ],
+                [
+                  26.398,
+                  7.1,
+                  5.916
+                ],
+                [
+                  25.303,
+                  5.239,
+                  4.153
+                ],
+                [
+                  25.312,
+                  5.143,
+                  4.172
+                ],
+                [
+                  27.673,
+                  5.132,
+                  2.662
+                ],
+                [
+                  27.431,
+                  6.25,
+                  2.859
+                ],
+                [
+                  26.952,
+                  8.992,
+                  -0.075
+                ],
+                [
+                  26.997,
+                  8.762,
+                  -0.151
+                ],
+                [
+                  27.301,
+                  9.176,
+                  0.607
+                ],
+                [
+                  27.764,
+                  7.318,
+                  2.359
+                ],
+                [
+                  27.453,
+                  8.733,
+                  0.565
+                ],
+                [
+                  26.779,
+                  7.068,
+                  6.182
+                ],
+                [
+                  27.676,
+                  7.138,
+                  3.214
+                ],
+                [
+                  27.72,
+                  7.264,
+                  3.038
+                ],
+                [
+                  27.849,
+                  7.238,
+                  3.32
+                ],
+                [
+                  27.875,
+                  7.26,
+                  3.324
+                ],
+                [
+                  26.26,
+                  6.806,
+                  4.76
+                ],
+                [
+                  26.401,
+                  7.104,
+                  5.91
+                ],
+                [
+                  26.735,
+                  7.243,
+                  5.845
+                ],
+                [
+                  27.168,
+                  9.433,
+                  1.122
+                ],
+                [
+                  27.264,
+                  9.69,
+                  1.19
+                ]
+              ],
+              "radii": [
+                3.8,
+                3.68,
+                3.68,
+                3.42,
+                3.73,
+                3.65,
+                3.54,
+                3.79,
+                3.65,
+                3.56,
+                3.84,
+                3.73,
+                3.87,
+                3.89,
+                3.93,
+                3.42,
+                3.83,
+                3.58,
+                3.83,
+                3.62,
+                3.6,
+                3.4,
+                3.7,
+                3.52,
+                3.51,
+                3.63,
+                3.65,
+                3.61,
+                3.56,
+                3.85,
+                3.81,
+                3.78,
+                3.77,
+                3.83,
+                3.83,
+                3.68,
+                3.53,
+                3.41
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.207,
+                "Druggability Score": 0.632,
+                "Number of Alpha Spheres": 38.0,
+                "Total SASA": 37.072,
+                "Polar SASA": 4.308,
+                "Apolar SASA": 32.764,
+                "Volume": 217.212,
+                "Mean local hydrophobic density": 32.882,
+                "Mean alpha sphere radius": 3.676,
+                "Mean alp. sph. solvent access": 0.448,
+                "Apolar alpha sphere proportion": 0.895,
+                "Hydrophobicity score": 79.0,
+                "Volume score": 4.667,
+                "Polarity score": 2.0,
+                "Charge score": 0.0,
+                "Proportion of polar atoms": 11.538,
+                "Alpha sphere density": 3.126,
+                "Cent. of mass - Alpha Sphere max dist": 7.115,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 3,
+              "center": [
+                21.64259090909091,
+                10.776863636363636,
+                15.810272727272729
+              ],
+              "volume": 341.371,
+              "residues": [
+                "A:108:",
+                "A:73:",
+                "A:76:",
+                "A:77:",
+                "A:80:",
+                "A:81:"
+              ],
+              "points": [
+                [
+                  19.14,
+                  11.327,
+                  12.585
+                ],
+                [
+                  19.574,
+                  12.029,
+                  13.453
+                ],
+                [
+                  19.583,
+                  11.558,
+                  13.059
+                ],
+                [
+                  20.299,
+                  11.937,
+                  12.876
+                ],
+                [
+                  19.698,
+                  10.789,
+                  13.499
+                ],
+                [
+                  19.624,
+                  11.854,
+                  13.809
+                ],
+                [
+                  19.574,
+                  10.777,
+                  12.775
+                ],
+                [
+                  19.634,
+                  10.831,
+                  12.847
+                ],
+                [
+                  19.638,
+                  10.802,
+                  12.864
+                ],
+                [
+                  20.692,
+                  11.778,
+                  12.818
+                ],
+                [
+                  20.916,
+                  10.825,
+                  14.815
+                ],
+                [
+                  21.194,
+                  10.798,
+                  16.101
+                ],
+                [
+                  22.491,
+                  10.692,
+                  17.713
+                ],
+                [
+                  22.342,
+                  9.236,
+                  17.012
+                ],
+                [
+                  24.646,
+                  9.874,
+                  20.119
+                ],
+                [
+                  24.565,
+                  9.946,
+                  20.159
+                ],
+                [
+                  24.506,
+                  10.109,
+                  19.568
+                ],
+                [
+                  24.377,
+                  10.226,
+                  19.609
+                ],
+                [
+                  23.705,
+                  9.812,
+                  18.093
+                ],
+                [
+                  23.279,
+                  10.63,
+                  18.031
+                ],
+                [
+                  23.307,
+                  10.636,
+                  18.053
+                ],
+                [
+                  23.353,
+                  10.625,
+                  17.968
+                ]
+              ],
+              "radii": [
+                3.81,
+                4.69,
+                4.24,
+                4.11,
+                3.73,
+                4.63,
+                3.56,
+                3.64,
+                3.63,
+                3.79,
+                3.77,
+                4.02,
+                4.43,
+                3.41,
+                4.53,
+                4.61,
+                4.47,
+                4.61,
+                3.94,
+                4.5,
+                4.51,
+                4.43
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.046,
+                "Druggability Score": 0.001,
+                "Number of Alpha Spheres": 22.0,
+                "Total SASA": 88.896,
+                "Polar SASA": 34.552,
+                "Apolar SASA": 54.343,
+                "Volume": 341.371,
+                "Mean local hydrophobic density": 3.0,
+                "Mean alpha sphere radius": 4.14,
+                "Mean alp. sph. solvent access": 0.73,
+                "Apolar alpha sphere proportion": 0.182,
+                "Hydrophobicity score": -7.667,
+                "Volume score": 4.0,
+                "Polarity score": 4.0,
+                "Charge score": 1.0,
+                "Proportion of polar atoms": 42.857,
+                "Alpha sphere density": 4.193,
+                "Cent. of mass - Alpha Sphere max dist": 9.444,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 4,
+              "center": [
+                34.97579411764705,
+                -2.4943823529411766,
+                9.278058823529413
+              ],
+              "volume": 323.12,
+              "residues": [
+                "A:100:",
+                "A:158:",
+                "A:1:",
+                "A:2:",
+                "A:3:",
+                "A:88:",
+                "A:93:",
+                "A:94:",
+                "A:96:",
+                "A:97:"
+              ],
+              "points": [
+                [
+                  31.008,
+                  -3.381,
+                  11.261
+                ],
+                [
+                  35.013,
+                  -1.118,
+                  10.416
+                ],
+                [
+                  33.775,
+                  -0.43,
+                  10.485
+                ],
+                [
+                  32.342,
+                  -0.877,
+                  10.329
+                ],
+                [
+                  32.489,
+                  -0.479,
+                  9.95
+                ],
+                [
+                  31.551,
+                  -2.489,
+                  10.402
+                ],
+                [
+                  31.628,
+                  -2.444,
+                  10.425
+                ],
+                [
+                  31.451,
+                  -2.588,
+                  9.807
+                ],
+                [
+                  31.519,
+                  -2.55,
+                  9.805
+                ],
+                [
+                  33.817,
+                  -0.26,
+                  10.468
+                ],
+                [
+                  35.066,
+                  -0.915,
+                  10.396
+                ],
+                [
+                  36.084,
+                  -2.334,
+                  10.078
+                ],
+                [
+                  33.633,
+                  -0.316,
+                  10.292
+                ],
+                [
+                  33.639,
+                  -0.315,
+                  10.279
+                ],
+                [
+                  33.638,
+                  -0.317,
+                  10.296
+                ],
+                [
+                  33.845,
+                  0.091,
+                  10.369
+                ],
+                [
+                  36.143,
+                  -1.585,
+                  9.473
+                ],
+                [
+                  36.255,
+                  -2.06,
+                  9.687
+                ],
+                [
+                  36.99,
+                  -4.238,
+                  8.889
+                ],
+                [
+                  36.649,
+                  -3.955,
+                  7.881
+                ],
+                [
+                  36.737,
+                  -3.791,
+                  9.513
+                ],
+                [
+                  36.93,
+                  -3.577,
+                  9.495
+                ],
+                [
+                  36.601,
+                  -3.599,
+                  9.567
+                ],
+                [
+                  36.525,
+                  -3.256,
+                  9.626
+                ],
+                [
+                  36.575,
+                  -3.661,
+                  7.519
+                ],
+                [
+                  36.438,
+                  -4.121,
+                  7.553
+                ],
+                [
+                  36.572,
+                  -3.712,
+                  7.553
+                ],
+                [
+                  36.648,
+                  -3.956,
+                  7.878
+                ],
+                [
+                  36.645,
+                  -4.001,
+                  7.806
+                ],
+                [
+                  36.601,
+                  -3.768,
+                  7.624
+                ],
+                [
+                  36.648,
+                  -3.951,
+                  7.871
+                ],
+                [
+                  36.639,
+                  -3.895,
+                  7.744
+                ],
+                [
+                  36.556,
+                  -3.501,
+                  7.348
+                ],
+                [
+                  36.527,
+                  -3.46,
+                  7.369
+                ]
+              ],
+              "radii": [
+                4.51,
+                3.96,
+                3.93,
+                3.81,
+                3.55,
+                4.06,
+                4.08,
+                3.63,
+                3.62,
+                3.82,
+                3.81,
+                4.18,
+                3.79,
+                3.78,
+                3.8,
+                3.58,
+                3.75,
+                3.98,
+                4.41,
+                3.92,
+                4.52,
+                4.29,
+                4.48,
+                4.35,
+                3.63,
+                3.66,
+                3.66,
+                3.92,
+                3.9,
+                3.73,
+                3.92,
+                3.84,
+                3.48,
+                3.47
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": 0.019,
+                "Druggability Score": 0.006,
+                "Number of Alpha Spheres": 34.0,
+                "Total SASA": 87.416,
+                "Polar SASA": 36.695,
+                "Apolar SASA": 50.72,
+                "Volume": 323.12,
+                "Mean local hydrophobic density": 16.0,
+                "Mean alpha sphere radius": 3.906,
+                "Mean alp. sph. solvent access": 0.651,
+                "Apolar alpha sphere proportion": 0.5,
+                "Hydrophobicity score": 54.8,
+                "Volume score": 4.8,
+                "Polarity score": 4.0,
+                "Charge score": 1.0,
+                "Proportion of polar atoms": 34.783,
+                "Alpha sphere density": 3.396,
+                "Cent. of mass - Alpha Sphere max dist": 6.79,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 5,
+              "center": [
+                29.01238095238095,
+                7.915095238095239,
+                -13.121380952380951
+              ],
+              "volume": 219.401,
+              "residues": [
+                "A:120:",
+                "A:127:",
+                "A:128:",
+                "A:131:",
+                "A:132:",
+                "A:135:"
+              ],
+              "points": [
+                [
+                  31.644,
+                  5.502,
+                  -14.09
+                ],
+                [
+                  31.234,
+                  5.486,
+                  -14.489
+                ],
+                [
+                  27.068,
+                  8.688,
+                  -12.859
+                ],
+                [
+                  31.151,
+                  5.341,
+                  -14.355
+                ],
+                [
+                  31.024,
+                  5.775,
+                  -13.969
+                ],
+                [
+                  31.09,
+                  5.637,
+                  -14.248
+                ],
+                [
+                  30.927,
+                  5.879,
+                  -13.85
+                ],
+                [
+                  27.824,
+                  8.246,
+                  -12.783
+                ],
+                [
+                  30.902,
+                  5.845,
+                  -14.0
+                ],
+                [
+                  29.722,
+                  7.368,
+                  -13.809
+                ],
+                [
+                  27.251,
+                  9.889,
+                  -12.142
+                ],
+                [
+                  27.151,
+                  9.028,
+                  -13.196
+                ],
+                [
+                  29.559,
+                  7.67,
+                  -14.357
+                ],
+                [
+                  28.083,
+                  8.445,
+                  -13.069
+                ],
+                [
+                  28.862,
+                  8.007,
+                  -13.454
+                ],
+                [
+                  28.566,
+                  8.303,
+                  -12.823
+                ],
+                [
+                  27.271,
+                  10.123,
+                  -11.733
+                ],
+                [
+                  27.175,
+                  10.226,
+                  -11.686
+                ],
+                [
+                  27.435,
+                  10.166,
+                  -11.674
+                ],
+                [
+                  27.681,
+                  10.427,
+                  -11.462
+                ],
+                [
+                  27.64,
+                  10.166,
+                  -11.501
+                ]
+              ],
+              "radii": [
+                3.79,
+                4.16,
+                4.1,
+                4.0,
+                3.74,
+                3.96,
+                3.65,
+                3.63,
+                3.76,
+                3.65,
+                4.0,
+                4.45,
+                3.99,
+                3.87,
+                3.69,
+                3.52,
+                3.88,
+                3.83,
+                3.8,
+                3.57,
+                3.62
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": -0.019,
+                "Druggability Score": 0.009,
+                "Number of Alpha Spheres": 21.0,
+                "Total SASA": 82.392,
+                "Polar SASA": 8.727,
+                "Apolar SASA": 73.665,
+                "Volume": 219.401,
+                "Mean local hydrophobic density": 12.0,
+                "Mean alpha sphere radius": 3.841,
+                "Mean alp. sph. solvent access": 0.676,
+                "Apolar alpha sphere proportion": 0.619,
+                "Hydrophobicity score": 2.167,
+                "Volume score": 4.167,
+                "Polarity score": 4.0,
+                "Charge score": -1.0,
+                "Proportion of polar atoms": 37.5,
+                "Alpha sphere density": 3.262,
+                "Cent. of mass - Alpha Sphere max dist": 6.933,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            },
+            {
+              "rawId": 6,
+              "center": [
+                43.41558064516129,
+                4.517096774193549,
+                18.18858064516129
+              ],
+              "volume": 392.483,
+              "residues": [
+                "A:29:",
+                "A:4:",
+                "A:5:",
+                "A:60:",
+                "A:64:",
+                "A:67:",
+                "A:68:",
+                "A:8:"
+              ],
+              "points": [
+                [
+                  42.631,
+                  3.957,
+                  18.879
+                ],
+                [
+                  40.014,
+                  4.044,
+                  20.752
+                ],
+                [
+                  40.031,
+                  4.046,
+                  20.759
+                ],
+                [
+                  39.978,
+                  4.125,
+                  20.708
+                ],
+                [
+                  42.443,
+                  4.008,
+                  19.198
+                ],
+                [
+                  44.334,
+                  6.0,
+                  17.395
+                ],
+                [
+                  44.227,
+                  4.198,
+                  17.143
+                ],
+                [
+                  44.124,
+                  5.796,
+                  17.363
+                ],
+                [
+                  44.107,
+                  6.211,
+                  17.127
+                ],
+                [
+                  40.884,
+                  3.522,
+                  21.008
+                ],
+                [
+                  41.063,
+                  4.525,
+                  20.213
+                ],
+                [
+                  42.477,
+                  4.162,
+                  19.197
+                ],
+                [
+                  43.436,
+                  6.111,
+                  18.356
+                ],
+                [
+                  42.332,
+                  4.044,
+                  19.325
+                ],
+                [
+                  41.659,
+                  4.285,
+                  19.922
+                ],
+                [
+                  41.848,
+                  3.758,
+                  20.127
+                ],
+                [
+                  42.293,
+                  4.157,
+                  18.483
+                ],
+                [
+                  42.859,
+                  4.101,
+                  18.568
+                ],
+                [
+                  44.083,
+                  4.341,
+                  17.203
+                ],
+                [
+                  44.097,
+                  4.372,
+                  17.191
+                ],
+                [
+                  43.698,
+                  5.884,
+                  17.858
+                ],
+                [
+                  44.12,
+                  5.793,
+                  17.363
+                ],
+                [
+                  47.825,
+                  4.791,
+                  17.117
+                ],
+                [
+                  46.444,
+                  5.917,
+                  17.342
+                ],
+                [
+                  47.656,
+                  6.168,
+                  17.742
+                ],
+                [
+                  44.409,
+                  3.607,
+                  16.231
+                ],
+                [
+                  45.113,
+                  3.795,
+                  15.739
+                ],
+                [
+                  44.609,
+                  3.722,
+                  16.313
+                ],
+                [
+                  44.431,
+                  3.568,
+                  16.554
+                ],
+                [
+                  44.264,
+                  3.434,
+                  16.383
+                ],
+                [
+                  44.394,
+                  3.588,
+                  16.287
+                ]
+              ],
+              "radii": [
+                4.46,
+                3.92,
+                3.93,
+                3.87,
+                4.43,
+                3.94,
+                4.67,
+                4.07,
+                3.72,
+                4.54,
+                4.05,
+                4.33,
+                3.58,
+                4.39,
+                4.22,
+                4.47,
+                4.01,
+                4.39,
+                4.61,
+                4.61,
+                3.83,
+                4.07,
+                4.66,
+                3.78,
+                3.8,
+                4.29,
+                4.12,
+                4.44,
+                4.54,
+                4.32,
+                4.33
+              ],
+              "label": "measured cavity",
+              "detector": "fpocket 4.2.3",
+              "preparationSensitive": false,
+              "scores": {
+                "Score": -0.147,
+                "Druggability Score": 0.026,
+                "Number of Alpha Spheres": 31.0,
+                "Total SASA": 123.981,
+                "Polar SASA": 46.692,
+                "Apolar SASA": 77.288,
+                "Volume": 392.483,
+                "Mean local hydrophobic density": 20.0,
+                "Mean alpha sphere radius": 4.207,
+                "Mean alp. sph. solvent access": 0.633,
+                "Apolar alpha sphere proportion": 0.677,
+                "Hydrophobicity score": 21.5,
+                "Volume score": 5.125,
+                "Polarity score": 5.0,
+                "Charge score": 0.0,
+                "Proportion of polar atoms": 29.167,
+                "Alpha sphere density": 3.297,
+                "Cent. of mass - Alpha Sphere max dist": 8.654,
+                "Flexibility": 0.0
+              },
+              "volumeUnit": "angstrom^3",
+              "coordinateUnit": "angstrom"
+            }
+          ],
+          "reviewStatus": "pending",
+          "limitation": "Failure to detect a compact buried reference cavity is a detector limitation. Reference ligand coverage is not affinity validation.",
+          "referenceId": "3DMX",
+          "runId": "334c8598-001e-4233-9a63-28b46259d830",
+          "analyzedAt": "2026-09-11T01:59:56.871816+00:00"
+        },
         "referenceInputProvenance": {
           "referenceId": "3DMX",
           "expectedSha256": "637a1108ff07940f722a84edde0fbb088fafc5ab694e60b6e16cc822df5fc451",

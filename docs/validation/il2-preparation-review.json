@@ -1,0 +1,27 @@
+{
+  "decision": "approved",
+  "failures": [],
+  "hash": "ab181d7bc79b6a7693cf96a5d29a87a710058793ddf6c2cb5dc7759d3a6f81d7",
+  "limitation": "Engineering preparation and geometry checks passed only where reported. These checks do not prove ensemble convergence or cryptic-pocket accessibility.",
+  "observations": {
+    "final500psMeanTemperatureK": 300.2954385045019,
+    "modeledResidues": [
+      "A:100:",
+      "A:101:",
+      "A:102:",
+      "A:133:",
+      "A:1:",
+      "A:2:",
+      "A:3:",
+      "A:4:",
+      "A:5:",
+      "A:75:",
+      "A:76:",
+      "A:81:",
+      "A:99:"
+    ],
+    "unrestrainedVolumeDriftFraction": 8.858434044281849e-05
+  },
+  "reviewedAt": "2026-09-11T02:43:55.476642+00:00",
+  "reviewer": "protocol-checks"
+}

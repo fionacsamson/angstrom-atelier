@@ -7,7 +7,7 @@ import subprocess
 import numpy as np
 import pytest
 
-from backend.cli import (campaign_lock, calibration_input, invocation_config, main, preparation_checks, read_config, report_data,
+from backend.cli import (campaign_lock, calibration_input, invocation_config, main, preparation_checks, read_config, recover_run, report_data,
                          review_preparation, update_config, write_json, write_report)
 from backend.store import Store, BudgetExceeded
 
@@ -217,3 +217,70 @@ def test_campaign_membership_persisted_before_cloud_spawn(tmp_path):
     assert events == ["reserved", "spawn"]
     assert len(store.list_runs()) == 1
     assert store.list_runs()[0]["status"] == "needs_attention"
+
+
+def recovery_fixture(tmp_path, monkeypatch, *, call_id=None, marker=None, result=None):
+    import modal
+    store = Store(tmp_path)
+    cfg = invocation_config("1UBQ", 42, "production", 120, 5, 1.25)
+    cfg["deadlineUtc"] = "2000-01-01T00:00:00+00:00"
+    run = store.create_run(cfg, cfg["reservationUsd"], status="needs_attention")
+    if call_id:
+        store.update_run(run["runId"], call_id=call_id)
+    calls = []
+    monkeypatch.setattr(modal.Volume, "from_name", lambda name: name)
+    class ExistingCall:
+        def get(self, timeout):
+            assert timeout == 0
+            calls.append("get")
+            return {"runId": run["runId"], "segmentId": cfg["segmentId"], **result}
+    monkeypatch.setattr(modal.FunctionCall, "from_id", lambda value: ExistingCall())
+    class ReadOnlyBridge:
+        def _paths(self, volume, prefix):
+            return []
+        def _read(self, volume, path):
+            if marker is None:
+                raise FileNotFoundError(path)
+            return json.dumps({"runId": run["runId"], "segmentId": cfg["segmentId"], **marker}).encode()
+        def reconcile(self, run):
+            raise AssertionError("Recovery must not use a dispatcher")
+        def launch(self, run):
+            raise AssertionError("Recovery must not launch")
+    return store, ReadOnlyBridge(), run, calls
+
+
+def test_recover_checks_completed_call_once_even_after_original_deadline(tmp_path, monkeypatch):
+    store, bridge, run, calls = recovery_fixture(tmp_path, monkeypatch, call_id="fc-existing", result={"status": "completed", "durationPs": 5000})
+    old_config = store.get_run(run["runId"])["config"]
+    budget_before = store.budget()["committedUsd"]
+    recovered = recover_run(store, bridge, run["runId"])
+    assert calls == ["get"]
+    assert recovered["status"] == "completed"
+    assert recovered["config"] == old_config
+    assert store.budget()["committedUsd"] == budget_before
+    assert len(store.list_runs()) == 1
+    assert recovered["metadata"]["recovery"]["freshDispatch"] is False
+
+
+def test_recover_missing_call_id_uses_matching_completed_artifact(tmp_path, monkeypatch):
+    store, bridge, run, calls = recovery_fixture(tmp_path, monkeypatch, marker={"status": "completed", "durationPs": 5000})
+    budget_before = store.budget()["committedUsd"]
+    recovered = recover_run(store, bridge, run["runId"])
+    assert calls == []
+    assert recovered["status"] == "completed"
+    assert recovered["callId"] is None
+    assert recovered["metadata"]["worker"]["durationPs"] == 5000
+    assert store.budget()["committedUsd"] == budget_before
+
+
+def test_unknown_launch_recovery_keeps_original_reservation_without_dispatch(tmp_path, monkeypatch):
+    store, bridge, run, calls = recovery_fixture(tmp_path, monkeypatch)
+    original = store.get_run(run["runId"])["config"]
+    before = store.budget()["committedUsd"]
+    recovered = recover_run(store, bridge, run["runId"])
+    assert calls == []
+    assert recovered["status"] == "needs_attention"
+    assert recovered["config"] == original
+    assert store.budget()["committedUsd"] == before
+    assert len(store.list_runs()) == 1
+    assert "no new work dispatched" in recovered["error"]

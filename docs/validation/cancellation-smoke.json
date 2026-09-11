@@ -1,0 +1,35 @@
+{
+  "measuredAt": "2026-09-11T02:47:50.715149+00:00",
+  "runId": "86ec92f4-d5d4-4a23-9863-5229e698b592",
+  "seed": 2026,
+  "phase": "calibration",
+  "reservationUsd": 0.0625,
+  "firstFrameBeforeStop": true,
+  "cancelApiAcknowledgementSeconds": 0.12589462497271597,
+  "apiResponse": {
+    "runId": "86ec92f4-d5d4-4a23-9863-5229e698b592",
+    "status": "stopping",
+    "graceSeconds": 10
+  },
+  "observedTerminalLatencySeconds": 11.550982540939003,
+  "localStatus": "cancelled",
+  "localFrameCount": 142,
+  "workerStatus": "cancelled",
+  "checkpointPath": "runs/86ec92f4-d5d4-4a23-9863-5229e698b592/checkpoints/checkpoint-5249be00-843a-4455-9e53-b2838768d996-000000035250-b7b405cca383c419.chk",
+  "portableStatePath": "runs/86ec92f4-d5d4-4a23-9863-5229e698b592/checkpoints/state-5249be00-843a-4455-9e53-b2838768d996-000000035250-24533730fa04013b.xml",
+  "workerStartup": {
+    "workerSessionId": "92f608ee-260a-4835-b91c-763662fd7504",
+    "invocationNumber": 1,
+    "classification": "first_invocation_in_worker_process",
+    "classificationBasis": "Process-local UUID and invocation counter; not a claim of CUDA or physical cold/warm state",
+    "workerStartedAt": "2026-09-11T02:47:11.952306+00:00",
+    "requestedAt": "2026-09-11T02:47:05.612896+00:00",
+    "requestToWorkerStartSeconds": 6.339410066604614,
+    "latencyBasis": "Caller wall-clock request timestamp to worker function entry; includes dispatch, queue and startup",
+    "clockStatus": "wall_clock_interval_observed"
+  },
+  "firstFrameLatencySeconds": 33.035801,
+  "workerDurationPs": 70.5000000000171,
+  "forced": false,
+  "scope": "One measured API/cloud cancellation after fresh frames, not a distribution"
+}
