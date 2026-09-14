@@ -28,19 +28,19 @@ export default function ProteinViewer(props: Props) {
     const defaultPosition = new THREE.Vector3(size * .6, size * .15, size * 1.7).add(center);
     camera.position.copy(defaultPosition);
     const controls = new OrbitControls(camera, renderer.domElement); controls.target.copy(center); controls.enableDamping = true; controls.dampingFactor = .075; controls.autoRotateSpeed = .55; controls.minDistance = 5; controls.maxDistance = size * 5;
-    scene.add(new THREE.AmbientLight(0xbfc3dd, 1.45));
-    const key = new THREE.DirectionalLight(0xffeddb, 3); key.position.set(20, 30, 45); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xa89bcf, 3); rim.position.set(-30, -5, 5); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xdce9ff, 1.45));
+    const key = new THREE.DirectionalLight(0xf3f7ff, 3); key.position.set(20, 30, 45); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x93b8eb, 3); rim.position.set(-30, -5, 5); scene.add(rim);
     const fill = new THREE.DirectionalLight(0x91abc2, 1.4); fill.position.set(8, -25, -20); scene.add(fill);
     const molecule = new THREE.Group(); scene.add(molecule);
     const dummy = new THREE.Object3D();
     const atomGeo = new THREE.SphereGeometry(1, 12, 8), atomMat = new THREE.MeshPhongMaterial({ shininess: 70 });
     const heavy = data.atoms.flatMap((a, i) => a.element !== 'H' ? [i] : []);
     const atoms = new THREE.InstancedMesh(atomGeo, atomMat, heavy.length); atoms.instanceMatrix.setUsage(THREE.DynamicDrawUsage); atoms.frustumCulled = false; molecule.add(atoms);
-    const colors: Record<string, number> = { C: 0xbcb6cd, N: 0x7190c1, O: 0xcb8076, S: 0xd5b86f };
+    const colors: Record<string, number> = { C: 0xc3cfdf, N: 0x7190c1, O: 0xcb8076, S: 0xd5b86f };
     const vdw: Record<string, number> = { C: 1.7, N: 1.55, O: 1.52, S: 1.8 };
-    heavy.forEach((index, i) => atoms.setColorAt(i, new THREE.Color(colors[data.atoms[index].element] || 0xbcb6cd)));
-    const ribbonMat = new THREE.MeshPhysicalMaterial({ color: 0xccc3df, metalness: .12, roughness: .36, clearcoat: .35, side: THREE.DoubleSide, vertexColors: true });
+    heavy.forEach((index, i) => atoms.setColorAt(i, new THREE.Color(colors[data.atoms[index].element] || 0xc3cfdf)));
+    const ribbonMat = new THREE.MeshPhysicalMaterial({ color: 0xe1ebfa, metalness: .12, roughness: .36, clearcoat: .35, side: THREE.DoubleSide, vertexColors: true });
     const chains: number[][] = []; let segment: number[] = [];
     for (let j = 0; j < data.caIndices.length; j++) {
       const index = data.caIndices[j], previous = segment.at(-1), atom = data.atoms[index];
@@ -62,7 +62,7 @@ export default function ProteinViewer(props: Props) {
         const residue = indices[Math.min(indices.length - 1, Math.floor(i / steps * (indices.length - 1)))];
         const ss = data.secondary[caLookup.get(residue)!];
         widths[i] = ss === 'loop' ? .25 : ss === 'sheet' ? 1.45 : 1.03; heights[i] = ss === 'loop' ? .25 : .16;
-        tint.setHex(ss === 'loop' ? 0x9f97b9 : 0xd2c8e1);
+        tint.setHex(ss === 'loop' ? 0x9fb1ce : 0xe0e8f4);
         for (let j = 0; j < sides; j++) { const offset = (i * sides + j) * 3; color.set([tint.r, tint.g, tint.b], offset); if (i < steps) { const a = i * sides + j, b = i * sides + (j + 1) % sides; triangles.push(a, b, a + sides, b, b + sides, a + sides); } }
       }
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
@@ -73,7 +73,7 @@ export default function ProteinViewer(props: Props) {
     });
     const lineGeo = new THREE.BufferGeometry(), linePositions = new Float32Array(data.bonds.length * 6);
     lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3).setUsage(THREE.DynamicDrawUsage));
-    const lineMat = new THREE.LineBasicMaterial({ color: 0xcac0dd, transparent: true, opacity: .6 });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xc5d5ec, transparent: true, opacity: .6 });
     const bonds = new THREE.LineSegments(lineGeo, lineMat); bonds.frustumCulled = false; molecule.add(bonds);
     const pocketGroup = new THREE.Group(); scene.add(pocketGroup);
     const pocketGeo = new THREE.IcosahedronGeometry(1, 2);
