@@ -67,3 +67,61 @@ test('only explicitly marked fixtures may use heuristic measurement frames',()=>
  const fresh={...fixture,runId:'fresh-run'};
  assert.equal(latestAnalysisFrame([fresh],fresh),undefined);
 });
+
+const surfaceCode = ts.transpile(readFileSync(new URL('../lib/surface-field.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
+const { fillSurfaceField, toAngstroms, surfaceMatches, surfaceShading } = await import(`data:text/javascript;base64,${Buffer.from(surfaceCode).toString('base64')}`);
+const { MarchingCubes } = await import('three/addons/objects/MarchingCubes.js');
+const { MeshBasicMaterial } = await import('three');
+function singleAtomSurface(offset=[0,0,0]) {
+ const cubes=new MarchingCubes(40,new MeshBasicMaterial(),false,false,20000); cubes.isolation=1;
+ const grid=fillSurfaceField(new Float32Array(offset),new Float32Array([1.7]),cubes.field,40);
+ cubes.normal_cache.fill(0); cubes.update();
+ const positions=cubes.positionArray.slice(0,cubes.count*3),normals=cubes.normalArray.slice(0,cubes.count*3);
+ toAngstroms(positions,grid.origin,grid.side);cubes.geometry.dispose();cubes.material.dispose();
+ return {...grid,positions,normals};
+}
+test('molecular surface has Å-scale radius, finite vertices and outward normals',()=>{
+ const mesh=singleAtomSurface();assert.ok(mesh.positions.length>0);
+ for(let i=0;i<mesh.positions.length;i+=3){
+  const p=mesh.positions.slice(i,i+3),n=mesh.normals.slice(i,i+3);
+  assert.ok([...p,...n].every(Number.isFinite));
+  assert.ok(Math.abs(Math.hypot(...p)-1.7)<mesh.spacing);
+  assert.ok(p.reduce((sum,v,k)=>sum+v*n[k],0)>0);
+ }
+});
+test('surface translation preserves physical coordinates and empty boundaries',()=>{
+ const base=singleAtomSurface(),shift=[13,-7,4],moved=singleAtomSurface(shift);
+ assert.equal(base.positions.length,moved.positions.length);
+ base.positions.forEach((v,i)=>assert.ok(Math.abs(moved.positions[i]-v-shift[i%3])<1e-5));
+ const field=new Float32Array(40**3);fillSurfaceField(new Float32Array([0,0,0]),new Float32Array([1.7]),field,40);
+ for(let i=0;i<40;i++)for(let j=0;j<40;j++){
+  assert.equal(field[i*40+j],0);assert.equal(field[39*1600+i*40+j],0);
+ }
+ assert.throws(()=>fillSurfaceField(new Float32Array(),new Float32Array(),field,40));
+ assert.throws(()=>fillSurfaceField(new Float32Array([NaN,0,0]),new Float32Array([1.7]),field,40));
+});
+test('surface results reject stale topology, segments, reverse seeks and inexact inspection',()=>{
+ const stamp={topology:'abc',run:'run',segment:'one',seq:20,timePs:10};
+ assert.ok(surfaceMatches(stamp,{...stamp,seq:21,timePs:10.5},true));
+ assert.equal(surfaceMatches(stamp,{...stamp,seq:21,timePs:10.5},false),false);
+ assert.equal(surfaceMatches(stamp,{...stamp,seq:19,timePs:9.5},true),false);
+ for(const key of ['topology','run','segment'])assert.equal(surfaceMatches(stamp,{...stamp,[key]:'other'},true),false);
+ assert.ok(surfaceMatches(stamp,stamp,false));
+ assert.equal(surfaceMatches({...stamp,timePs:10.0003,interpolated:true},stamp,false),false);
+ assert.equal(surfaceMatches(undefined,stamp,true),false);
+});
+
+test('all pilot surfaces fit bounded meshes with finite display shading',()=>{
+ for(const id of ['1UBQ','1M47','3DMV']) {
+  const data=structureFromPdb(readFileSync(new URL(`../public/data/${id}.pdb`,import.meta.url),'utf8'),id);
+  const heavy=data.atoms.flatMap((a,i)=>a.element==='H'?[]:[i]);
+  const xyz=new Float32Array(heavy.flatMap(i=>data.frames[0].xyz[i]));
+  const radii=new Float32Array(heavy.map(i=>({C:1.7,N:1.55,O:1.52,S:1.8}[data.atoms[i].element]||1.7)));
+  const cubes=new MarchingCubes(72,new MeshBasicMaterial(),false,false,60000);cubes.isolation=1;
+  const grid=fillSurfaceField(xyz,radii,cubes.field);cubes.update();
+  assert.ok(cubes.count>0&&cubes.count<=180000,`${id} fits the vertex budget`);
+  const colors=surfaceShading(cubes.positionArray.slice(0,cubes.count*3),cubes.normalArray.slice(0,cubes.count*3),cubes.field,grid.spacing);
+  assert.ok(colors.every(v=>Number.isFinite(v)&&v>=.19&&v<=1));
+  cubes.geometry.dispose();cubes.material.dispose();
+ }
+});

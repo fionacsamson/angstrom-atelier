@@ -310,3 +310,22 @@ button svg, a svg { flex-shrink: 0; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
   .spin { animation-duration: 3s; }
 }
+
+/* Dynamic envelope controls share the viewer's frosted instrument styling. */
+.surface-caption { position: absolute; z-index: 2; top: 85px; left: 22px; right: 80px; color: #dce5f1; font-size: 12px; line-height: 1.5; pointer-events: none; }
+.surface-caption > span { display: block; color: var(--stage-muted); }
+.surface-controls { position: absolute; z-index: 3; left: 20px; bottom: 76px; right: 20px; display: flex; align-items: center; gap: 14px; width: fit-content; max-width: calc(100% - 40px); padding: 8px 11px; background: #222a38e8; backdrop-filter: blur(16px); border: 1px solid #ffffff20; border-radius: 10px; }
+.surface-controls label { display: flex; align-items: center; gap: 9px; color: #c3cfdf; font-size: 12px; }
+.surface-controls select { color-scheme: dark; font-size: 14px; background: #3d485b; color: white; border: 1px solid #66758d; border-radius: 6px; min-height: 32px; padding: 4px 6px; }
+.surface-controls input { width: 90px; accent-color: #aacaff; }
+.representation-control { flex-wrap: wrap; }
+.viewer-bottom .viewer-hint { display: none; }
+@media (max-width: 1250px) and (min-width: 1021px) { .representation-control button { padding: 6px 8px; font-size: 13px; } }
+@media (max-width: 720px) {
+  .representation-control { display: grid; grid-template-columns: 1fr 1fr; }
+  .surface-controls { bottom: 114px; left: 14px; right: 14px; max-width: calc(100% - 28px); gap: 10px; padding: 8px; }
+  .surface-controls label { gap: 6px; }
+  .surface-controls input { width: 64px; }
+  .surface-caption { top: 94px; left: 17px; right: 76px; }
+  .preview-note { bottom: 128px; }
+}

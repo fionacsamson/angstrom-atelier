@@ -16,3 +16,15 @@ The protein uses pale blue-white lighting. Amber marks measured cavity geometry,
 - Loaded the labeled ubiquitin development trajectory, selected cavity P04 at frame 40 / 20 ps, and successfully exported its design package.
 - Confirmed dialog initial focus, backwards tab wrapping, Escape dismissal, and focus restoration.
 - This interface validation used stored data and did not launch paid cloud computation.
+
+## Dynamic molecular surface — September 15, 2026
+
+A fourth representation, **Molecular surface**, adds a continuous, shaded protein envelope. **Solid** shows its exterior, **See-through** reveals enclosed measured sites, and **Cutaway** clips the camera-facing portion of the protein envelope. The depth slider controls the cut. Clipping never modifies pocket geometry or design exports.
+
+The display uses a Gaussian atom-density isosurface: each heavy atom contributes `exp(2 - 2*d²/r²)`, truncated at `2.2*r`, with isovalue 1. An isolated atom therefore has its nominal van der Waals radius. A padded 72³ grid and a 60,000-triangle cap bound memory. Normals come from density gradients; three outward density probes supply approximate display shading. This is a visual envelope, **not a solvent-excluded or solvent-accessible surface**. Smoothing and grid resolution affect narrow openings, so neither apparent entrances nor display-mesh volumes are scientific measurements.
+
+Surface calculation runs in a browser worker with reusable buffers and at most one request in flight. Playback requests coalesce to the latest pose with a 20 Hz ceiling. Coordinates may interpolate only between consecutive compatible frames for presentation; the surface timestamp labels this explicitly. Camera rendering continues independently. Pausing or selecting a site regenerates the envelope from the exact stored frame, and different trajectories, segments, future results, and inexact paused results are rejected. The exact/interpolated request identity retains full time precision.
+
+In surface mode, opaque depth-tested fpocket alpha spheres show the measured geometric extent without accumulating translucent interior layers. Other representations retain the lighter glow overlays. Selecting a cavity synchronizes its inspector, surface, and export source. The existing detector and analysis cadence are unchanged.
+
+Validation includes finite vertices and outward normals for an isolated atom, radius and translation checks in Å, stale-result rejection, all three target structures fitting the bounded mesh, and the existing exact-frame/pocket contracts. On the local reference Mac, a saved ubiquitin production trajectory rendered at 116 fps while its surface refreshed at approximately 18 Hz (sampled worker time 19.2 ms). These are local observations, not cross-device performance guarantees. Selecting P439 produced surface and cavity frame 9720 at 4860 ps. No paid simulation was launched for this change.

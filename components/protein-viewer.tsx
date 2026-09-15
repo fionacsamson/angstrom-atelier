@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import MolecularSurfaceWorker from '../workers/molecular-surface.worker?worker';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { SURFACE_MAX_TRIANGLES, surfaceMatches, type SurfaceResult, type SurfaceStamp } from '@/lib/surface-field';
 import { canInterpolate, latestAnalysisFrame, type Frame, type Trajectory } from '@/lib/molecular';
 
-type Props = { data: Trajectory; position: number; measurementFrame?: Frame; selected: number | null; onSelect: (id: number) => void; showPockets: boolean; representation: string; rotate: boolean; reset: number; focus: number; onFps?: (fps: number) => void };
+type Props = { data: Trajectory; position: number; measurementFrame?: Frame; selected: number | null; onSelect: (id: number) => void; showPockets: boolean; representation: string; surfaceMode: string; cutDepth: number; playing: boolean; rotate: boolean; reset: number; focus: number; onFps?: (fps: number) => void };
 
 export default function ProteinViewer(props: Props) {
   const host = useRef<HTMLDivElement>(null), labels = useRef<HTMLDivElement>(null), latest = useRef(props);
   latest.current = props;
   const [error, setError] = useState('');
+  const [surfaceStatus, setSurfaceStatus] = useState<{ stamp?: SurfaceStamp; error?: string }>({});
   useEffect(() => {
     const el = host.current, initial = props.data.frames[0];
     if (!el || !initial) return;
@@ -18,6 +21,7 @@ export default function ProteinViewer(props: Props) {
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
     catch { setError('WebGL is unavailable. Enable hardware acceleration to explore the 3D structure.'); return; }
     setError(''); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75)); renderer.setClearColor(0x111418, 0);
+    renderer.localClippingEnabled = true;
     renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
     renderer.domElement.setAttribute('aria-label', 'Interactive protein. Drag to rotate; scroll to zoom.');
     renderer.domElement.setAttribute('role', 'img'); el.appendChild(renderer.domElement);
@@ -41,6 +45,43 @@ export default function ProteinViewer(props: Props) {
     const vdw: Record<string, number> = { C: 1.7, N: 1.55, O: 1.52, S: 1.8 };
     heavy.forEach((index, i) => atoms.setColorAt(i, new THREE.Color(colors[data.atoms[index].element] || 0xc3cfdf)));
     const ribbonMat = new THREE.MeshPhysicalMaterial({ color: 0xe1ebfa, metalness: .12, roughness: .36, clearcoat: .35, side: THREE.DoubleSide, vertexColors: true });
+    const surfaceGeometry = new THREE.BufferGeometry();
+    const surfacePositions = new Float32Array(SURFACE_MAX_TRIANGLES * 9), surfaceNormals = new Float32Array(surfacePositions.length), surfaceColors = new Float32Array(surfacePositions.length);
+    surfaceGeometry.setAttribute('position', new THREE.BufferAttribute(surfacePositions, 3).setUsage(THREE.DynamicDrawUsage));
+    surfaceGeometry.setAttribute('normal', new THREE.BufferAttribute(surfaceNormals, 3).setUsage(THREE.DynamicDrawUsage));
+    surfaceGeometry.setAttribute('color', new THREE.BufferAttribute(surfaceColors, 3).setUsage(THREE.DynamicDrawUsage));
+    surfaceGeometry.setDrawRange(0, 0);
+    const cutPlane = new THREE.Plane(), cutNormal = new THREE.Vector3(), cutPoint = new THREE.Vector3();
+    const surfaceMaterial = new THREE.MeshPhysicalMaterial({ color: 0xbfc5ca, vertexColors: true, roughness: .65, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: .48, depthWrite: false });
+    const surfaceMesh = new THREE.Mesh(surfaceGeometry, surfaceMaterial); surfaceMesh.frustumCulled = false; surfaceMesh.visible = false; surfaceMesh.renderOrder = 2; scene.add(surfaceMesh);
+    let surfaceWorker: Worker | undefined, workerBusy = false, workerFailed = false, requestId = 0, requestedKey = '', requestedAt = -Infinity;
+    let surfaceStamp: SurfaceStamp | undefined, surfaceBuildMs = 0, surfaceUpdates = 0;
+    const stampFor = (frame: Frame): SurfaceStamp => {
+      const p = latest.current, index = Math.floor(p.position), following = p.data.frames[index + 1];
+      const fraction = p.playing && p.selected === null && following && canInterpolate(frame, following) ? p.position - index : 0;
+      return { topology: data.metadata.topologyHash, run: data.runId, segment: frame.segmentId, seq: frame.seq, timePs: frame.timePs + (fraction ? fraction * (following.timePs - frame.timePs) : 0), interpolated: fraction > 0 };
+    };
+    const frameFor = () => { const p = latest.current; return p.data.frames[Math.max(0, Math.min(p.data.frames.length - 1, Math.floor(p.position)))]; };
+    const startSurfaceWorker = () => {
+      if (surfaceWorker || workerFailed) return;
+      try {
+        surfaceWorker = new MolecularSurfaceWorker();
+        surfaceWorker.onmessage = (event: MessageEvent<SurfaceResult>) => {
+          workerBusy = false;
+          const result = event.data, current = frameFor(), p = latest.current;
+          if (!current || result.id !== requestId || p.data.metadata.topologyHash !== data.metadata.topologyHash || p.data.runId !== data.runId) return;
+          if (!surfaceMatches(result.stamp, stampFor(current), p.playing && p.selected === null)) { requestedKey = ''; return; }
+          if (result.error) { workerFailed = true; surfaceStamp = undefined; setSurfaceStatus({ error: result.error }); return; }
+          surfacePositions.set(result.positions); surfaceNormals.set(result.normals); surfaceColors.set(result.colors);
+          surfaceGeometry.attributes.position.needsUpdate = true; surfaceGeometry.attributes.normal.needsUpdate = true; surfaceGeometry.attributes.color.needsUpdate = true;
+          surfaceGeometry.setDrawRange(0, result.positions.length / 3);
+          surfaceStamp = result.stamp; surfaceBuildMs = result.elapsedMs; surfaceUpdates++;
+          setSurfaceStatus({ stamp: result.stamp });
+        };
+        surfaceWorker.onerror = event => { console.error('Molecular surface worker:', event.message); workerBusy = false; workerFailed = true; surfaceStamp = undefined; setSurfaceStatus({ error: 'Surface worker unavailable. Other representations remain available.' }); };
+      } catch (error) { console.error('Molecular surface worker:', error); workerFailed = true; setSurfaceStatus({ error: 'Surface worker unavailable. Other representations remain available.' }); }
+    };
+    setSurfaceStatus({});
     const chains: number[][] = []; let segment: number[] = [];
     for (let j = 0; j < data.caIndices.length; j++) {
       const index = data.caIndices[j], previous = segment.at(-1), atom = data.atoms[index];
@@ -123,7 +164,7 @@ export default function ProteinViewer(props: Props) {
           }
           r.mesh.geometry.attributes.position.needsUpdate = true; r.mesh.geometry.attributes.normal.needsUpdate = true;
         }
-        atoms.visible = p.representation !== 'ribbon';
+        atoms.visible = p.representation === 'sticks' || p.representation === 'spacefill';
         if (atoms.visible) {
           heavy.forEach((index, i) => { dummy.position.copy(coords[index]); dummy.scale.setScalar(p.representation === 'spacefill' ? vdw[data.atoms[index].element] || 1.7 : .34); dummy.updateMatrix(); atoms.setMatrixAt(i, dummy.matrix); }); atoms.instanceMatrix.needsUpdate = true;
         }
@@ -137,6 +178,33 @@ export default function ProteinViewer(props: Props) {
         }
         lineGeo.setDrawRange(0, offset / 3); lineGeo.attributes.position.needsUpdate = true;
       }
+      const wantsSurface = p.representation === 'surface', currentStamp = stampFor(f);
+      const matches = surfaceMatches(surfaceStamp, currentStamp, p.playing && p.selected === null);
+      surfaceMesh.visible = wantsSurface && matches;
+      if (wantsSurface) {
+        startSurfaceWorker();
+        const key = `${f.segmentId}:${f.seq}:${currentStamp.interpolated ? 'display' : 'exact'}:${currentStamp.timePs}`;
+        if (surfaceWorker && !workerBusy && !workerFailed && key !== requestedKey && now - requestedAt >= 50) {
+          workerBusy = true; requestedKey = key; requestedAt = now;
+          const xyz = new Float32Array(heavy.length * 3), radii = new Float32Array(heavy.length);
+          heavy.forEach((index, i) => { xyz.set(currentStamp.interpolated ? [coords[index].x, coords[index].y, coords[index].z] : f.xyz[index], i * 3); radii[i] = vdw[data.atoms[index].element] || 1.7; });
+          surfaceWorker.postMessage({ id: ++requestId, stamp: currentStamp, xyz, radii }, [xyz.buffer, radii.buffer]);
+        }
+        const translucent = p.surfaceMode === 'translucent';
+        if (surfaceMaterial.transparent !== translucent) { surfaceMaterial.transparent = translucent; surfaceMaterial.needsUpdate = true; }
+        surfaceMaterial.opacity = translucent ? .42 : 1; surfaceMaterial.depthWrite = !translucent; surfaceMaterial.side = translucent ? THREE.FrontSide : THREE.DoubleSide;
+        const clipped = p.surfaceMode === 'cutaway';
+        if (!!surfaceMaterial.clippingPlanes?.length !== clipped) { surfaceMaterial.clippingPlanes = clipped ? [cutPlane] : []; surfaceMaterial.needsUpdate = true; }
+        if (clipped) {
+          // Remove the camera-facing portion of the envelope only; cavity data stays intact.
+          cutNormal.copy(controls.target).sub(camera.position).normalize();
+          cutPoint.copy(controls.target).addScaledVector(cutNormal, (p.cutDepth - 50) / 100 * size);
+          cutPlane.setFromNormalAndCoplanarPoint(cutNormal, cutPoint);
+        }
+      }
+      renderer.domElement.dataset.surfaceFrameSeq = surfaceMesh.visible ? String(surfaceStamp?.seq) : '';
+      renderer.domElement.dataset.surfaceTimePs = surfaceMesh.visible ? String(surfaceStamp?.timePs) : '';
+      renderer.domElement.dataset.surfacePending = String(wantsSurface && !matches && !workerFailed);
       const pkKey = `${measurement?.segmentId}:${measurement?.seq}:${p.selected}:${p.showPockets}`;
       if (pkKey !== lastPocketKey || previousPockets !== measurement?.pockets) {
         lastPocketKey = pkKey; previousPockets = measurement?.pockets; clearPockets();
@@ -151,7 +219,16 @@ export default function ProteinViewer(props: Props) {
       // the moving protein. Their source time is displayed by the parent view.
       // Alpha spheres overlap heavily; low opacity keeps their measured extent
       // visible without obscuring the protein behind accumulated layers.
-      pocketGroup.visible = p.showPockets && !!measurement; pocketMat.opacity = .025; chosenMat.opacity = .035;
+      pocketGroup.visible = p.showPockets && !!measurement;
+      // Opaque alpha spheres depth-test as a union in surface mode, eliminating
+      // the stacked transparent-shell effect while retaining measured radii.
+      for (const material of [pocketMat, chosenMat]) {
+        if (material.transparent === wantsSurface) { material.transparent = !wantsSurface; material.needsUpdate = true; }
+        material.depthWrite = wantsSurface;
+      }
+      pocketMat.opacity = wantsSurface ? 1 : .025; chosenMat.opacity = wantsSurface ? 1 : .035;
+      chosenMat.color.setHex(wantsSurface ? 0x3692de : 0xafd8e2);
+      chosenMat.emissiveIntensity = wantsSurface ? .25 : .6; pocketMat.emissiveIntensity = wantsSurface ? .25 : .55;
       if (p.reset !== lastReset) { lastReset = p.reset; controls.target.copy(center); camera.position.copy(defaultPosition); }
       if (p.focus !== lastFocus) { lastFocus = p.focus; const pk = measurement?.pockets.find(x => x.id === p.selected); if (pk) { projected.copy(camera.position).sub(controls.target).normalize(); controls.target.set(pk.center[0], pk.center[1], pk.center[2]); camera.position.copy(controls.target).addScaledVector(projected, 28); } }
       controls.autoRotate = p.rotate; controls.update(); renderer.render(scene, camera);
@@ -163,14 +240,21 @@ export default function ProteinViewer(props: Props) {
         renderer.domElement.dataset.measuredPocketFrameSeq = measurement ? String(measurement.seq) : '';
         renderer.domElement.dataset.measuredPocketTimePs = measurement ? String(measurement.timePs) : '';
         (window as Window & { atelierDiagnostics?: unknown }).atelierDiagnostics = { fps, molecularUpdatesPerSecond: molecularUpdates * 1000 / (now - fpsStart), geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, atomCount: coords.length, topologyHash: p.data.metadata.topologyHash, frameSeq: f.seq, measuredPocketFrameSeq: measurement?.seq ?? null, measuredPocketTimePs: measurement?.timePs ?? null, interpolationFraction: fraction };
-        fpsStart = now; fpsFrames = 0; molecularUpdates = 0;
+        renderer.domElement.dataset.surfaceUpdatesPerSecond = String(surfaceUpdates * 1000 / (now - fpsStart));
+        renderer.domElement.dataset.surfaceBuildMs = surfaceBuildMs.toFixed(1);
+        fpsStart = now; fpsFrames = 0; molecularUpdates = 0; surfaceUpdates = 0;
       }
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); observer.disconnect(); controls.dispose(); clearPockets(); for (const r of ribbons) r.mesh.geometry.dispose(); ribbonMat.dispose(); atoms.dispose(); atomGeo.dispose(); atomMat.dispose(); lineGeo.dispose(); lineMat.dispose(); pocketGeo.dispose(); pocketMat.dispose(); chosenMat.dispose(); glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { cancelAnimationFrame(raf); surfaceWorker?.terminate(); surfaceGeometry.dispose(); surfaceMaterial.dispose(); observer.disconnect(); controls.dispose(); clearPockets(); for (const r of ribbons) r.mesh.geometry.dispose(); ribbonMat.dispose(); atoms.dispose(); atomGeo.dispose(); atomMat.dispose(); lineGeo.dispose(); lineMat.dispose(); pocketGeo.dispose(); pocketMat.dispose(); chosenMat.dispose(); glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   }, [props.data.metadata.topologyHash, props.data.runId, props.data.pdbId]);
   const frame = props.data.frames[Math.max(0, Math.min(props.data.frames.length - 1, Math.floor(props.position)))];
   const measurement = latestAnalysisFrame(props.measurementFrame ? [props.measurementFrame] : [], frame);
-  return <><div ref={host} className="protein-canvas" /><div ref={labels} className="pocket-labels">{props.showPockets && measurement?.pockets.filter(p => p.persistent !== false).map(p => <button key={p.id} className={`pocket-pin ${props.selected === p.id ? 'selected' : ''}`} data-id={p.id} onClick={() => props.onSelect(p.id)} aria-label={`Select cavity ${p.id} measured at ${measurement.timePs} picoseconds`}><span />P{String(p.id).padStart(2, '0')}</button>)}</div>{error && <div role="alert" className="viewer-error">{error}</div>}</>;
+  const following = props.data.frames[Math.floor(props.position) + 1];
+  const displayFraction = frame && following && props.playing && props.selected === null && canInterpolate(frame, following) ? props.position % 1 : 0;
+  const currentStamp = frame ? { topology: props.data.metadata.topologyHash, run: props.data.runId, segment: frame.segmentId, seq: frame.seq, timePs: frame.timePs + (displayFraction ? displayFraction * (following.timePs - frame.timePs) : 0) } : undefined;
+  const surfaceReady = !!currentStamp && surfaceMatches(surfaceStatus.stamp, currentStamp, props.playing && props.selected === null);
+  const surfaceExact = surfaceReady && surfaceStatus.stamp?.seq === frame?.seq;
+  return <>{props.representation === 'surface' && <div className="surface-caption" role="status">{surfaceStatus.error || (!surfaceReady ? 'Building molecular surface…' : `Surface at ${surfaceStatus.stamp!.timePs.toFixed(2)} ps${surfaceStatus.stamp?.interpolated ? ' · interpolated' : !surfaceExact ? ' · updating' : ''}`)}<span>Smoothed envelope · display only</span></div>}<div ref={host} className="protein-canvas" /><div ref={labels} className="pocket-labels">{props.showPockets && measurement?.pockets.filter(p => p.persistent !== false).map(p => <button key={p.id} className={`pocket-pin ${props.selected === p.id ? 'selected' : ''}`} data-id={p.id} onClick={() => props.onSelect(p.id)} aria-label={`Select cavity ${p.id} measured at ${measurement.timePs} picoseconds`}><span />P{String(p.id).padStart(2, '0')}</button>)}</div>{error && <div role="alert" className="viewer-error">{error}</div>}</>;
 }
