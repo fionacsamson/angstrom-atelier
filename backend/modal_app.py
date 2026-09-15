@@ -141,11 +141,12 @@ def _stopped(run_id: str) -> bool:
 def simulate(job: dict) -> dict:
     started = time.time()
     startup = _worker_startup(job.get('requestedAt'), started)
-    from .simulation import prepare_structure, equilibrate, produce, atomic_json, immutable_bytes, json_bytes
-    from .targets import target_by_id
+    from .simulation import prepare_structure, equilibrate, produce, atomic_json, immutable_bytes, json_bytes, verify_preparation_target
+    from .targets import resolve_target, target_definition_hash
     root = Path('/runs'); deadline = _deadline(job, started)
     run_id, segment_id = _identifier(job['runId']), _identifier(job['segmentId'])
-    target = target_by_id(job['targetId'])
+    target = resolve_target(job['targetId'], job.get('targetDefinition'), job.get('sourcePdb'),
+                            require_source=job.get('phase') == 'prepare' and not job.get('preparationPath'))
     last_control_check, cancelled = 0., False
     def stop_requested():
         nonlocal last_control_check, cancelled
@@ -164,7 +165,9 @@ def simulate(job: dict) -> dict:
     if invocation_path.exists():
         raise ValueError('This run/segment was already dispatched. Reconcile its saved status; a retry needs an explicit new segment and checkpoint.')
     immutable_bytes(invocation_path, json_bytes({'runId':run_id,'segmentId':segment_id,'startedAt':startup['workerStartedAt'],'workerStartup':startup,
-                                               'deadlineUtc':job['deadlineUtc'],'reservationUsd':reservation,'phase':job.get('phase','production')}))
+                                               'deadlineUtc':job['deadlineUtc'],'reservationUsd':reservation,'phase':job.get('phase','production'),
+                                               'targetId':target['id'],'sourceSha256':target['sourceSha256'],
+                                               'targetDefinitionHash': target_definition_hash(target) if target.get('builtin') is False else None}))
     runs_volume.commit()
     status_path = root / 'runs' / run_id / 'status.json'
     result = {'runId': run_id, 'segmentId': segment_id, 'status': 'running', 'phase': job.get('phase', 'production'), 'workerStartup': startup}
@@ -177,9 +180,11 @@ def simulate(job: dict) -> dict:
                 prep_path = _path(root, job['preparationPath'])
                 if prep_path.name == 'preparation.json': prep_path = prep_path.parent
             else:
-                prepared = prepare_structure(target['id'], root, int(job['seed']), 'CUDA'); prep_path = prepared['path']
+                prepared = prepare_structure(target['id'], root, int(job['seed']), 'CUDA',
+                                              job.get('targetDefinition'), job.get('sourcePdb')); prep_path = prepared['path']
                 runs_volume.commit()
             source_manifest = json.loads((prep_path / 'preparation.json').read_text())
+            verify_preparation_target(source_manifest, target)
             if source_manifest['targetId'] != target['id'] or source_manifest['seed'] != int(job['seed']):
                 raise ValueError('Preparation continuation must retain its exact target and seed')
             if job.get('preparationHash') and job['preparationHash'] != source_manifest['preparationHash']:
@@ -277,7 +282,7 @@ def analyze(job: dict) -> dict:
                 detector['calibrated'] = bool(calibrated)
                 if calibrated: detector['calibrationReview'] = approval
                 tracked, track_events = tracker.update(pockets, frame['seq'], frame['timePs'])
-                tracked = annotate_reference_sites(tracked, topology['pdbId'])
+                tracked = annotate_reference_sites(tracked, topology.get('targetId', topology['pdbId']))
                 result = {**common, 'analysisStatus': 'complete', 'pockets': tracked, 'events': track_events, 'detector': detector,
                           'calibrationNotice': ('Reference detector comparison reviewed; openings remain hypotheses.' if calibrated else 'Uncalibrated detector settings; reference comparison is required before interpreting openings.')}
                 immutable_bytes(analysis_root / 'runs' / run_id / 'tracking' / f"{frame['seq']:09d}.json", json_bytes(tracker.snapshot()))

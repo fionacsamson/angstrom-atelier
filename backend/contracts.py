@@ -15,6 +15,27 @@ class RunRequest(BaseModel):
     wallSeconds: int = Field(default=1800, ge=10, le=1800)
 
 
+class ProteinImportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["pdb", "uniprot", "upload"]
+    identifier: str | None = Field(default=None, max_length=32)
+    filename: str | None = Field(default=None, max_length=200)
+    content: str | None = Field(default=None, max_length=4_000_000)
+
+
+class TargetImportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    inspectionId: str = Field(pattern=r"^[a-f0-9]{32}$")
+    chain: str = Field(min_length=1, max_length=16)
+    title: str | None = Field(default=None, max_length=120)
+
+
+class PreparationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    seed: int = Field(default=42, ge=1, le=2147483646)
+    wallSeconds: int = Field(default=1800, ge=10, le=1800)
+
+
 class ExportRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     frameSeq: int = Field(ge=0)

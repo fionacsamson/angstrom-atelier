@@ -1,47 +1,54 @@
 # Ångström Atelier
 
-A local molecular-dynamics workspace: one moving protein, measured cavity observations, and exact-conformation handoffs for downstream design.
+A local molecular workspace for exploring protein motion, measured cavities, and exact conformations for downstream design.
 
-Choose **human interleukin-2**, **ubiquitin**, or **T4 lysozyme L99A**. Explore the deposited structure, replay recorded OpenMM coordinates, inspect a cavity on its exact analyzed frame, and export a design package. Private cloud workers provide the fresh explicit-solvent simulation and fpocket analysis path.
+**Bring your own protein:** import a PDB accession, a UniProt accession with an available AlphaFold model, or a PDB/mmCIF structure file. Choose a chain, review preparation findings, and add it to your private library. Suitable structures can be prepared and simulated on an on-demand GPU directly from the interface.
+
+**Start exploring immediately:** every installation includes measured, explicit-solvent MD replays for human ubiquitin, T4 lysozyme L99A, and human interleukin-2. Each starter contains 400 consecutive frames and 20 fpocket analyses. These replays require no cloud account or paid computation. [Starter provenance](docs/starter-library.md).
 
 ## Start locally
 
-Requirements: macOS or Linux, Node.js 22.13+ and Python 3.13. From the repository:
+Requirements: macOS or Linux, Node.js 22.13+ and Python 3.13.
 
 ```sh
 npm run atelier
 ```
 
-The launcher creates `.venv`, installs the pinned Python dependencies and missing Node dependencies, and starts both processes. Open **http://127.0.0.1:5173**. The API listens only on **127.0.0.1:8765**. The first start needs internet access for dependencies; recorded playback then works locally without Modal.
+The launcher installs pinned dependencies, updates the Python environment when its lockfile changes, and starts the interface at **http://127.0.0.1:5173** and the loopback API at **127.0.0.1:8765**. First-time dependency installation needs internet; installed starter replays work offline.
 
-Click **Load recorded MD** to explore the included 20 ps ubiquitin fixture. **Pause playback** freezes the display; **Stop simulation** stops a cloud job. Selecting a cavity freezes its measured frame. **Export design package** downloads a ZIP with a PDB, exact Float32 coordinates, pocket geometry, residue mapping, provenance, and a design brief.
+1. Select a starter and click **Explore starter**, or click **Add a protein**.
+2. For an import, inspect its source, select a chain, and save it to **My proteins**.
+3. Click **Prepare for simulation**. The service minimizes and equilibrates the protein, checks its diagnostics, and records an approval tied to its exact preparation. Incomplete preparations can be continued.
+4. Click **Start live simulation**. Measured cavities appear as independent analyses finish.
+5. Choose ribbon, sticks, surface atoms, or molecular surface. See-through and cutaway modes reveal cavities inside the protein.
+6. Select a cavity to pause at its exact analyzed frame. **Export design package** downloads its coordinates, geometry, residue mapping, provenance, and design brief.
 
-The fixture uses implicit solvent and a heuristic cavity detector. It is labeled throughout the interface and excluded from feasibility measurements. A static deposited structure is never animated as invented MD. Binder generation and docking are outside this version.
+**Pause playback** affects the display; **Stop simulation** stops compute. Active jobs remain accessible in workspace settings while you explore other proteins. Browser reloads and service restarts retain imports, trajectories, reservations, and preparation results.
 
-## Run fresh MD
+## Connect fresh MD
 
-Authenticate the local Modal SDK, configure a workspace usage limit **no greater than $50** (this pilot uses **$40**), and follow [the cloud setup guide](docs/setup.md). The CLI reserves budget before dispatch and requires a completed preparation that passes the recorded protocol checks. It never automatically replaces a run whose launch outcome is uncertain.
+Fresh simulations require an authenticated Modal account, private worker deployment, and a confirmed spending cap. See [setup and budget controls](docs/setup.md).
 
 ```sh
+.venv/bin/python -m modal setup
 .venv/bin/python -m backend.cli setup
-.venv/bin/python -m backend.cli --help
 ```
 
-The default campaign starts three seeded 5 ns replicas per target, then extends them in 5 ns rounds to at most 50 ns each while the ledger permits. Every invocation is limited to 30 minutes. The local ledger allows at most $40 compute, including $5 preparation/calibration, with $5 reserved for other services and $5 margin. See [budget and recovery behavior](docs/setup.md#budget-and-recovery).
+The existing $50 pilot envelope remains in force: at most $40 compute, $5 other services, and $5 margin. This installation currently has a stricter $40 Modal usage cap. Every invocation reserves its full allowance before launch and lasts at most 30 minutes. A failed or uncertain launch is never silently retried or refunded. Opening the app, importing structures, and playing starter recordings launch no compute.
 
-## Scientific scope
+## Supported structures and scientific limits
 
-| Target | Starting chain | Experiment |
-| --- | --- | --- |
-| Human ubiquitin | 1UBQ A, 76 residues | Streaming and structural-stability control |
-| T4 lysozyme C54T/C97A/L99A | 3DMV A, 164 residues | Existing buried-cavity control; compare benzene-bound 3DMX |
-| Human IL-2 | 1M47 A, repaired to 133 residues | Immunology challenge; compare small-molecule-bound 1PY2 |
+Viewing supports PDB/mmCIF protein structures up to 4 MB and 50,000 atoms. Automatic MD currently supports a single soluble protein chain of 3–600 residues and at most 10,000 input atoms, with standard amino acids and a complete connected backbone. Missing side-chain atoms may be repaired. Gaps, cofactors/ligands, nonstandard residues, cross-chain covalent links, membrane annotations, and incompatible PDB identities require a specialized preparation and remain viewable. A protein without a known structure needs structure prediction upstream; arbitrary amino-acid sequence prediction is not included.
 
-Fresh runs use ff14SB/TIP3P explicit solvent, PME, 1 nm padding, 150 mM NaCl, assumed pH 7.4, 300 K, hydrogen-bond constraints, and a 2 fs LangevinMiddle timestep. Preparation includes minimization and 1.6 ns staged equilibration. IL-2's repaired residues are flagged; its Cys58–Cys105 disulfide is preserved. See [the scientific protocol and worker contract](docs/scientific-engine.md) and [versioned source references](references/README.md).
+UniProt import retrieves the available AlphaFold model. It preserves the prediction source and flags low-confidence regions; a predicted model is not experimental evidence of a stable cavity. The soluble-chain protocol is an assumption, and absence of a membrane annotation does not establish suitability for water-only MD. Inspect assembly contacts, protonation, and biological context before interpreting results.
 
-The renderer interpolates for presentation only. Pocket measurements and exports use stored simulation coordinates in angstroms. fpocket runs on 10 ps samples independently of the GPU. Pocket persistence describes observations in analyzed samples, not binding probability. Neither a detected cavity nor a reference comparison establishes affinity. Short unbiased MD may expose no convincing IL-2 opening.
+Fresh MD uses ff14SB/TIP3P, PME, 1 nm solvent padding, 150 mM NaCl, assumed pH 7.4, 300 K, hydrogen-bond constraints, and a 2 fs LangevinMiddle timestep. Preparation includes minimization and 1.6 ns staged equilibration. Source hashes, repairs, author chain/residue/insertion identities, disulfides, software, and preparation hashes are retained. [Scientific protocol](docs/scientific-engine.md).
 
-## Verification and results
+The viewer interpolates only for presentation. fpocket examines exact frames every 10 ps, with explicit site tracking and persistence filters. Measured pocket geometry is held at its labeled analysis time until the next result. Neither cavity geometry nor persistence establishes binding affinity. Short unbiased MD may reveal no cryptic opening. Binder generation and docking are separate future workflows.
+
+The original 20 ps implicit-solvent, heuristic-detector recording remains in workspace settings as a labeled development fixture. It is separate from the measured starter library.
+
+## Verification
 
 ```sh
 npm run typecheck
@@ -50,16 +57,12 @@ npm run build
 .venv/bin/python -m pytest tests -q
 ```
 
-Optional CPU scientific runtime: `.venv/bin/python -m pip install '.[science]'`. CI runs builds, local contracts, and a CPU checkpoint smoke; it has no Modal credentials or paid GPU benchmarks.
+Optional scientific runtime: `.venv/bin/python -m pip install '.[science]'`. CI verifies frontend builds, local contracts, import/recovery/export behavior, and CPU scientific smoke checks without paid GPU credentials.
 
-Measured calibration results are recorded in [the feasibility report](docs/feasibility-report.md), with a downloadable [fresh-MD design package](docs/validation/ubiquitin-500ps-design-package.zip). [The campaign report](docs/validation/campaign-report.md) records completed and incomplete production work. The long-running `scripts/run-pilot.py --publish-report` command saves local progress and publishes its measured final or partial report when the bounded campaign stops; see [the setup guide](docs/setup.md#full-bounded-campaign-and-final-report). The [approved implementation plan](docs/implementation-plan.md) distinguishes engineering success from pocket-discovery success.
+See [the product release notes](docs/product-release.md), [feasibility report](docs/feasibility-report.md), and [pilot campaign record](docs/validation/campaign-report.md). Infrastructure success and pocket-discovery success are reported separately.
 
-## Repository map
+## Data and deployment
 
-- `app/`, `components/`, `lib/`: preserved React/TypeScript/Vinext foundation and Three.js workspace.
-- `backend/api.py`, `store.py`, `bridge.py`: loopback API, durable SQLite ledger/artifacts, private SDK transport.
-- `backend/simulation.py`, `pockets.py`, `modal_app.py`: explicit MD, measured cavity tracking, pinned cloud images.
-- `backend/cli.py`: account status, budget, preparation review, calibration, bounded campaign and reporting.
-- `references/`, `docs/validation/`, `tests/`: source provenance and compact reproducibility evidence.
+This release runs locally. It does not introduce public hosting, accounts, or shared private uploads. The built-in library is distributed with the repository; each installation owns its imported structures, private Modal account, and artifacts. Keep `.atelier/` durable: deleting it also deletes the local cumulative spending ledger. Hosted multi-user deployment requires account isolation, per-user authorization and quotas, durable remote storage, and a server-side compute coordinator.
 
-Credentials, databases, checkpoints, environments and bulk trajectories are ignored. Keep `.atelier/` durable to preserve the cumulative pilot ledger. This is a private research application; no open-source license is granted for original code. [Third-party notices](third_party/README.md) remain applicable.
+Credentials, databases, checkpoints, imported structures, and bulk trajectories stay out of Git. Compact starter fixtures contain only the public pilot targets. Original application code remains private without an open-source license; [third-party notices](third_party/README.md) apply.

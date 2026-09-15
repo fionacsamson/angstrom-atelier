@@ -11,6 +11,7 @@ certifi==2026.7.22
 click==8.5.0
 fastapi==0.141.1
 frozenlist==1.8.0
+gemmi==0.7.5
 grpclib==0.4.9
 h11==0.16.0
 h2==4.4.1

@@ -109,6 +109,8 @@ def download_preparation(store: Store, result: dict):
     destination = store.root/remote
     destination.mkdir(parents=True, exist_ok=True)
     needed = ["preparation.json", "topology.json", "initial-positions.npy", "solvated.pdb", "system.xml"]
+    if manifest.get("targetDefinition", {}).get("builtin") is False:
+        needed.append("source.pdb")
     if manifest.get("complete"):
         needed.append("reference.npy")
     for name in needed:
@@ -303,11 +305,11 @@ def submit_preparation(store, bridge, target_id, seed=42, wall_seconds=1800, pri
 
 def preparation_checks(path: Path):
     """Engineering suitability gates; passing does not establish thermodynamic convergence."""
-    from .simulation import PROTOCOL, json_bytes
-    from .targets import target_by_id
+    from .simulation import PROTOCOL, preparation_identity
+    from .targets import resolve_target, target_definition_hash, residue_key
 
     manifest = json.loads(path.read_text())
-    target = target_by_id(manifest["targetId"])
+    target = resolve_target(manifest["targetId"], manifest.get("targetDefinition"))
     failures, observations = [], {}
     def check(ok, message):
         if not ok:
@@ -318,8 +320,13 @@ def preparation_checks(path: Path):
     check(manifest.get("sourceSha256") == target["sourceSha256"], "The pinned source checksum does not match")
     check(manifest.get("stageIndex") == len(PROTOCOL["stages"]) and manifest.get("stageSteps") == 0,
           "The final equilibration stage was not completed")
-    hash_keys = ["targetId", "protocol", "seed", "sourceSha256", "software", "proteinSystemIndices", "initialPositionsSha256"]
-    calculated = hashlib.sha256(json_bytes({key: manifest[key] for key in hash_keys})).hexdigest()
+    if target.get("builtin") is False:
+        check(manifest.get("targetDefinitionHash") == target_definition_hash(target), "Imported target definition checksum does not match")
+        source_path = path.parent/"source.pdb"
+        check(source_path.is_file() and hashlib.sha256(source_path.read_bytes()).hexdigest() == target["sourceSha256"],
+              "The imported source coordinate artifact checksum does not verify")
+        check(not manifest.get("missingResidues"), "Unreviewed sequence gaps were modeled in the imported target")
+    calculated = preparation_identity(manifest)
     check(calculated == manifest.get("preparationHash"), "Preparation identity hash does not verify")
     initial = path.parent/"initial-positions.npy"
     check(initial.is_file() and hashlib.sha256(initial.read_bytes()).hexdigest() == manifest["initialPositionsSha256"],
@@ -352,16 +359,29 @@ def preparation_checks(path: Path):
         xyz = np.load(reference_path, allow_pickle=False)
         valid = xyz.shape == (len(topology["atoms"]), 3) and np.isfinite(xyz).all()
         check(valid, "Final heavy-atom coordinate array is invalid")
-        check(len(topology["caIndices"]) == target["residueCount"], "The complete vetted residue sequence is not present")
+        check(len(topology["caIndices"]) == target["residueCount"], "The complete selected residue sequence is not present")
+        if target.get("builtin") is False:
+            ca_atoms = [topology["atoms"][index] for index in topology["caIndices"]]
+            prepared_keys = [residue_key(a["chain"], a["resId"], a.get("insertionCode", "")) for a in ca_atoms]
+            check(prepared_keys == manifest.get("sourceRecord", {}).get("residueOrder"),
+                  "Imported residue identity/order changed during preparation")
+            check([a["resName"] for a in ca_atoms] == manifest.get("sourceRecord", {}).get("sequence"),
+                  "Imported sequence changed during preparation")
         if valid:
             bonds = topology["bonds"]
             distances = np.asarray([np.linalg.norm(xyz[a]-xyz[b]) for a, b in bonds])
             check(len(distances) > 0 and distances.min() > .8 and distances.max() < 3, "Final modeled-region covalent geometry failed")
-            if target["disulfides"]:
+            if target.get("disulfides") and target.get("builtin") is not False:
                 sg = {int(a["resId"]): i for i, a in enumerate(topology["atoms"]) if a["name"] == "SG"}
                 edges = {tuple(sorted(pair)) for pair in bonds}
                 for a, b in target["disulfides"]:
                     check(a in sg and b in sg and tuple(sorted([sg[a], sg[b]])) in edges, "Required IL-2 disulfide is absent")
+            if target.get("builtin") is False:
+                sg = {a["residue"]: i for i, a in enumerate(topology["atoms"]) if a["name"] == "SG"}
+                edges = {tuple(sorted(pair)) for pair in bonds}
+                for a, b in manifest.get("disulfideResidueKeys", []):
+                    check(a in sg and b in sg and tuple(sorted([sg[a], sg[b]])) in edges,
+                          "A detected imported disulfide is absent from the final topology")
     observations["modeledResidues"] = manifest.get("modeledResidues", [])
     return {"decision": "rejected" if failures else "approved", "hash": calculated, "reviewer": "protocol-checks",
             "reviewedAt": now_iso(), "failures": failures, "observations": observations,

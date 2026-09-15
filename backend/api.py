@@ -20,7 +20,8 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .bridge import ModalBridge, import_fixture
-from .contracts import ExportRequest, RunRequest
+from .contracts import ExportRequest, RunRequest, ProteinImportRequest, TargetImportRequest, PreparationRequest
+from .target_registry import TargetRegistry
 from .export import create_export
 from .store import BudgetExceeded, Store, TERMINAL
 
@@ -40,13 +41,15 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
     async def coordinate():
         while True:
             try:
-                for run in app.state.store.list_runs():
+                for run in app.state.store.operational_runs():
                     if run["phase"] == "fixture":
                         continue
                     deadline = datetime.fromisoformat(run["config"]["deadlineUtc"].replace("Z", "+00:00")).timestamp()
-                    if run["status"] in TERMINAL and time.time() > deadline + 120:
-                        continue
                     try:
+                        if run["config"].get("workerPhase") == "prepare" and run["status"] == "pending_review" and not run["metadata"].get("preparationReview"):
+                            await asyncio.to_thread(app.state.bridge.finalize_preparation, run)
+                        if run["status"] in TERMINAL and time.time() > deadline + 120:
+                            continue
                         await asyncio.to_thread(app.state.bridge.reconcile, run)
                     except asyncio.CancelledError:
                         raise
@@ -65,6 +68,7 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
     async def lifespan(application):
         application.state.store = Store(data_root)
         application.state.bridge = bridge or ModalBridge(application.state.store)
+        application.state.registry = TargetRegistry(application.state.store)
         if targets is None:
             from .targets import get_targets
             application.state.targets = get_targets()
@@ -130,9 +134,110 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
                     "canLaunch": False, "approvedTargetIds": [],
                     "reason": f"Cloud configuration unavailable ({type(exc).__name__}); fixture playback remains available"}
 
+    def target_or_404(identifier):
+        for target in app.state.targets:
+            if target.get("id") == identifier:
+                return target
+        try:
+            return app.state.registry.get(identifier)
+        except KeyError:
+            raise HTTPException(404, "Protein not found") from None
+
     @app.get("/api/targets")
     async def list_targets():
-        return app.state.targets
+        result = [*app.state.targets, *app.state.registry.list()]
+        # Keep injected catalogs stable for API adapters. Normal clients receive readiness.
+        if targets is not None:
+            return result
+        approved = app.state.bridge.health().get("approvedTargetIds", [])
+        for item in result:
+            preparation = store().latest_preparation(item["id"])
+            item["builtin"] = not item["id"].startswith("custom-")
+            item["preparation"] = {"status": "ready" if item["id"] in approved else preparation["status"] if preparation else "not_prepared",
+                                   "runId": preparation["runId"] if preparation else None,
+                                   "error": preparation.get("error") if preparation else None,
+                                   "review": preparation["metadata"].get("preparationReview") if preparation else None}
+        return result
+
+    @app.post("/api/proteins/inspect")
+    async def inspect_protein(request: ProteinImportRequest):
+        try:
+            return await asyncio.to_thread(app.state.registry.inspect, request.model_dump(exclude_none=True))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+        except (OSError, TimeoutError) as exc:
+            raise HTTPException(502, "The structure provider could not be reached. Try again or upload the structure file.") from None
+
+    @app.post("/api/targets", status_code=201)
+    async def import_target(request: TargetImportRequest):
+        try:
+            return await asyncio.to_thread(app.state.registry.add, request.inspectionId, request.chain, request.title)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+
+    @app.get("/api/targets/{target_id}/structure")
+    async def target_structure(target_id: str):
+        target_or_404(target_id)
+        try:
+            return await asyncio.to_thread(app.state.registry.preview, target_id)
+        except KeyError:
+            raise HTTPException(404, "Built-in structures are bundled with the viewer") from None
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from None
+
+    @app.get("/api/library")
+    async def list_starters():
+        from .library import list_library
+        return list_library()
+
+    @app.get("/api/library/{target_id}/trajectory")
+    async def starter_trajectory(target_id: str):
+        from .library import library_trajectory
+        try:
+            async with fixture_lock:
+                return await asyncio.to_thread(library_trajectory, store(), target_id)
+        except (KeyError, FileNotFoundError):
+            raise HTTPException(404, "This starter replay is not installed") from None
+
+    @app.post("/api/targets/{target_id}/prepare", status_code=201)
+    async def prepare_target(target_id: str, request: PreparationRequest):
+        definition = target_or_404(target_id)
+        if not definition.get("suitability", {}).get("canPrepare", definition.get("builtin", not target_id.startswith("custom-"))):
+            raise HTTPException(409, "This structure needs a specialized preparation: " + "; ".join(definition.get("suitability", {}).get("reasons", [])))
+        state = app.state.bridge.health()
+        if not state.get("canPrepare", state.get("canLaunch")):
+            raise HTTPException(409, state.get("reason") or "Cloud preparation is unavailable")
+        # One durable reservation per target; repeated clicks return the existing job.
+        with store().run_lock("prepare-" + target_id):
+            previous = store().latest_preparation(target_id)
+            if previous and (previous["status"] not in TERMINAL or previous["status"] in {"needs_attention", "pending_review"}):
+                return {k: v for k, v in previous.items() if k != "topology"}
+            if target_id in state.get("approvedTargetIds", []):
+                raise HTTPException(409, "This protein is already prepared. Start a live simulation.")
+            now = datetime.now(timezone.utc)
+            config = {"targetId": target_id, "seed": request.seed, "durationNs": 5, "phase": "production", "workerPhase": "prepare",
+                      "wallSeconds": request.wallSeconds, "segmentId": str(uuid.uuid4()), "requestedAt": now.isoformat(),
+                      "deadlineUtc": (now + timedelta(seconds=request.wallSeconds)).isoformat(),
+                      "hourlyRateUsd": app.state.bridge.config()["hourlyRateUsd"]}
+            if target_id.startswith("custom-"):
+                config["targetDefinition"] = definition
+            result = (previous["metadata"].get("worker") or previous["metadata"].get("workerResult", {})) if previous else {}
+            resume = bool(previous and previous["status"] == "preparation_incomplete" and result.get("preparationPath") and result.get("preparationHash"))
+            if resume:
+                config.update(preparationPath=result["preparationPath"], preparationHash=result["preparationHash"], seed=previous["config"]["seed"])
+            estimate = app.state.bridge.estimate(request.wallSeconds)
+            config["reservationUsd"] = estimate
+            try:
+                run = store().reserve_continuation(previous["runId"], config, estimate) if resume else store().create_run(config, estimate)
+            except BudgetExceeded as exc:
+                raise HTTPException(409, str(exc)) from None
+        try:
+            call_id = await asyncio.to_thread(app.state.bridge.launch, run)
+            store().update_run(run["runId"], call_id=call_id, status="running")
+        except Exception as exc:
+            store().update_run(run["runId"], status="needs_attention", error=f"Preparation launch uncertain ({type(exc).__name__}); reservation retained")
+            raise HTTPException(502, {"message": "Preparation launch could not be confirmed", "runId": run["runId"]}) from None
+        return {k: v for k, v in store().get_run(run["runId"]).items() if k != "topology"}
 
     @app.get("/api/budget")
     async def budget():
@@ -144,9 +249,7 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
 
     @app.post("/api/runs", status_code=201)
     async def launch_run(request: RunRequest):
-        target_ids = {t.get("id", t.get("targetId", t.get("pdbId"))) for t in app.state.targets}
-        if request.targetId not in target_ids:
-            raise HTTPException(422, "Choose one of the vetted target IDs")
+        definition = target_or_404(request.targetId)
         state = app.state.bridge.health()
         if not state["canLaunch"]:
             raise HTTPException(409, state["reason"])
@@ -158,6 +261,8 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
                   "requestedAt": now.isoformat()}
         if hasattr(app.state.bridge, "launch_configuration"):
             config.update(app.state.bridge.launch_configuration(request.targetId))
+        if request.targetId.startswith("custom-"):
+            config["targetDefinition"] = definition
         estimate = app.state.bridge.estimate(request.wallSeconds)
         config["reservationUsd"] = estimate
         try:

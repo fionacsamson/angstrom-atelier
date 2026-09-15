@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 const code = ts.transpile(readFileSync(new URL('../lib/molecular.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
-const { canInterpolate, exactSiteSelection, latestAnalysisFrame, mergeFrames, structureFromPdb } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+const { canInterpolate, exactSiteSelection, installStreamTopology, latestAnalysisFrame, mergeFrames, structureFromPdb } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
 const frame = (seq, segmentId='one', runId='run') => ({ seq, segmentId, runId, timePs:seq*.5, xyz:[[seq,1,2]], rmsd:0, pockets:[] });
 test('interpolation refuses discontinuities, changed runs and changed topology shape',()=>{
  assert.equal(canInterpolate(frame(0),frame(1)),true);
@@ -124,4 +124,14 @@ test('all pilot surfaces fit bounded meshes with finite display shading',()=>{
   assert.ok(colors.every(v=>Number.isFinite(v)&&v>=.19&&v<=1));
   cubes.geometry.dispose();cubes.material.dispose();
  }
+});
+
+test('late stream topology replaces the queued placeholder and retains only compatible coordinates',()=>{
+ const placeholder={runId:'run',atoms:[],frames:[frame(0)],metadata:{},bonds:[],caIndices:[],secondary:[]};
+ const topology={runId:'run',atoms:[{name:'CA'}],bonds:[],caIndices:[0],secondary:['loop'],metadata:{topologyHash:'real'}};
+ const installed=installStreamTopology(placeholder,topology);
+ assert.equal(installed.atoms.length,1); assert.deepEqual(installed.caIndices,[0]); assert.equal(installed.frames.length,1);
+ assert.equal(installStreamTopology(installed,{...topology,runId:'another'}).frames.length,0);
+ assert.equal(installStreamTopology(installed,{...topology,metadata:{topologyHash:'changed'}}).frames.length,0);
+ assert.equal(installStreamTopology({...placeholder,frames:[{...frame(0),xyz:[]}]},topology).frames.length,0);
 });

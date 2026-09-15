@@ -1,7 +1,7 @@
 import type { Trajectory } from './molecular';
 export const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8765';
 let token = '';
-export type Health = { modalConfigured: boolean; deployed: boolean; budgetConfirmed: boolean; canLaunch: boolean; reason: string; approvedTargetIds?: string[] };
+export type Health = { modalConfigured: boolean; deployed: boolean; budgetConfirmed: boolean; canLaunch: boolean; canPrepare?: boolean; reason: string; approvedTargetIds?: string[] };
 export type Budget = { committedUsd: number; availableUsd: number; computeCapUsd: number; settledUsd: number; calibrationAvailableUsd: number };
 export type Run = { runId: string; targetId: string; status: string; phase: string; error?: string | null; frameCount?: number; lastSeq?: number; metadata?: Record<string, unknown>; created?: string; config?: Record<string, unknown> };
 export async function session() {

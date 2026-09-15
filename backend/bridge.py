@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import time
@@ -33,7 +34,7 @@ class ModalBridge:
         cap = config.get("workspaceBudgetUsd")
         budget = isinstance(cap, (int, float)) and 0 < cap <= 50 and bool(config.get("budgetConfirmedAt"))
         hourly = config.get("hourlyRateUsd", 0)
-        rate_valid = isinstance(hourly, (int, float)) and 0 < hourly <= 100
+        rate_valid = isinstance(hourly, (int, float)) and math.isfinite(hourly) and 0 < hourly <= 100
         approved = []
         for target_id, preparation in config.get("approvedPreparations", {}).items():
             review = preparation.get("approvedPreparation", {})
@@ -55,6 +56,7 @@ class ModalBridge:
         elif self.store.budget()["availableUsd"] <= 0:
             reason = "The cumulative pilot compute allowance is exhausted."
         return {"modalConfigured": credentials, "deployed": deployed, "budgetConfirmed": budget,
+                "canPrepare": bool(credentials and deployed and budget and rate_valid and self.store.budget()["availableUsd"] > 0),
                 "canLaunch": reason is None, "reason": reason, "approvedTargetIds": approved}
 
     def estimate(self, wall_seconds):
@@ -67,9 +69,49 @@ class ModalBridge:
                 "calibrationSettings": config.get("calibrationSettings"), "approvedCalibration": config.get("approvedCalibration")}
 
     def job_spec(self, run):
-        return {**run["config"], "runId": run["runId"], "segmentId": run["config"]["segmentId"],
-                "phase": "production", "budgetPhase": run["phase"],
-                "preparationApproved": True, "nextSeq": run["config"].get("nextSeq", 0)}
+        phase = run["config"].get("workerPhase", "production")
+        job = {**run["config"], "runId": run["runId"], "segmentId": run["config"]["segmentId"],
+               "phase": phase, "budgetPhase": run["phase"],
+               "preparationApproved": phase == "production", "nextSeq": run["config"].get("nextSeq", 0)}
+        if run["targetId"].startswith("custom-"):
+            from .target_registry import TargetRegistry
+            registry = TargetRegistry(self.store)
+            definition = registry.get(run["targetId"])
+            if job.get("targetDefinition") != definition:
+                raise ValueError("The imported structure definition changed after reservation")
+            if phase == "prepare":
+                job["sourcePdb"] = registry.source(run["targetId"])
+        return job
+
+    def finalize_preparation(self, run):
+        """Recover and check every completed preparation, including after a gateway restart."""
+        from .cli import download_preparation, preparation_checks, write_json
+        import fcntl
+        with self.store.run_lock(run["runId"]):
+            run = self.store.get_run(run["runId"])
+            if run["metadata"].get("preparationReview"):
+                return
+            result = run["metadata"].get("worker") or run["metadata"].get("workerResult", {})
+            if not result.get("preparationPath"):
+                raise ValueError("Preparation has no committed artifacts")
+            path = download_preparation(self.store, result)
+            manifest = json.loads(path.read_text())
+            if manifest["targetId"] != run["targetId"] or manifest["preparationHash"] != result["preparationHash"]:
+                raise ValueError("Preparation artifact identity mismatch")
+            from .simulation import verify_preparation_target
+            from .targets import resolve_target
+            verify_preparation_target(manifest, resolve_target(run["targetId"], run["config"].get("targetDefinition")))
+            review = preparation_checks(path)
+            write_json(path.parent / "review.json", review)
+            if review["decision"] == "approved":
+                with (self.store.root / "config.lock").open("a") as lock:
+                    fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+                    config = self.config()
+                    config.setdefault("approvedPreparations", {})[run["targetId"]] = {
+                        "preparationPath": result["preparationPath"], "preparationHash": manifest["preparationHash"], "approvedPreparation": review}
+                    write_json(self.store.root / "config.json", config)
+            self.store.update_run(run["runId"], metadata={**run["metadata"], "preparationReview": review},
+                                  error=None if review["decision"] == "approved" else "; ".join(review["failures"]))
 
     def launch(self, run):
         import modal

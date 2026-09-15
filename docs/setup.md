@@ -98,3 +98,11 @@ This uses the existing `.atelier` budget ledger and approved preparations. It ma
 Progress snapshots are written to `.atelier/reports/campaign.md` and `.json` after each segment and analysis catch-up. Detailed logs are under `.atelier/logs/`. On exit, the runner writes `docs/validation/campaign-report.md` and `.json`, explicitly marking complete, stopped, interrupted, or failed execution. A budget-limited partial allocation is not labeled as all replicas reaching 50 ns.
 
 The optional `--publish-report` flag commits only those two generated reports and pushes them to `fionacsamson/angstrom-atelier` on `main`. It refuses publication if the branch, repository destination, starting commit, or report ownership changed while the campaign ran. Unrelated staged work is preserved. Omit the flag to retain the measured report locally. The current [campaign snapshot](validation/campaign-report.md) and [engineering feasibility report](feasibility-report.md) serve different purposes: execution progress and interpreted calibration evidence.
+
+## Imported proteins and starter replays
+
+The **Add a protein** dialog accepts PDB IDs, UniProt/AlphaFold accessions, and PDB/mmCIF uploads. Select one chain and review its preparation notes. Eligible imports expose **Prepare for simulation**. Completed preparations are automatically subjected to the same protocol checks used by the pilot CLI; **Start live simulation** appears after approval. A deadline-limited preparation exposes **Continue preparation**, preserving its prior seed and equilibration schedule. This does not automatically start production.
+
+Fresh imports, drafts and previews are stored privately below `.atelier/targets/` and in SQLite. Gemmi 0.7.5 handles mmCIF. The launcher updates pinned Python dependencies when the lockfile changes. Do not commit imported structures or copy a local API onto a public host.
+
+Every installation includes the three measured starter replays. Choose a pilot target and **Explore starter** to play the exact archived MD without Modal. The legacy heuristic recording remains separate in settings. [Supported structures and release behavior](product-release.md).

@@ -72,4 +72,11 @@ export function mergeFrames(current: Frame[], incoming: Frame[], maxFrames = 600
   for (const f of incoming) map.set(f.seq, f);
   return [...map.values()].sort((a, b) => a.seq - b.seq).slice(-maxFrames);
 }
+/** A queued run may have an empty HTTP placeholder before its topology arrives. */
+export function installStreamTopology(current: Trajectory | null, topology: Omit<Trajectory, 'frames'>): Trajectory {
+  const sameRun = current?.runId === topology.runId;
+  const compatible = sameRun && (!current?.atoms.length || current.metadata.topologyHash === topology.metadata.topologyHash);
+  const frames = compatible ? current!.frames.filter(f => f.runId === topology.runId && f.xyz.length === topology.atoms.length) : [];
+  return { ...topology, frames };
+}
 export function displayResidue(key: string) { const [chain, id, insertion] = key.split(':'); return id ? `${chain}${id}${insertion || ''}` : key; }

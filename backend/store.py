@@ -46,6 +46,7 @@ class Store:
                     phase TEXT NOT NULL, created REAL NOT NULL, updated REAL NOT NULL,
                     config TEXT NOT NULL, metadata TEXT NOT NULL DEFAULT '{}',
                     topology TEXT, call_id TEXT, error TEXT);
+                CREATE INDEX IF NOT EXISTS idx_runs_target_created ON runs(target_id,created DESC);
                 CREATE TABLE IF NOT EXISTS ledger (
                     run_id TEXT PRIMARY KEY REFERENCES runs(id), phase TEXT NOT NULL,
                     reserved INTEGER NOT NULL, actual INTEGER, settled REAL);
@@ -186,6 +187,17 @@ class Store:
         with self.connect() as db:
             ids = [r["id"] for r in db.execute("SELECT id FROM runs ORDER BY created DESC LIMIT 100")]
         return [self.get_run(run_id) for run_id in ids]
+
+    def operational_runs(self):
+        """Recovery must not depend on the UI's last-100 history window."""
+        with self.connect() as db:
+            ids = [r["id"] for r in db.execute("SELECT id FROM runs WHERE phase != 'fixture' ORDER BY created DESC")]
+        return [self.get_run(identifier) for identifier in ids]
+
+    def latest_preparation(self, target_id):
+        with self.connect() as db:
+            row = db.execute("SELECT id FROM runs WHERE target_id=? AND json_extract(config,'$.workerPhase')='prepare' ORDER BY created DESC LIMIT 1", (target_id,)).fetchone()
+        return self.get_run(row["id"]) if row else None
 
     def update_run(self, run_id, *, status=None, call_id=None, error=None, metadata=None):
         updates: dict[str, Any] = {"updated": time.time()}

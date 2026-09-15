@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
 import numpy as np
-from .targets import source_bytes, source_record, target_by_id, residue_key
+from .targets import source_bytes, source_record, resolve_target, residue_key, target_definition_hash
 
 PROTOCOL = {
     "version": "explicit-v1", "forcefields": ["amber14/protein.ff14SB.xml", "amber14/tip3p.xml"],
@@ -220,17 +220,39 @@ def reuse_run_topology(current: dict, existing_path: Path) -> dict:
     # Preserve byte-equivalent content including any legacy first-segment metadata.
     return previous
 
-def prepare_structure(target_id: str, destination: Path, seed: int = 42, platform_name: str = "CUDA") -> dict:
+def preparation_identity(manifest: dict) -> str:
+    """Keep existing built-in identities valid and bind custom definitions to new preparations."""
+    keys = ["targetId", "protocol", "seed", "sourceSha256", "software", "proteinSystemIndices", "initialPositionsSha256"]
+    if "targetDefinitionHash" in manifest:
+        keys.append("targetDefinitionHash")
+    return sha256(json_bytes({key: manifest[key] for key in keys}))
+
+def verify_preparation_target(manifest: dict, target: dict) -> None:
+    if manifest.get("targetId") != target["id"] or manifest.get("sourceSha256") != target["sourceSha256"]:
+        raise ValueError("Preparation target/source identity mismatch")
+    if target.get("builtin") is False:
+        definition = manifest.get("targetDefinition")
+        digest = target_definition_hash(target)
+        if definition != target or manifest.get("targetDefinitionHash") != digest:
+            raise ValueError("Preparation target definition identity mismatch")
+    if preparation_identity(manifest) != manifest.get("preparationHash"):
+        raise ValueError("Preparation identity hash mismatch")
+
+def prepare_structure(target_id: str, destination: Path, seed: int = 42, platform_name: str = "CUDA",
+                      target_definition: dict | None = None, source_pdb: str | None = None) -> dict:
     """Model all SEQRES gaps, verify the deposited construct, and solvate; does not equilibrate."""
     app, unit, Platform, Integrator, Barostat, Restraint, Serializer, version, PDBFixer = _imports()
-    target = target_by_id(target_id)
+    target = resolve_target(target_id, target_definition, source_pdb, require_source=True)
+    imported = target.get("builtin") is False
     random.seed(seed)  # PDBFixer/Modeller hydrogen placement and ion placement use Python random.
-    raw = source_bytes(target, destination / "sources")
+    raw = source_pdb.encode() if imported else source_bytes(target, destination / "sources")
     source = source_record(raw.decode(), target)
     fixer = PDBFixer(pdbfile=io.StringIO(raw.decode()))
     fixer.removeChains([c.index for c in fixer.topology.chains() if c.id != target["chain"]])
     fixer.findMissingResidues()  # Includes terminal residues; do not discard the 1M47 N terminus.
     missing_residues = [{"chainIndex": k[0], "insertionIndex": k[1], "residues": list(v)} for k, v in fixer.missingResidues.items()]
+    if imported and missing_residues:
+        raise ValueError("Imported targets with missing sequence residues require a reviewed model before simulation")
     fixer.findNonstandardResidues()
     nonstandard = [{"residue": residue_key(r.chain.id, r.id, r.insertionCode), "from": r.name, "to": name} for r, name in fixer.nonstandardResidues]
     if nonstandard:
@@ -243,17 +265,30 @@ def prepare_structure(target_id: str, destination: Path, seed: int = 42, platfor
     residues = list(fixer.topology.residues())
     if len(residues) != target["residueCount"] or [r.name for r in residues] != source["sequence"]:
         raise ValueError("Repair failed to reconstruct the complete deposited sequence")
-    # Vetted chains are numbered 1..N without insertions. Validate, never renumber silently.
-    if [(int(r.id), r.insertionCode.strip()) for r in residues] != [(i, "") for i in range(1, target["residueCount"] + 1)]:
-        raise ValueError("Unexpected repaired residue numbering")
+    if imported:
+        if [residue_key(r.chain.id, r.id, r.insertionCode) for r in residues] != source["residueOrder"]:
+            raise ValueError("Repair changed imported chain/residue/insertion-code identity")
+    else:
+        # Vetted chains are numbered 1..N without insertions. Never silently renumber.
+        if [(int(r.id), r.insertionCode.strip()) for r in residues] != [(i, "") for i in range(1, target["residueCount"] + 1)]:
+            raise ValueError("Unexpected repaired residue numbering")
     fixer.topology.createDisulfideBonds(fixer.positions)
-    ss = {tuple(sorted([int(a.residue.id), int(b.residue.id)])) for a, b in fixer.topology.bonds() if a.name == b.name == "SG"}
-    if ss != {tuple(pair) for pair in target["disulfides"]}:
+    ss = ({tuple(sorted([int(a.residue.id), int(b.residue.id)])) for a, b in fixer.topology.bonds() if a.name == b.name == "SG"}
+          if not imported else set())
+    ss_keys = sorted({tuple(sorted([residue_key(a.residue.chain.id, a.residue.id, a.residue.insertionCode),
+                                   residue_key(b.residue.chain.id, b.residue.id, b.residue.insertionCode)]))
+                      for a, b in fixer.topology.bonds() if a.name == b.name == "SG"})
+    if not imported and ss != {tuple(pair) for pair in target["disulfides"]}:
         raise ValueError(f"Disulfide topology differs from vetted source: {ss}")
+    if imported and target.get("disulfideResidueKeys") is not None and {tuple(sorted(pair)) for pair in target["disulfideResidueKeys"]} != set(ss_keys):
+        raise ValueError("Disulfide topology differs from the imported source annotations")
     ff = app.ForceField(*PROTOCOL["forcefields"])
     modeller = app.Modeller(fixer.topology, fixer.positions)
     variants = modeller.addHydrogens(ff, pH=PROTOCOL["pH"], platform=Platform.getPlatformByName(platform_name))
     protonation = [{"residue": residue_key(r.chain.id, r.id, r.insertionCode), "variant": variants[i]} for i, r in enumerate(modeller.topology.residues())]
+    # Solvation may reuse residue numbers for waters/ions. Atom indices before
+    # solvation identify the protein exactly, regardless of author numbering.
+    protein_indices = {a.index for a in modeller.topology.atoms() if a.element is not None and a.element.symbol != "H"}
     modeller.addSolvent(ff, model="tip3p", padding=1 * unit.nanometer, ionicStrength=.15 * unit.molar, positiveIon="Na+", negativeIon="Cl-", neutralize=True)
     system = ff.createSystem(modeller.topology, nonbondedMethod=app.PME, nonbondedCutoff=1 * unit.nanometer,
                              constraints=app.HBonds, rigidWater=True, removeCMMotion=True)
@@ -261,7 +296,7 @@ def prepare_structure(target_id: str, destination: Path, seed: int = 42, platfor
     restraint = Restraint("0.5*restraint_k*periodicdistance(x,y,z,x0,y0,z0)^2")
     restraint.addGlobalParameter("restraint_k", 1000.)
     for coordinate in ["x0", "y0", "z0"]: restraint.addPerParticleParameter(coordinate)
-    protein = [a for a in modeller.topology.atoms() if a.residue.chain.id == target["chain"] and int(a.residue.id) <= target["residueCount"] and a.residue.name in set(source["sequence"]) and a.element.symbol != "H"]
+    protein = [a for a in modeller.topology.atoms() if a.index in protein_indices]
     if not protein: raise ValueError("No protein heavy atoms after solvation")
     source_keys = set(source["atomKeys"])
     atoms = []
@@ -289,13 +324,16 @@ def prepare_structure(target_id: str, destination: Path, seed: int = 42, platfor
     for atom in atoms: atom["modeled"] = atom["residue"] in modeled_keys
     manifest = {"schemaVersion": 2, "targetId": target["id"], "pdbId": target["pdbId"], "title": target["title"],
                 "protocol": copy.deepcopy(PROTOCOL), "seed": seed, "software": _versions(),
-                "sourceSha256": sha256(raw), "sourceUrl": f"https://files.rcsb.org/download/{target['pdbId']}.pdb",
+                "sourceSha256": sha256(raw), "sourceUrl": target.get("sourceUrl") if imported else f"https://files.rcsb.org/download/{target['pdbId']}.pdb",
                 "mutations": target["mutations"], "disulfides": target["disulfides"], "sourceRecord": source,
+                "disulfideResidueKeys": [list(pair) for pair in ss_keys],
                 "missingResidues": missing_residues, "repairedAtoms": repaired, "modeledResidues": modeled_keys,
                 "protonation": protonation, "proteinSystemIndices": [a.index for a in protein], "totalAtoms": system.getNumParticles(),
                 "reviewStatus": "pending", "complete": False, "diagnostics": []}
     manifest["initialPositionsSha256"] = sha256(_npy_bytes(modeller.positions.value_in_unit(unit.nanometer)))
-    prep_hash = sha256(json_bytes({k: manifest[k] for k in ["targetId", "protocol", "seed", "sourceSha256", "software", "proteinSystemIndices", "initialPositionsSha256"]}))
+    if imported:
+        manifest.update(targetDefinition=target, targetDefinitionHash=target_definition_hash(target))
+    prep_hash = preparation_identity(manifest)
     manifest["preparationHash"] = prep_hash
     path = destination / "preparations" / target["id"] / prep_hash
     path.mkdir(parents=True, exist_ok=True)
@@ -305,8 +343,12 @@ def prepare_structure(target_id: str, destination: Path, seed: int = 42, platfor
                              "preparationHash": prep_hash, "sourceSha256": sha256(raw), "modeledResidues": modeled_keys,
                              "atomSelection": "protein heavy atoms", "secondarySource": "deposited HELIX/SHEET annotations"}}
     topology["metadata"]["topologyHash"] = sha256(json_bytes({k: topology[k] for k in ["atoms", "bonds", "caIndices"]}))
+    if imported:
+        topology["targetId"] = target["id"]
+        topology["metadata"].update(targetDefinitionHash=manifest["targetDefinitionHash"], targetDefinition=target)
     pdb = io.StringIO(); app.PDBFile.writeFile(modeller.topology, modeller.positions, pdb, keepIds=True)
     immutable_bytes(path / "system.xml", Serializer.serialize(system).encode())
+    immutable_bytes(path / "source.pdb", raw)
     immutable_bytes(path / "solvated.pdb", pdb.getvalue().encode())
     immutable_bytes(path / "topology.json", json_bytes(topology))
     immutable_bytes(path / "initial-positions.npy", _npy_bytes(modeller.positions.value_in_unit(unit.nanometer)))
@@ -512,8 +554,8 @@ def produce(preparation_path: Path, root: Path, job: dict, deadline: float, stop
             commit: Callable[[], None], notify: Callable[[dict], None], platform_name: str = 'CUDA') -> dict:
     app, unit, Platform, Integrator, Barostat, Restraint, Serializer, *_ = _imports()
     preparation = json.loads((preparation_path / 'preparation.json').read_text())
-    if preparation["targetId"] != target_by_id(job["targetId"])["id"]:
-        raise ValueError("Preparation target identity mismatch")
+    target = resolve_target(job["targetId"], job.get("targetDefinition"))
+    verify_preparation_target(preparation, target)
     approval = job.get('approvedPreparation', {})
     if not preparation.get('complete') or approval.get('hash') != preparation['preparationHash'] or approval.get('decision') != 'approved' or not approval.get('reviewedAt') or not approval.get('reviewer'):
         raise ValueError('Production requires completed preparation and a recorded diagnostic review for its exact hash')

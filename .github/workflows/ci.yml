@@ -1,4 +1,4 @@
-name: Validate prototype
+name: Validate Atelier
 on: [push, pull_request]
 permissions:
   contents: read
@@ -30,6 +30,6 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r requirements-local.lock.txt
       - run: python -m pip install 'openmm==8.6.0' 'scipy==1.18.1' 'pdbfixer @ https://github.com/openmm/pdbfixer/archive/refs/tags/v1.12.tar.gz#sha256=a5c0b05dfaf2cdcad3b8ffc9ee1e6a955628aade0dda653da04d4a12ba4fe3ec'
-      - run: python -m pytest tests/test_science.py -q
+      - run: python -m pytest tests/test_science.py tests/test_custom_preparation.py -q
 # GPU campaigns are deliberately launched from the authenticated local CLI.
 # CI never receives Modal credentials or starts paid cloud jobs.
