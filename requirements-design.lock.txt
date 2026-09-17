@@ -1,0 +1,9 @@
+# CPU Linux design worker; Python 3.12 (Vina wheels do not cover 3.13).
+vina==1.2.7
+meeko==0.8.0
+rdkit==2026.3.6
+numpy==2.0.2
+scipy==1.16.3
+gemmi==0.7.5
+tqdm==4.67.1
+pillow==12.3.0

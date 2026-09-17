@@ -21,6 +21,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .bridge import ModalBridge, import_fixture
 from .contracts import ExportRequest, RunRequest, ProteinImportRequest, TargetImportRequest, PreparationRequest
+from .contracts import DesignRequest, DesignExportRequest
+from .design_service import DesignService, DesignDispatchError, DesignUnavailable
 from .target_registry import TargetRegistry
 from .export import create_export
 from .store import BudgetExceeded, Store, TERMINAL
@@ -30,7 +32,7 @@ DEFAULT_ORIGINS = ("http://127.0.0.1:5173", "http://localhost:5173", "http://127
 
 
 def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | None = None,
-               bridge: Any = None, targets: list[dict] | None = None, origins=None):
+               bridge: Any = None, targets: list[dict] | None = None, origins=None, design_transport=None):
     data_root = Path(data_dir or os.environ.get("ANGSTROM_DATA_DIR", Path(__file__).resolve().parents[1]/".atelier"))
     fixture = Path(fixture_path or Path(__file__).resolve().parents[1]/"public/data/1UBQ.json")
     allowed_origins = tuple(origins or DEFAULT_ORIGINS)
@@ -42,7 +44,7 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
         while True:
             try:
                 for run in app.state.store.operational_runs():
-                    if run["phase"] == "fixture":
+                    if run["phase"] == "fixture" or run["config"].get("workerPhase") == "design":
                         continue
                     deadline = datetime.fromisoformat(run["config"]["deadlineUtc"].replace("Z", "+00:00")).timestamp()
                     try:
@@ -64,10 +66,29 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
                 logger.exception("Coordinator iteration failed")
             await asyncio.sleep(2)
 
+    async def coordinate_designs():
+        while True:
+            try:
+                for run in app.state.store.operational_runs():
+                    if run["config"].get("workerPhase") != "design": continue
+                    if run["metadata"].get("designResultPath"): continue
+                    try:
+                        await asyncio.to_thread(app.state.designs.reconcile, run)
+                    except asyncio.CancelledError:
+                        raise
+                    except Exception as exc:
+                        logger.warning("Design %s synchronization unavailable: %s", run["runId"], type(exc).__name__)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                logger.exception("Design coordinator iteration failed")
+            await asyncio.sleep(3)
+
     @asynccontextmanager
     async def lifespan(application):
         application.state.store = Store(data_root)
         application.state.bridge = bridge or ModalBridge(application.state.store)
+        application.state.designs = DesignService(application.state.store, application.state.bridge, transport=design_transport)
         application.state.registry = TargetRegistry(application.state.store)
         if targets is None:
             from .targets import get_targets
@@ -75,14 +96,18 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
         else:
             application.state.targets = targets
         worker = asyncio.create_task(coordinate())
+        design_worker = asyncio.create_task(coordinate_designs())
         try:
             yield
         finally:
             worker.cancel()
+            design_worker.cancel()
             for task in stop_tasks:
                 task.cancel()
             with suppress(asyncio.CancelledError):
                 await worker
+            with suppress(asyncio.CancelledError):
+                await design_worker
             if stop_tasks:
                 await asyncio.gather(*stop_tasks, return_exceptions=True)
 
@@ -228,7 +253,10 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
             estimate = app.state.bridge.estimate(request.wallSeconds)
             config["reservationUsd"] = estimate
             try:
-                run = store().reserve_continuation(previous["runId"], config, estimate) if resume else store().create_run(config, estimate)
+                with store().run_lock("compute-admission"):
+                    if app.state.designs.has_active_gpu():
+                        raise HTTPException(409, "Finish or stop protein-binder design before starting an MD preparation.")
+                    run = store().reserve_continuation(previous["runId"], config, estimate) if resume else store().create_run(config, estimate)
             except BudgetExceeded as exc:
                 raise HTTPException(409, str(exc)) from None
         try:
@@ -243,9 +271,59 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
     async def budget():
         return store().budget()
 
+    async def design_call(method, *args, **kwargs):
+        try:
+            return await asyncio.to_thread(method, *args, **kwargs)
+        except KeyError:
+            raise HTTPException(404, "Design, source frame, or selected candidate was not found") from None
+        except BudgetExceeded as exc:
+            raise HTTPException(409, str(exc)) from None
+        except DesignDispatchError as exc:
+            raise HTTPException(502, f"{exc} Job {exc.run_id} is saved in design history.") from None
+        except DesignUnavailable as exc:
+            raise HTTPException(409, str(exc)) from None
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+        except (OSError, TimeoutError) as exc:
+            raise HTTPException(502, f"Design service unavailable ({type(exc).__name__}); its original deadline and reservation remain in force") from None
+
+    @app.get("/api/designs")
+    async def list_designs():
+        jobs = await design_call(app.state.designs.list)
+        return [{k: v for k, v in job.items() if k not in {"topology", "result"}} for job in jobs]
+
+    @app.get("/api/designs/health")
+    async def design_health():
+        return await design_call(app.state.designs.health)
+
+    @app.post("/api/designs/estimate")
+    async def estimate_design(request: DesignRequest):
+        return await design_call(app.state.designs.estimate, request.model_dump(exclude_unset=True))
+
+    @app.post("/api/designs", status_code=201)
+    async def create_design(request: DesignRequest):
+        return await design_call(app.state.designs.create, request.model_dump(exclude_unset=True))
+
+    @app.get("/api/designs/{design_id}")
+    async def get_design(design_id: str):
+        return await design_call(app.state.designs.get, design_id)
+
+    @app.get("/api/designs/{design_id}/source")
+    async def design_source(design_id: str):
+        return await design_call(app.state.designs.source_trajectory, design_id)
+
+    @app.post("/api/designs/{design_id}/cancel")
+    async def cancel_design(design_id: str, force: bool = False):
+        return await design_call(app.state.designs.cancel, design_id, force)
+
+    @app.post("/api/designs/{design_id}/exports", status_code=201)
+    async def export_design(design_id: str, request: DesignExportRequest):
+        result = await design_call(app.state.designs.export, design_id, request.candidateId)
+        return {k: v for k, v in result.items() if k != "path"}
+
     @app.get("/api/runs")
     async def list_runs():
-        return [{k: v for k, v in run.items() if k != "topology"} for run in store().list_runs()]
+        return [{k: v for k, v in run.items() if k != "topology"} for run in store().list_runs() if run["config"].get("workerPhase") != "design"]
 
     @app.post("/api/runs", status_code=201)
     async def launch_run(request: RunRequest):
@@ -266,7 +344,10 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
         estimate = app.state.bridge.estimate(request.wallSeconds)
         config["reservationUsd"] = estimate
         try:
-            run = store().create_run(config, estimate)
+            with store().run_lock("compute-admission"):
+                if app.state.designs.has_active_gpu():
+                    raise HTTPException(409, "Finish or stop protein-binder design before starting live MD.")
+                run = store().create_run(config, estimate)
         except BudgetExceeded as exc:
             raise HTTPException(409, str(exc)) from None
         try:
@@ -310,6 +391,8 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
     @app.post("/api/runs/{run_id}/cancel")
     async def cancel_run(run_id: str, force: bool = False):
         run = run_or_404(run_id)
+        if run["config"].get("workerPhase") == "design":
+            return await design_call(app.state.designs.cancel, run_id, force)
         if run["status"] in TERMINAL and run["status"] != "needs_attention":
             return {"runId": run_id, "status": run["status"]}
         try:

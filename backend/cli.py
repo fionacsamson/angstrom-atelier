@@ -813,6 +813,7 @@ def parser():
     budget.add_argument("--confirm-workspace-cap", type=float)
     budget.add_argument("--hourly-rate", type=float)
     commands.add_parser("deploy")
+    commands.add_parser("deploy-design")
     for name, positional in [("prepare", "target"), ("continue-preparation", "preparation"), ("run", "target"), ("continue-run", "run_id")]:
         sub = commands.add_parser(name)
         sub.add_argument(positional)
@@ -862,13 +863,14 @@ def main(argv=None):
             elif args.hourly_rate is not None:
                 raise ValueError("Updating the rate also requires --confirm-workspace-cap with the actual positive cap, at most 50")
             print(json.dumps(store.budget(), indent=2))
-        elif args.command == "deploy":
+        elif args.command in {"deploy", "deploy-design"}:
             status = bridge.health()
             if not status["modalConfigured"] or not status["budgetConfirmed"]:
                 raise ValueError("Authenticate Modal and record the actual workspace cap, at most $50, before deployment")
-            subprocess.run([sys.executable, "-m", "modal", "deploy", "-m", "backend.modal_app"],
+            design = args.command == "deploy-design"
+            subprocess.run([sys.executable, "-m", "modal", "deploy", "-m", "backend.design_modal" if design else "backend.modal_app"],
                            cwd=Path(__file__).resolve().parents[1], check=True)
-            update_config(store.root, {"modalDeployed": True, "deployedAt": now_iso()})
+            update_config(store.root, {"designDeployed": True, "designDeployedAt": now_iso()} if design else {"modalDeployed": True, "deployedAt": now_iso()})
         elif args.command == "prepare":
             submit_preparation(store, bridge, args.target, args.seed, args.wall_seconds, wait=not args.no_wait)
         elif args.command == "continue-preparation":

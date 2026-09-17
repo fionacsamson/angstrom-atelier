@@ -1,0 +1,125 @@
+{
+  "runId": "e1b0dd1c-6fb9-4735-84ef-f40c1c25105e",
+  "status": "completed",
+  "targetId": "3DMV",
+  "frameSeq": 380,
+  "pocketId": 2,
+  "candidateCount": 12,
+  "generatedCandidateCount": 6,
+  "failedCandidateCount": 0,
+  "posesChecked": 31,
+  "maximumSdfCoordinateRoundingErrorAngstrom": 4.730224603122224e-07,
+  "sourceSha256": "65d668af0392f4c801b427dd59a2cdc1f1a38153e91798763fc4e66994b0e132",
+  "coordinateSha256": "2cfaf91903c42f7df494afab2407b75ec8d927a0331726e64706b6a8eeec4c20",
+  "sourceFloat32MatchesOriginalExport": true,
+  "receptorValidation": {
+    "heavyAtomCount": 1306,
+    "maxCoordinateRoundingErrorAngstrom": 0.0005000000000006111,
+    "rigidReceptor": true,
+    "receptorMinimized": false
+  },
+  "candidateRankingConsistent": true,
+  "chemicalIdentitiesAndBondsMatchSdf": true,
+  "poseScoresMatchSdf": true,
+  "pocketFitRecomputed": true,
+  "selectedCandidateExports": [
+    {
+      "path": "Verified local selected-candidate ZIP; not distributed",
+      "candidateCount": 1,
+      "sourcePackageExact": true,
+      "sdfBytesExact": true
+    }
+  ],
+  "candidates": [
+    {
+      "id": "candidate-004",
+      "smiles": "Cc1ccccc1",
+      "generation": "seed-fragment",
+      "score": -5.525,
+      "poseCount": 3
+    },
+    {
+      "id": "candidate-008",
+      "smiles": "CCOc1ccccc1",
+      "generation": "brics-enumeration",
+      "score": -5.305,
+      "poseCount": 3
+    },
+    {
+      "id": "candidate-005",
+      "smiles": "Nc1ccccc1",
+      "generation": "seed-fragment",
+      "score": -4.928,
+      "poseCount": 3
+    },
+    {
+      "id": "candidate-003",
+      "smiles": "Oc1ccccc1",
+      "generation": "seed-fragment",
+      "score": -4.925,
+      "poseCount": 3
+    },
+    {
+      "id": "candidate-009",
+      "smiles": "CNc1ccccc1",
+      "generation": "brics-enumeration",
+      "score": -4.897,
+      "poseCount": 3
+    },
+    {
+      "id": "candidate-007",
+      "smiles": "COc1ccccc1",
+      "generation": "brics-enumeration",
+      "score": -4.892,
+      "poseCount": 2
+    },
+    {
+      "id": "candidate-001",
+      "smiles": "c1ccccc1",
+      "generation": "seed-fragment",
+      "score": -4.73,
+      "poseCount": 2
+    },
+    {
+      "id": "candidate-010",
+      "smiles": "CN(C)c1ccccc1",
+      "generation": "brics-enumeration",
+      "score": -4.183,
+      "poseCount": 3
+    },
+    {
+      "id": "candidate-012",
+      "smiles": "c1ccc(-c2ccccc2)cc1",
+      "generation": "brics-enumeration",
+      "score": -4.097,
+      "poseCount": 2
+    },
+    {
+      "id": "candidate-002",
+      "smiles": "c1ccncc1",
+      "generation": "seed-fragment",
+      "score": -4.014,
+      "poseCount": 2
+    },
+    {
+      "id": "candidate-006",
+      "smiles": "c1cncnc1",
+      "generation": "seed-fragment",
+      "score": -3.477,
+      "poseCount": 3
+    },
+    {
+      "id": "candidate-011",
+      "smiles": "c1ccc(-c2ccncc2)cc1",
+      "generation": "brics-enumeration",
+      "score": -3.377,
+      "poseCount": 2
+    }
+  ],
+  "scientificInterpretation": [
+    "Ranks reflect the best retained Vina docking pose per candidate, not binding affinity.",
+    "Pocket fit is a permissive geometric screen: >=25% ligand atom centers in padded alpha spheres and >=1.5 \u00c5 nearest heavy-atom separation.",
+    "Docking templates assign protonation independently from MD hydrogens; only measured heavy atoms are retained. Histidine uses HIE and neutral ligand forms have no pH microstate enumeration.",
+    "Novelty is limited to deterministic BRICS recombinations from the versioned small fragment library; synthesis and biological binding remain unvalidated."
+  ]
+}

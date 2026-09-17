@@ -43,6 +43,28 @@ class ExportRequest(BaseModel):
     modality: Literal["small-molecule", "fragment", "protein-binder"] = "fragment"
 
 
+class DesignOptions(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    seed: int = Field(default=42, ge=1, le=2_000_000_000)
+    candidateCount: int = Field(default=12, ge=1, le=24)
+    wallSeconds: int = Field(default=600, ge=30, le=1800)
+    binderLength: int = Field(default=60, ge=40, le=100)
+    surfaceAcknowledged: bool = False
+
+
+class DesignRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sourceRunId: str = Field(min_length=1, max_length=160)
+    frameSeq: int = Field(ge=0)
+    pocketId: int = Field(ge=0)
+    workflow: Literal["small-molecule", "protein-binder"] = "small-molecule"
+    options: DesignOptions = Field(default_factory=DesignOptions)
+
+
+class DesignExportRequest(BaseModel):
+    candidateId: str | None = Field(default=None, max_length=160)
+
+
 class Atom(BaseModel):
     model_config = ConfigDict(extra="allow")
     name: str

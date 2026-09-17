@@ -6,8 +6,9 @@ import MolecularSurfaceWorker from '../workers/molecular-surface.worker?worker';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SURFACE_MAX_TRIANGLES, surfaceMatches, type SurfaceResult, type SurfaceStamp } from '@/lib/surface-field';
 import { canInterpolate, latestAnalysisFrame, type Frame, type Trajectory } from '@/lib/molecular';
+import { overlayMatches, type CandidateOverlay } from '@/lib/design';
 
-type Props = { data: Trajectory; position: number; measurementFrame?: Frame; selected: number | null; onSelect: (id: number) => void; showPockets: boolean; representation: string; surfaceMode: string; cutDepth: number; playing: boolean; rotate: boolean; reset: number; focus: number; onFps?: (fps: number) => void };
+type Props = { data: Trajectory; position: number; measurementFrame?: Frame; selected: number | null; onSelect: (id: number) => void; showPockets: boolean; representation: string; surfaceMode: string; cutDepth: number; playing: boolean; rotate: boolean; reset: number; focus: number; onFps?: (fps: number) => void; overlay?: CandidateOverlay | null };
 
 export default function ProteinViewer(props: Props) {
   const host = useRef<HTMLDivElement>(null), labels = useRef<HTMLDivElement>(null), latest = useRef(props);
@@ -37,6 +38,9 @@ export default function ProteinViewer(props: Props) {
     const rim = new THREE.DirectionalLight(0x93b8eb, 3); rim.position.set(-30, -5, 5); scene.add(rim);
     const fill = new THREE.DirectionalLight(0x91abc2, 1.4); fill.position.set(8, -25, -20); scene.add(fill);
     const molecule = new THREE.Group(); scene.add(molecule);
+    const designGroup = new THREE.Group(); scene.add(designGroup);
+    let designKey = '';
+    const clearDesign = () => { for (const child of [...designGroup.children]) { designGroup.remove(child); if (child instanceof THREE.Mesh || child instanceof THREE.LineSegments) { child.geometry.dispose(); const materials = Array.isArray(child.material) ? child.material : [child.material]; materials.forEach(m => m.dispose()); if (child instanceof THREE.InstancedMesh) child.dispose(); } } };
     const dummy = new THREE.Object3D();
     const atomGeo = new THREE.SphereGeometry(1, 12, 8), atomMat = new THREE.MeshPhongMaterial({ shininess: 70 });
     const heavy = data.atoms.flatMap((a, i) => a.element !== 'H' ? [i] : []);
@@ -142,6 +146,20 @@ export default function ProteinViewer(props: Props) {
       const candidate = p.data.frames[Math.min(frameIndex + 1, p.data.frames.length - 1)];
       const next = canInterpolate(f, candidate) ? candidate : f;
       const fraction = next !== f ? p.position - frameIndex : 0;
+      designGroup.visible = overlayMatches(p.overlay, p.data, f, p.position % 1);
+      renderer.domElement.dataset.designCandidate = designGroup.visible ? p.overlay!.key : '';
+      if (designGroup.visible && p.overlay && designKey !== p.overlay.key) {
+        clearDesign(); designKey = p.overlay.key;
+        const pose = p.overlay.pose, heavyAtoms = pose.atoms.flatMap((a, i) => a.element !== 'H' ? [i] : []);
+        const geometry = new THREE.SphereGeometry(1, 12, 8), material = new THREE.MeshPhongMaterial({ shininess: 90 });
+        const mesh = new THREE.InstancedMesh(geometry, material, heavyAtoms.length); mesh.frustumCulled = false;
+        heavyAtoms.forEach((index, i) => { const xyz = pose.xyz[index]; dummy.position.set(xyz[0], xyz[1], xyz[2]); dummy.scale.setScalar(p.overlay!.workflow === 'small-molecule' ? .4 : .3); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); mesh.setColorAt(i, new THREE.Color(({ C: 0x56d7bb, O: 0xf48b8b, N: 0x86a9ff, S: 0xf8d786 } as Record<string, number>)[pose.atoms[index].element] || 0x56d7bb)); });
+        designGroup.add(mesh);
+        const vertices: number[] = [];
+        for (const [a, b] of pose.bonds) { if (!pose.xyz[a] || !pose.xyz[b] || pose.atoms[a].element === 'H' || pose.atoms[b].element === 'H') continue; vertices.push(...pose.xyz[a], ...pose.xyz[b]); }
+        const bondGeometry = new THREE.BufferGeometry(); bondGeometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        designGroup.add(new THREE.LineSegments(bondGeometry, new THREE.LineBasicMaterial({ color: 0x75e0c7 })));
+      }
       const geomKey = `${f.segmentId}:${f.seq}:${fraction.toFixed(5)}:${p.representation}:${p.selected}:${p.showPockets}:${measurement?.seq}`;
       if (geomKey !== lastGeometry) {
         lastGeometry = geomKey; molecularUpdates++;
@@ -222,15 +240,24 @@ export default function ProteinViewer(props: Props) {
       pocketGroup.visible = p.showPockets && !!measurement;
       // Opaque alpha spheres depth-test as a union in surface mode, eliminating
       // the stacked transparent-shell effect while retaining measured radii.
+      const opaquePockets = wantsSurface && !designGroup.visible;
       for (const material of [pocketMat, chosenMat]) {
-        if (material.transparent === wantsSurface) { material.transparent = !wantsSurface; material.needsUpdate = true; }
-        material.depthWrite = wantsSurface;
+        if (material.transparent === opaquePockets) { material.transparent = !opaquePockets; material.needsUpdate = true; }
+        material.depthWrite = opaquePockets;
       }
-      pocketMat.opacity = wantsSurface ? 1 : .025; chosenMat.opacity = wantsSurface ? 1 : .035;
+      pocketMat.opacity = opaquePockets ? 1 : .025; chosenMat.opacity = opaquePockets ? 1 : .035;
       chosenMat.color.setHex(wantsSurface ? 0x3692de : 0xafd8e2);
       chosenMat.emissiveIntensity = wantsSurface ? .25 : .6; pocketMat.emissiveIntensity = wantsSurface ? .25 : .55;
       if (p.reset !== lastReset) { lastReset = p.reset; controls.target.copy(center); camera.position.copy(defaultPosition); }
       if (p.focus !== lastFocus) { lastFocus = p.focus; const pk = measurement?.pockets.find(x => x.id === p.selected); if (pk) { projected.copy(camera.position).sub(controls.target).normalize(); controls.target.set(pk.center[0], pk.center[1], pk.center[2]); camera.position.copy(controls.target).addScaledVector(projected, 28); } }
+      // A protein trial can miss its intended site; show its actual location in
+      // context instead of leaving an off-site candidate outside a cavity zoom.
+      if (designGroup.visible && p.overlay?.workflow === 'protein-binder' && renderer.domElement.dataset.designFramed !== p.overlay.key) {
+        renderer.domElement.dataset.designFramed = p.overlay.key;
+        const bounds = new THREE.Box3().setFromPoints([...data.caIndices.map(i => coords[i]), ...p.overlay.pose.xyz.map(v => new THREE.Vector3(...v as [number, number, number]))]);
+        bounds.getCenter(controls.target); projected.copy(camera.position).sub(controls.target).normalize();
+        camera.position.copy(controls.target).addScaledVector(projected, Math.max(35, bounds.getSize(new THREE.Vector3()).length() * 1.6));
+      }
       controls.autoRotate = p.rotate; controls.update(); renderer.render(scene, camera);
       labels.current?.querySelectorAll<HTMLButtonElement>('button').forEach(button => { const pk = measurement?.pockets.find(x => String(x.id) === button.dataset.id); if (!pk) { button.style.visibility = 'hidden'; return; } projected.set(pk.center[0], pk.center[1], pk.center[2]).project(camera); button.style.left = `${(projected.x * .5 + .5) * el.clientWidth}px`; button.style.top = `${(-projected.y * .5 + .5) * el.clientHeight}px`; button.style.visibility = projected.z > 1 || Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1 ? 'hidden' : 'visible'; });
       fpsFrames++;
@@ -247,7 +274,7 @@ export default function ProteinViewer(props: Props) {
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); surfaceWorker?.terminate(); surfaceGeometry.dispose(); surfaceMaterial.dispose(); observer.disconnect(); controls.dispose(); clearPockets(); for (const r of ribbons) r.mesh.geometry.dispose(); ribbonMat.dispose(); atoms.dispose(); atomGeo.dispose(); atomMat.dispose(); lineGeo.dispose(); lineMat.dispose(); pocketGeo.dispose(); pocketMat.dispose(); chosenMat.dispose(); glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { cancelAnimationFrame(raf); clearDesign(); surfaceWorker?.terminate(); surfaceGeometry.dispose(); surfaceMaterial.dispose(); observer.disconnect(); controls.dispose(); clearPockets(); for (const r of ribbons) r.mesh.geometry.dispose(); ribbonMat.dispose(); atoms.dispose(); atomGeo.dispose(); atomMat.dispose(); lineGeo.dispose(); lineMat.dispose(); pocketGeo.dispose(); pocketMat.dispose(); chosenMat.dispose(); glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   }, [props.data.metadata.topologyHash, props.data.runId, props.data.pdbId]);
   const frame = props.data.frames[Math.max(0, Math.min(props.data.frames.length - 1, Math.floor(props.position)))];
   const measurement = latestAnalysisFrame(props.measurementFrame ? [props.measurementFrame] : [], frame);

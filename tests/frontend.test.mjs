@@ -135,3 +135,17 @@ test('late stream topology replaces the queued placeholder and retains only comp
  assert.equal(installStreamTopology(installed,{...topology,metadata:{topologyHash:'changed'}}).frames.length,0);
  assert.equal(installStreamTopology({...placeholder,frames:[{...frame(0),xyz:[]}]},topology).frames.length,0);
 });
+
+const designCode = ts.transpile(readFileSync(new URL('../lib/design.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
+const { overlayMatches } = await import(`data:text/javascript;base64,${Buffer.from(designCode).toString('base64')}`);
+test('predicted binder overlays require exact source frame, segment and topology', () => {
+ const data = {runId:'run',metadata:{topologyHash:'topology'}};
+ const overlay = {source:{runId:'run',segmentId:'one',frameSeq:20},topologyHash:'topology'};
+ assert.equal(overlayMatches(overlay,data,frame(20),0),true);
+ assert.equal(overlayMatches(overlay,data,frame(20),.01),false);
+ assert.equal(overlayMatches(overlay,data,frame(21),0),false);
+ assert.equal(overlayMatches(overlay,data,frame(20,'two'),0),false);
+ assert.equal(overlayMatches(overlay,{...data,runId:'other'},frame(20),0),false);
+ assert.equal(overlayMatches(overlay,{...data,metadata:{topologyHash:'other'}},frame(20),0),false);
+ assert.equal(overlayMatches(null,data,frame(20),0),false);
+});

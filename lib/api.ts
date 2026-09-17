@@ -23,7 +23,10 @@ export function trajectory(runId: string, after = -1) { return api<Trajectory>(`
 export function eventUrl(runId: string, after: number) { return `${API_BASE.replace(/^http/, 'ws')}/api/runs/${encodeURIComponent(runId)}/events?after=${after}`; }
 export function eventProtocols() { return ['atelier', token]; }
 export async function exportFrame(runId: string, frameSeq: number, pocketId?: number, modality = 'small-molecule') {
-  const result = await api<{ url: string; filename: string }>(`/api/runs/${encodeURIComponent(runId)}/exports`, { method: 'POST', body: JSON.stringify({ frameSeq, pocketId, modality }) });
+  return downloadArtifact(`/api/runs/${encodeURIComponent(runId)}/exports`, { frameSeq, pocketId, modality });
+}
+export async function downloadArtifact(path: string, body: unknown) {
+  const result = await api<{ url: string; filename: string }>(path, { method: 'POST', body: JSON.stringify(body) });
   const response = await fetch(`${API_BASE}${result.url}`, { headers: { 'X-Atelier-Token': token } });
   if (!response.ok) throw new Error('Could not download the saved design package.');
   const url = URL.createObjectURL(await response.blob());

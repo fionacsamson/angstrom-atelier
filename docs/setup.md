@@ -83,7 +83,7 @@ For an uncertain launch or a disconnected CLI, use `recover RUN_ID`. Inspect the
 
 An export ZIP contains `protein.pdb`, `coordinates.f32`, `frame.json`, `topology.json`, `pocket.json`, `residue-mapping.csv`, `provenance.json`, and `design-brief.md`. The PDB uses its standard three-decimal formatting; the Float32 file preserves the stored coordinates byte-for-byte. Residue identities include chain and insertion code. Pocket geometry belongs to the selected analyzed frame, with detector settings and repaired-region flags.
 
-The default brief requests small-molecule/fragment exploration. Protein-binder intent is available for accessible surface sites. The package contains no generated compounds, docked poses, binder predictions, or affinity claims.
+The default brief requests small-molecule/fragment exploration. Protein-binder intent is available for accessible surface sites. This site-only package contains no generated candidates. The separate **Binder design** workflow produces candidate packages with docked poses or predicted protein structures while preserving the original source ZIP. [Set up both design workers and read their limits](binder-design.md).
 
 ## Full bounded campaign and final report
 

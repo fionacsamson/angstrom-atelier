@@ -1,0 +1,68 @@
+[
+  {
+    "runId": "e1b0dd1c-6fb9-4735-84ef-f40c1c25105e",
+    "workflow": "small-molecule",
+    "source": {
+      "runId": "db44c4c1-22c1-4c1a-b8c5-905953fc0dad",
+      "targetId": "3DMV",
+      "segmentId": "1110322d-3a1d-4b46-ac1d-611d579d5b00",
+      "frameSeq": 380,
+      "frameId": "db44c4c1-22c1-4c1a-b8c5-905953fc0dad:1110322d-3a1d-4b46-ac1d-611d579d5b00:380",
+      "timePs": 190.0,
+      "pocketId": 2,
+      "coordinateUnit": "angstrom",
+      "coordinateSha256": "2cfaf91903c42f7df494afab2407b75ec8d927a0331726e64706b6a8eeec4c20",
+      "topologyHash": "5495c7fa29b2467314463c410bf1033561ffecf1ac73b23f20bba66c6f8424ca",
+      "topologySha256": "0dcbf1684c2c324230a59b9aa2134894ba87d46fd9bf00594fc6918c03a2f10f",
+      "pocketSha256": "5b210ee9acb09463f9866a82e0c3d919a864983ace6e6fa7099376fff966d49e",
+      "provenanceSha256": "e7d5a88e4d5346006b035d337a0746de60f607ab3104819e39d76c21815e7198"
+    },
+    "options": {
+      "seed": 42,
+      "candidateCount": 12,
+      "wallSeconds": 600
+    },
+    "computeSeconds": 15.193,
+    "reservationUsd": 0.045834,
+    "files": {
+      "sdfPath": "t4-toluene-candidate-004.sdf"
+    },
+    "outcome": "Geometrically screened docking pose; no experimental affinity"
+  },
+  {
+    "runId": "512b809a-b085-4eba-8f1c-0467bf51a33a",
+    "workflow": "protein-binder",
+    "source": {
+      "runId": "9918825c-b711-4022-b91c-490f73faf5f3",
+      "targetId": "1M47",
+      "segmentId": "7ce794fc-069c-43c2-84db-42db93986fb5",
+      "frameSeq": 380,
+      "frameId": "9918825c-b711-4022-b91c-490f73faf5f3:7ce794fc-069c-43c2-84db-42db93986fb5:380",
+      "timePs": 190.0,
+      "pocketId": 42,
+      "coordinateUnit": "angstrom",
+      "coordinateSha256": "8112b7d2e5eaee500f356f7c7a145c9ed302fb744f2d2c9effdf9d187e20d885",
+      "topologyHash": "2a43c7df548de4cf076382ccb2769b801b706e89d5e8c061ddc1776d69d897fc",
+      "topologySha256": "82139dcef902c427134bc3a802bedb892beb3d9f1d475068217f6b7846857b98",
+      "pocketSha256": "61f425feb4dd84b235437631d954f2100876027e97746c9a0fde747444ebdb30",
+      "provenanceSha256": "97a656332be38a45d6008cb48107042c0afec9ccb41a61348dfb4c11f409ff07"
+    },
+    "options": {
+      "seed": 42,
+      "candidateCount": 1,
+      "wallSeconds": 1800,
+      "binderLength": 60,
+      "surfaceAcknowledged": true
+    },
+    "computeSeconds": 260.819,
+    "reservationUsd": 1.55,
+    "files": {
+      "pdbPath": "il2-trial-binder.pdb",
+      "cifPath": "il2-trial-binder.cif",
+      "complexPath": "il2-trial-predicted-complex.cif",
+      "fastaPath": "il2-trial-sequence.fasta",
+      "metricsPath": "il2-trial-metrics.json"
+    },
+    "outcome": "Failed computational filters; missed selected site; not a validated binder"
+  }
+]

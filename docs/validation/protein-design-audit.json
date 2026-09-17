@@ -1,0 +1,200 @@
+{
+  "auditedAt": "2026-09-17T02:40:00.515204+00:00",
+  "designRunId": "512b809a-b085-4eba-8f1c-0467bf51a33a",
+  "export": "Verified local selected-candidate ZIP; not distributed",
+  "checks": {
+    "export_source_json_matches_reserved_sha": {
+      "passed": true
+    },
+    "nested_source_package_sha": {
+      "passed": true
+    },
+    "original_float32_sha": {
+      "passed": true
+    },
+    "source_json_coordinates_match_float32_exactly": {
+      "passed": true
+    },
+    "source_float32_matches_original_stored_md_frame": {
+      "passed": true
+    },
+    "source_frame_identity": {
+      "passed": true
+    },
+    "source_topology_matches_original_store": {
+      "passed": true
+    },
+    "source_topology_sha": {
+      "passed": true
+    },
+    "source_pocket_matches_measured_frame_exactly": {
+      "passed": true
+    },
+    "source_pocket_sha": {
+      "passed": true
+    },
+    "source_provenance_preserved_exactly": {
+      "passed": true
+    },
+    "source_provenance_sha": {
+      "passed": true
+    },
+    "source_protein_pdb_preserved": {
+      "passed": true
+    },
+    "artifact_sha256:source-coordinates.f32": {
+      "passed": true
+    },
+    "worker_coordinates_match_original_float32": {
+      "passed": true
+    },
+    "artifact_sha256:source.json": {
+      "passed": true
+    },
+    "worker_source_matches_reserved_json": {
+      "passed": true
+    },
+    "artifact_sha256:source-provenance.json": {
+      "passed": true
+    },
+    "worker_provenance_matches_source": {
+      "passed": true
+    },
+    "artifact_sha256:candidates/protein-1/binder.cif": {
+      "passed": true
+    },
+    "export_cached_bytes:results/candidates/protein-1/binder.cif": {
+      "passed": true
+    },
+    "artifact_sha256:candidates/protein-1/binder.pdb": {
+      "passed": true
+    },
+    "export_cached_bytes:results/candidates/protein-1/binder.pdb": {
+      "passed": true
+    },
+    "artifact_sha256:candidates/protein-1/metrics.json": {
+      "passed": true
+    },
+    "export_cached_bytes:results/candidates/protein-1/metrics.json": {
+      "passed": true
+    },
+    "artifact_sha256:candidates/protein-1/predicted-complex.cif": {
+      "passed": true
+    },
+    "export_cached_bytes:results/candidates/protein-1/predicted-complex.cif": {
+      "passed": true
+    },
+    "artifact_sha256:candidates/protein-1/sequence.fasta": {
+      "passed": true
+    },
+    "export_cached_bytes:results/candidates/protein-1/sequence.fasta": {
+      "passed": true
+    },
+    "declared_candidate_paths_resolve_inside_export": {
+      "passed": true
+    },
+    "artifact_sha256:residue-map.json": {
+      "passed": true
+    },
+    "complex_contains_correct_target_and_binder_chains": {
+      "passed": true
+    },
+    "complex_target_sequence_unchanged": {
+      "passed": true
+    },
+    "binder_sequence_json_fasta_cif_equal": {
+      "passed": true
+    },
+    "binder_files_contain_only_binder_chain": {
+      "passed": true
+    },
+    "binder_atom_order_and_identity_consistent": {
+      "passed": true
+    },
+    "binder_coordinates_json_cif_complex_consistent": {
+      "passed": true,
+      "details": 4.999259317628457e-08
+    },
+    "binder_coordinates_pdb_consistent_with_rounding": {
+      "passed": true,
+      "details": 0.0004996498328040389
+    },
+    "receptor_rmsd_independently_reproduced": {
+      "passed": true,
+      "details": 2.0056288224453347
+    },
+    "source_site_distance_independently_reproduced": {
+      "passed": true,
+      "details": 16.276357975699323
+    },
+    "source_receptor_clashes_independently_reproduced": {
+      "passed": true,
+      "details": 6
+    },
+    "artifact_sha256:pipeline/final_ranked_designs/final_designs_metrics_1.csv": {
+      "passed": true
+    },
+    "single_actual_candidate": {
+      "passed": true
+    },
+    "upstream_sequence_matches_display_and_exports": {
+      "passed": true
+    },
+    "failed_filters_exposed_honestly": {
+      "passed": true
+    },
+    "every_upstream_filter_flag_preserved": {
+      "passed": true
+    },
+    "iptm_and_pae_preserved": {
+      "passed": true
+    },
+    "warnings_include_filter_failure_and_source_clashes": {
+      "passed": true
+    },
+    "artifact_sha256:software-versions.json": {
+      "passed": true
+    },
+    "reported_software_and_engine_pins": {
+      "passed": true
+    },
+    "hotspot_mapping_matches_source_residues": {
+      "passed": true
+    },
+    "artifact_sha256:target-canonical.pdb": {
+      "passed": true
+    },
+    "conditioning_target_coordinates_preserved_with_rounding": {
+      "passed": true
+    },
+    "artifact_path_map_resolves": {
+      "passed": true,
+      "details": 5
+    }
+  },
+  "measurements": {
+    "targetId": "1M47",
+    "sourceRunId": "9918825c-b711-4022-b91c-490f73faf5f3",
+    "sourceFrame": 380,
+    "timePs": 190.0,
+    "pocketId": 42,
+    "sourceCoordinateSha256": "8112b7d2e5eaee500f356f7c7a145c9ed302fb744f2d2c9effdf9d187e20d885",
+    "sourceAtomCount": 1081,
+    "binderResidues": 60,
+    "binderHeavyAtoms": 491,
+    "binderSequenceSha256": "3c5e9782d1645ee8e5adae5114eb3fc77d6c35fe5938755701bedf96411707f2",
+    "receptorRmsdAngstrom": 2.0056288224453347,
+    "minimumSourceSiteDistanceAngstrom": 16.276357975699323,
+    "sourceReceptorHeavyAtomClashes": 6,
+    "designToTargetIpTM": 0.09278,
+    "minimumDesignToTargetPae": 21.04458,
+    "passedFilters": false,
+    "workerSeconds": 260.819,
+    "exportSha256": "e9578d0239a8307f8fb05ab8ac46d849481f8f3f11f75793dbf783800ff77d51",
+    "outcome": "Workflow completed; predicted trial failed filters and missed the selected site. This is not a validated binder."
+  },
+  "bugs": [],
+  "passed": true,
+  "checksPassed": 54,
+  "checksTotal": 54
+}
