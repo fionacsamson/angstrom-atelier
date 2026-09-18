@@ -1,6 +1,6 @@
 # Site-directed candidate design
 
-Select a measured cavity, choose **Small molecule / fragment** or **Protein binder**, and click **Design candidates**. Starter trajectories and imported-protein MD use the same workflow. A design job takes an immutable snapshot of the selected analyzed frame before dispatch. Changing the viewer or starting another trajectory cannot change that input.
+Select a measured cavity to browse its saved 3D candidates. Clicking a candidate opens its exact source conformation in a focused surface cutaway. For a site without results, choose **Small molecule / fragment** or **Protein binder**, and click **Design candidates**. Starter trajectories and imported-protein MD use the same workflow. A design job takes an immutable snapshot of the selected analyzed frame before dispatch. Changing the viewer or starting another trajectory cannot change that input.
 
 The candidate cards distinguish library fragments from generated fragments, show screening results, and open a pose on its exact source frame. Protein candidates are aligned to the original frame; the predicted target may have moved during refolding. The inspector reports that displacement and warns about clashes. Candidate overlays disappear when the displayed frame, segment, topology or trajectory changes. Predictions never animate as though they were an MD trajectory.
 

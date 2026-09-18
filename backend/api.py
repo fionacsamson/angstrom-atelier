@@ -288,8 +288,8 @@ def create_app(data_dir: Path | str | None = None, fixture_path: Path | str | No
             raise HTTPException(502, f"Design service unavailable ({type(exc).__name__}); its original deadline and reservation remain in force") from None
 
     @app.get("/api/designs")
-    async def list_designs():
-        jobs = await design_call(app.state.designs.list)
+    async def list_designs(targetId: str | None = None, sourceRunId: str | None = None, pocketId: int | None = None):
+        jobs = await design_call(app.state.designs.list, target_id=targetId, source_run_id=sourceRunId, pocket_id=pocketId)
         return [{k: v for k, v in job.items() if k not in {"topology", "result"}} for job in jobs]
 
     @app.get("/api/designs/health")

@@ -31,7 +31,7 @@ export default function Home() {
   const [speed, setSpeed] = useState(8);
   const [selected, setSelected] = useState<number | null>(null);
   const [showPockets, setShowPockets] = useState(true);
-  const [representation, setRepresentation] = useState('ribbon');
+  const [representation, setRepresentation] = useState('complex');
   const [surfaceMode, setSurfaceMode] = useState('solid');
   const [cutDepth, setCutDepth] = useState(50);
   const [rotate, setRotate] = useState(false);
@@ -47,6 +47,9 @@ export default function Home() {
   const [fps, setFps] = useState(0);
   const dialogRef = useRef<HTMLElement>(null);
   const skipStatic = useRef(false);
+  const selectionEpoch = useRef(0), targetRef = useRef(targetId), autoLoaded = useRef('');
+  targetRef.current = targetId;
+  const exploration = useRef<{ data: Trajectory; run: Run | null; position: number } | null>(null);
   const dataRef = useRef(data), playingRef = useRef(playing), positionRef = useRef(position);
   dataRef.current = data; playingRef.current = playing; positionRef.current = position;
   const target = targets.find(t => t.id === targetId) || BUILTIN_TARGETS[0];
@@ -119,11 +122,23 @@ export default function Home() {
   useEffect(() => {
     if (skipStatic.current) { skipStatic.current = false; return; }
     let cancelled = false;
-    setData(null); setSelected(null); setPlaying(false); setPosition(0); setRun(null); setError('');
+    selectionEpoch.current++; exploration.current = null; autoLoaded.current = ''; setOverlay(null); setData(null); setSelected(null); setPlaying(false); setPosition(0); setRun(null); setError('');
     const load = targetId.startsWith('custom-') ? api<Trajectory>(`/api/targets/${targetId}/structure`) : fetch(`/data/${targetId}.pdb`).then(r => { if (!r.ok) throw new Error('The deposited structure could not be loaded.'); return r.text(); }).then(text => structureFromPdb(text, targetId));
     load.then(result => { if (!cancelled) setData(result); }).catch(e => { if (!cancelled) setError(e.message); });
     return () => { cancelled = true; };
   }, [targetId]);
+
+  // Open available measured motion automatically; importing a new protein never invents dynamics.
+  useEffect(() => {
+    if (!online || !data?.metadata.preview || data.pdbId !== target.pdbId || autoLoaded.current === targetId) return;
+    const saved = runs.find(r => r.targetId === targetId && (r.frameCount || 0) > 1 && r.phase === 'production' && r.config?.workerPhase !== 'prepare' && r.config?.profile !== 'baseline');
+    if (!hasStarter && !saved) return;
+    autoLoaded.current = targetId;
+    let cancelled = false, completed = false;
+    const request = hasStarter ? api<Trajectory>('/api/library/' + targetId + '/trajectory', { signal: AbortSignal.timeout(30000) }) : trajectory(saved!.runId, Math.max(-1, (saved!.lastSeq || 0) - 399));
+    request.then(d => { if (!cancelled && dataRef.current?.metadata.preview) { completed = true; setData(d); setRun(saved && !hasStarter ? saved : { runId: d.runId!, targetId, phase: 'fixture', status: 'fixture' }); setPosition(d.frames[0].seq); setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches); } }).catch(() => { autoLoaded.current = ''; /* Explicit replay controls remain available. */ });
+    return () => { cancelled = true; if (!completed && autoLoaded.current === targetId) autoLoaded.current = ''; };
+  }, [targetId, online, hasStarter, data?.pdbId, !!data?.metadata.preview]);
 
   useEffect(() => {
     if (!run) {
@@ -213,6 +228,7 @@ export default function Home() {
     } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   }
   async function loadStarter() {
+    selectionEpoch.current++; setOverlay(null);
     setBusy('starter'); setError('');
     try {
       const d = await api<Trajectory>(`/api/library/${targetId}/trajectory`, { signal: AbortSignal.timeout(30000) });
@@ -221,6 +237,7 @@ export default function Home() {
     } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   }
   async function loadRecording() {
+    selectionEpoch.current++; setOverlay(null);
     setBusy('recording'); setError('');
     try {
       const d = await api<Trajectory>('/api/fixtures/1UBQ');
@@ -230,6 +247,7 @@ export default function Home() {
     } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   }
   async function launch() {
+    selectionEpoch.current++; setOverlay(null);
     setBusy('launch'); setError('');
     try {
       const result = await api<Run>('/api/runs', { method: 'POST', body: JSON.stringify({ targetId, seed: 42, durationNs: 5, phase: 'production', wallSeconds: 1800 }) });
@@ -243,7 +261,7 @@ export default function Home() {
   function selectSite(p: Pocket, f: Frame | undefined = measurementFrame) {
     const source = exactSiteSelection(f, p.id);
     if (!source) return;
-    setOverlay(null); setPlaying(false); setPosition(source.frameSeq); setSelected(source.pocketId); setFocus(v => v + 1);
+    selectionEpoch.current++; setOverlay(null); setPlaying(false); setPosition(source.frameSeq); setSelected(source.pocketId); setSurfaceMode('pocket'); setFocus(v => v + 1);
   }
   async function save() {
     const source = selectedMeasurement?.frame ?? frame;
@@ -251,19 +269,31 @@ export default function Home() {
     try { await exportFrame(data.runId, source.seq, selectedMeasurement?.pocketId, 'small-molecule'); setNotice(`Design package saved from frame ${source.seq} at ${source.timePs.toFixed(2)} ps.`); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   }
   async function previewCandidate(job: DesignJob, candidate: DesignCandidate) {
+    const epoch = ++selectionEpoch.current, requestedTarget = targetId;
     const pose = candidate.poses?.[0];
     if (!pose?.xyz?.length || pose.atoms.length !== pose.xyz.length) throw new Error('This candidate has no complete display pose.');
     const d = await api<Trajectory>(`/api/designs/${job.runId}/source`);
+    if (epoch !== selectionEpoch.current || targetRef.current !== requestedTarget) return;
     const exact = d.frames[0];
-    if (!exact || exact.seq !== job.source.frameSeq || exact.segmentId !== job.source.segmentId || d.runId !== job.source.runId) throw new Error('The candidate source frame did not pass identity checks.');
+    if (!exact || exact.seq !== job.source.frameSeq || exact.segmentId !== job.source.segmentId || d.runId !== job.source.runId || d.metadata.topologyHash !== (job.source.topologyHash)) throw new Error('The candidate source frame did not pass identity checks.');
     if (targetId !== job.source.targetId) { skipStatic.current = true; setTargetId(job.source.targetId); }
+    if (data && !data.metadata.designSnapshot && data.frames.length > 1) exploration.current = { data, run, position };
+    setRepresentation('complex'); setSurfaceMode('pocket');
     setData(d); setPosition(exact.seq); setPlaying(false); setSelected(job.source.pocketId); setFocus(v => v + 1);
     setRun({ runId: d.runId!, targetId: job.source.targetId, status: 'fixture', phase: 'fixture' });
     setOverlay({ key: `${job.runId}:${candidate.id}`, name: candidateName(candidate), source: job.source, pose, workflow: job.workflow, topologyHash: d.metadata.topologyHash });
     setNotice(job.workflow === 'small-molecule' ? 'Predicted docked pose on its exact measured target frame.' : 'Predicted binder aligned to its source frame. Target RMSD and clashes record differences after refolding.');
-    if (window.innerWidth <= 1020) requestAnimationFrame(() => document.querySelector('.viewer-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    if (window.innerWidth <= 720) requestAnimationFrame(() => document.querySelector('.viewer-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  }
+  function resumeExploration() {
+    selectionEpoch.current++; setOverlay(null); setSelected(null);
+    const saved = exploration.current;
+    if (saved && saved.data.pdbId === data?.pdbId) { setData(saved.data); setRun(saved.run); setPosition(saved.position); setPlaying(true); exploration.current = null; }
+    else if (hasStarter) void loadStarter();
+    else if (data?.runId) void openRun(runs.find(r => r.runId === data.runId) || { runId: data.runId, targetId, status: 'completed', phase: 'production' });
   }
   async function openRun(item: Run) {
+    selectionEpoch.current++; setOverlay(null);
     setBusy('history'); setError('');
     try {
       const d = await trajectory(item.runId, Math.max(-1, (item.lastSeq ?? 0) - 399));
@@ -272,6 +302,7 @@ export default function Home() {
     } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   }
   async function pageFrames(direction: number) {
+    selectionEpoch.current++; setOverlay(null);
     if (!data?.runId || isFixture || isStarter) return; setPlaying(false); setSelected(null);
     try { const d = await trajectory(data.runId, direction < 0 ? Math.max(-1, firstSeq - 400) : lastSeq); if (d.frames.length) { setData(d); setPosition(d.frames[0].seq); } else setNotice('No further stored frames yet.'); } catch (e) { setError((e as Error).message); }
   }
@@ -308,19 +339,19 @@ export default function Home() {
       </aside>
       <section className="main-surface" aria-label="Protein exploration">
         <div className="viewer-heading"><div><div className="breadcrumb">{target.builtin ? 'Starter collection' : 'My proteins'} <span>/</span> {target.pdbId}</div><h2>{target.name}<span>{target.species}</span></h2></div><div className={`mode-badge ${running ? 'live' : ''}`}><span />{frameMode}</div></div>
-        <div className="viewer-wrap">
-          <div className="viewer-metadata"><span>Chain {target.chain.trim() || '(blank)'}</span><span>{data?.caIndices.length || '—'} residues</span><span>Ångström scale</span>{showPockets && measurementFrame && <span data-measurement-frame={measurementFrame.seq} title="Stored pocket geometry is held from this analysis frame while the protein moves. Select a site to inspect its exact conformation.">{isFixture ? 'Heuristic sites' : 'Sites'} measured at {measurementFrame.timePs.toFixed(2)} ps{measurementFrame.seq !== frame?.seq || position % 1 !== 0 ? ' · held geometry' : ''}</span>}</div>
+        <div className={"viewer-wrap" + (representation === 'complex' ? ' studio-surface' : '')}>
+          <div className="viewer-metadata"><span>Chain {target.chain.trim() || '(blank)'}</span><span>{data?.caIndices.length || '—'} residues</span><span>Ångström scale</span>{showPockets && measurementFrame && <span data-measurement-frame={measurementFrame.seq} title="Stored pocket geometry is held from this analysis frame while the protein moves. Select a site to inspect its exact conformation.">{isFixture ? 'Heuristic sites' : 'Cavity walls'} measured at {measurementFrame.timePs.toFixed(2)} ps{measurementFrame.seq !== frame?.seq || position % 1 !== 0 ? ' · held geometry' : ''}</span>}</div>
           {data?.frames.length ? <ProteinViewer data={data} position={displayPosition} measurementFrame={measurementFrame} selected={selected} onSelect={id => { const source = exactSiteSelection(measurementFrame, id); if (source) selectSite(source.pocket, source.frame); }} showPockets={showPockets} representation={representation} surfaceMode={surfaceMode} cutDepth={cutDepth} playing={playing} rotate={rotate} reset={reset} focus={focus} onFps={setFps} overlay={overlay} /> : <div className="canvas-loading"><LoaderCircle className="spin" /><span>{run ? 'Waiting for fresh simulation frames' : 'Loading deposited coordinates'}</span></div>}
-          {overlayMatches(overlay, data || { runId: undefined, metadata: { source: '', topologyHash: '' } }, frame, position % 1) && overlay && <div className="candidate-viewer-badge"><span /><strong>{overlay.name}</strong><span>Predicted {overlay.workflow === 'small-molecule' ? 'pose' : 'binder'}</span><button onClick={() => setOverlay(null)} aria-label="Hide predicted candidate"><X size={14} /></button></div>}
+          {overlayMatches(overlay, data || { runId: undefined, metadata: { source: '', topologyHash: '' } }, frame, position % 1) && overlay && <div className="candidate-viewer-badge"><span /><strong>{overlay.name}</strong><span>Predicted {overlay.workflow === 'small-molecule' ? 'pose' : 'binder'} · frame held</span><button onClick={() => setOverlay(null)} aria-label="Hide predicted candidate"><X size={14} /></button></div>}
           <div className="viewer-tools" aria-label="Viewer controls"><button className={rotate ? 'active' : ''} onClick={() => setRotate(v => !v)} aria-label="Toggle camera rotation" aria-pressed={rotate}><RotateCcw size={18} /></button><button onClick={() => setReset(v => v + 1)} aria-label="Reset camera"><Maximize2 size={18} /></button><span /><button className={showPockets ? 'active' : ''} onClick={() => setShowPockets(v => !v)} aria-label="Toggle cavity overlays" aria-pressed={showPockets}><Layers3 size={18} /></button></div>
-          {representation === 'surface' && <div className="surface-controls"><label>Surface view<select aria-label="Surface visibility" value={surfaceMode} onChange={e => setSurfaceMode(e.target.value)}><option value="solid">Solid</option><option value="translucent">See-through</option><option value="cutaway">Cutaway</option></select></label>{surfaceMode === 'cutaway' && <label className="cut-depth">Depth<input type="range" min="15" max="85" value={cutDepth} onChange={e => setCutDepth(Number(e.target.value))} aria-label="Cutaway depth" /></label>}</div>}
-          <div className={`viewer-bottom ${representation === 'surface' ? 'with-surface' : ''}`}><div className="representation-control" role="group" aria-label="Molecule representation">{['ribbon', 'sticks', 'spacefill', 'surface'].map(r => <button key={r} className={representation === r ? 'active' : ''} onClick={() => setRepresentation(r)} aria-pressed={representation === r}>{r === 'surface' ? 'Molecular surface' : r === 'spacefill' ? 'Surface atoms' : r[0].toUpperCase() + r.slice(1)}</button>)}</div><span className="viewer-hint">Drag to rotate <i /> Scroll to zoom</span></div>
-          {isPreview && representation !== 'surface' && <div className="preview-note"><span className="tiny-icon"><Box size={15} /></span><div><strong>Structure preview</strong><p>Source coordinates. Start MD to explore changes.</p></div></div>}
+          {(representation === 'surface' || representation === 'complex') && <div className="surface-controls"><label>Surface view<select aria-label="Surface visibility" value={surfaceMode} onChange={e => setSurfaceMode(e.target.value)}><option value="solid">Solid</option><option value="pocket" disabled={selected === null}>Focused cutaway</option><option value="translucent">See-through</option><option value="cutaway">Cutaway</option></select></label>{surfaceMode === 'cutaway' && <label className="cut-depth">Depth<input type="range" min="15" max="85" value={cutDepth} onChange={e => setCutDepth(Number(e.target.value))} aria-label="Cutaway depth" /></label>}</div>}
+          <div className={`viewer-bottom ${representation === 'surface' ? 'with-surface' : ''}`}><div className="representation-control" role="group" aria-label="Molecule representation">{['complex', 'ribbon', 'sticks', 'spacefill', 'surface'].map(r => <button key={r} className={representation === r ? 'active' : ''} onClick={() => setRepresentation(r)} aria-pressed={representation === r}>{r === 'complex' ? 'Studio' : r === 'surface' ? 'Molecular surface' : r === 'spacefill' ? 'Surface atoms' : r[0].toUpperCase() + r.slice(1)}</button>)}</div><span className="viewer-hint">Drag to rotate <i /> Scroll to zoom</span></div>
+          {isPreview && representation !== 'surface' && representation !== 'complex' && <div className="preview-note"><span className="tiny-icon"><Box size={15} /></span><div><strong>Structure preview</strong><p>Source coordinates. Start MD to explore changes.</p></div></div>}
         </div>
         <div className="timeline">
           <div className="timeline-top"><div className="time-value">{(frame?.timePs || 0).toFixed(2)} <span>ps</span><small>simulated time</small></div><div className="timeline-actions">{running && <button className="stop-button" onClick={() => void stop()} disabled={busy === 'stop'}><Square size={12} /> Stop simulation</button>}<span className="frame-counter">{isPreview ? 'Static structure' : `Frame ${frame?.seq ?? '—'}`}</span><span className="fps">{fps ? `${fps} fps` : '— fps'}</span></div></div>
-          <div className="scrubber"><button className="play-button" disabled={!data || data.frames.length < 2} onClick={() => { if (!playing && position >= lastSeq && !running) setPosition(firstSeq); setPlaying(v => !v); setSelected(null); }} aria-label={playing ? 'Pause playback' : 'Play trajectory'}>{playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}</button><input type="range" min={firstSeq} max={Math.max(firstSeq + .001, lastSeq)} step="0.01" value={Math.max(firstSeq, Math.min(lastSeq, position))} onChange={e => { setPosition(Number(e.target.value)); setPlaying(false); setSelected(null); }} disabled={!data || data.frames.length < 2} aria-label="Trajectory frame" /><select value={speed} onChange={e => setSpeed(Number(e.target.value))} aria-label="Playback speed"><option value={2}>¼× speed</option><option value={4}>½× speed</option><option value={8}>1× speed</option><option value={16}>2× speed</option></select></div>
-          <div className="timeline-footer"><span>{isPreview ? 'No dynamics have been computed for this view.' : isFixture ? 'Development replay · 20 ps · implicit solvent · heuristic cavities' : buffering ? 'Waiting for the next committed batch…' : 'Smooth playback interpolates saved coordinates; measurements use exact frames.'}</span>{!isPreview && !isFixture && !isStarter && <div><button onClick={() => void pageFrames(-1)} disabled={!firstSeq} aria-label="Earlier stored frames"><ChevronLeft size={15} /></button><button onClick={() => void pageFrames(1)} aria-label="Later stored frames"><ChevronRight size={15} /></button></div>}</div>
+          <div className="scrubber"><button className="play-button" disabled={!data || data.frames.length < 2} onClick={() => { if (!playing && position >= lastSeq && !running) setPosition(firstSeq); selectionEpoch.current++; setOverlay(null); setPlaying(v => !v); setSelected(null); }} aria-label={playing ? 'Pause playback' : 'Play trajectory'}>{playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}</button><input type="range" min={firstSeq} max={Math.max(firstSeq + .001, lastSeq)} step="0.01" value={Math.max(firstSeq, Math.min(lastSeq, position))} onChange={e => { selectionEpoch.current++; setOverlay(null); setPosition(Number(e.target.value)); setPlaying(false); setSelected(null); }} disabled={!data || data.frames.length < 2} aria-label="Trajectory frame" /><select value={speed} onChange={e => setSpeed(Number(e.target.value))} aria-label="Playback speed"><option value={2}>¼× speed</option><option value={4}>½× speed</option><option value={8}>1× speed</option><option value={16}>2× speed</option></select></div>
+          <div className="timeline-footer">{data?.metadata.designSnapshot ? <button className="resume-exploration" onClick={resumeExploration}><Play size={13} /> Resume protein motion</button> : <span>{isPreview ? 'No dynamics have been computed for this view.' : isFixture ? 'Development replay · 20 ps · implicit solvent · heuristic cavities' : buffering ? 'Waiting for the next committed batch…' : 'Smooth playback interpolates saved coordinates; measurements use exact frames.'}</span>}{!isPreview && !isFixture && !isStarter && !data?.metadata.designSnapshot && <div><button onClick={() => void pageFrames(-1)} disabled={!firstSeq} aria-label="Earlier stored frames"><ChevronLeft size={15} /></button><button onClick={() => void pageFrames(1)} aria-label="Later stored frames"><ChevronRight size={15} /></button></div>}</div>
         </div>
         <div className="experiment-strip"><div><FlaskConical size={18} /><span><strong>{preparing && running ? 'Preparing your protein' : isStarter ? 'Starter trajectory' : isPreview ? 'Explore molecular motion' : 'Measured molecular dynamics'}</strong><span>{preparing && running ? 'Minimization → equilibration → validation' : isPreview ? hasStarter ? 'Recorded MD and measured cavities · ready to explore' : 'Prepare the structure, then start a fresh simulation' : analysisSummary}</span></span></div>{hasStarter && !isStarter ? <button onClick={() => void loadStarter()} disabled={!online || !!busy}>{busy === 'starter' ? <LoaderCircle size={15} className="spin" /> : <Play size={13} />} Explore starter</button> : <button onClick={() => setPanel('setup')}>Saved trajectories <ArrowUpRight size={14} /></button>}</div>
       </section>
@@ -328,6 +359,8 @@ export default function Home() {
         <div className="inspector-heading"><span className="eyebrow">Site explorer</span><span className="count-badge">{measurementFrame?.pockets.filter(p => p.persistent !== false).length || 0}</span></div>
         {pocket && inspectionFrame ? <>
           <div className="selected-site"><span className="pocket-symbol" /><span className="eyebrow">Selected cavity</span><h3>P{String(pocket.id).padStart(2, '0')}<span>{pocket.label || 'Geometric candidate'}</span></h3><p>Observed at {inspectionFrame.timePs.toFixed(2)} ps · frame {inspectionFrame.seq}</p></div>
+        <DesignWorkbench targetId={targetId} runId={data?.runId} topologyHash={data?.metadata.topologyHash} frame={inspectionFrame} pocket={pocket} online={online} overlay={overlay} onPreview={previewCandidate} onHide={() => setOverlay(null)} onBudgetChange={refreshService} onExport={() => void save()} exportBusy={busy === 'export'} />
+          <details className="site-observation"><summary>Site measurements & residues</summary>
           <div className="site-metrics"><div><span>Volume</span><strong>{Math.round(pocket.volume)} <small>Å³</small></strong></div><div><span>Lining residues</span><strong>{pocket.residues.length}</strong></div><div><span>Observed persistence</span><strong>{pocket.persistence === undefined ? '—' : `${Math.round(pocket.persistence * 100)}%`}</strong></div><div><span>Volume change</span><strong>{pocket.deltaVolume == null ? '—' : `${pocket.deltaVolume > 0 ? '+' : ''}${Math.round(pocket.deltaVolume)} Å³`}</strong></div></div>
           <button className="focus-button" onClick={() => setFocus(v => v + 1)}><Crosshair size={15} /> Focus on this site</button>
           <div className="residue-section"><span className="eyebrow">Lining residues</span><div className="residue-list">{pocket.residues.map(r => <span key={r}>{displayResidue(r)}</span>)}</div></div>
@@ -336,12 +369,14 @@ export default function Home() {
           {inspectionFrame.analysis?.analyzedAt && <p className="method-caption">Analysis started {new Date(inspectionFrame.analysis.analyzedAt).toLocaleTimeString()}. Shown after detection in at least two of three analyzed samples.</p>}
           <p className="method-caption">{isFixture ? 'Exploratory void-grid detector. These are development observations, not validated fpocket results.' : `${pocket.detector || 'fpocket'} geometry. A cavity observation does not establish binding affinity.`}</p>
 
+          </details>
         </> : <>
-          <div className="site-empty"><div className="empty-site-icon"><Crosshair size={30} strokeWidth={1} /><span /></div><h3>{isPreview ? 'Explore potential sites' : 'Explore an opening'}</h3><p>{isPreview ? 'Cavities will appear here as simulation frames are analyzed. Select one to look closer.' : 'Select a glowing cavity in the viewer or choose an observation below.'}</p></div>
+          <div className="site-empty"><div className="empty-site-icon"><Crosshair size={30} strokeWidth={1} /><span /></div><h3>{isPreview ? 'Explore potential sites' : 'Explore an opening'}</h3><p>{isPreview ? 'Cavities will appear here as simulation frames are analyzed. Select one to look closer.' : 'Select an outlined site in the viewer or choose an observation below.'}</p></div>
           {siteHistory.length > 0 ? <div className="site-list"><span className="eyebrow">Observed in this window</span>{siteHistory.slice(0, 10).map(({ pocket: p, frame: f }) => <button key={p.id} onClick={() => selectSite(p, f)}><span className="site-dot" /><span><strong>P{String(p.id).padStart(2, '0')}</strong><small>{f.timePs.toFixed(1)} ps · {p.residues.length} residues</small></span><span>{Math.round(p.volume)}<small> Å³</small></span><ChevronRight size={14} /></button>)}</div> : <div className="observation-note"><span className="eyebrow">What counts as a site?</span><p>A measured region of empty space. We track its shape and surrounding residues across actual simulation frames.</p><p>A pocket opening is an observation to investigate, not a promise of binding.</p></div>}
           {data?.runId && frame && <button className="export-snapshot" onClick={() => void save()} disabled={!!busy}><ArrowDownToLine size={15} /> Export this conformation</button>}
         </>}
-        <DesignWorkbench targetId={targetId} runId={data?.runId} frame={inspectionFrame} pocket={pocket} online={online} overlay={overlay} onPreview={previewCandidate} onHide={() => setOverlay(null)} onBudgetChange={refreshService} onExport={() => void save()} exportBusy={busy === 'export'} />
+
+        {!pocket && <DesignWorkbench targetId={targetId} runId={data?.runId} topologyHash={data?.metadata.topologyHash} frame={inspectionFrame} pocket={pocket} online={online} overlay={overlay} onPreview={previewCandidate} onHide={() => setOverlay(null)} onBudgetChange={refreshService} onExport={() => void save()} exportBusy={busy === 'export'} />}
         <div className="inspector-foot"><BookOpen size={14} /><button onClick={() => setPanel('method')}>Read the experimental protocol</button></div>
       </aside>
     </div>

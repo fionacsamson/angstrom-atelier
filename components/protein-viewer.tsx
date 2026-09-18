@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import CavityWallsWorker from '../workers/cavity-walls.worker?worker';
 import MolecularSurfaceWorker from '../workers/molecular-surface.worker?worker';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SURFACE_MAX_TRIANGLES, surfaceMatches, type SurfaceResult, type SurfaceStamp } from '@/lib/surface-field';
 import { canInterpolate, latestAnalysisFrame, type Frame, type Trajectory } from '@/lib/molecular';
+import { candidateModel, disposeCandidate } from '@/lib/candidate-model';
 import { overlayMatches, type CandidateOverlay } from '@/lib/design';
 
 type Props = { data: Trajectory; position: number; measurementFrame?: Frame; selected: number | null; onSelect: (id: number) => void; showPockets: boolean; representation: string; surfaceMode: string; cutDepth: number; playing: boolean; rotate: boolean; reset: number; focus: number; onFps?: (fps: number) => void; overlay?: CandidateOverlay | null };
@@ -14,6 +16,7 @@ export default function ProteinViewer(props: Props) {
   const host = useRef<HTMLDivElement>(null), labels = useRef<HTMLDivElement>(null), latest = useRef(props);
   latest.current = props;
   const [error, setError] = useState('');
+  const [wallError, setWallError] = useState('');
   const [surfaceStatus, setSurfaceStatus] = useState<{ stamp?: SurfaceStamp; error?: string }>({});
   useEffect(() => {
     const el = host.current, initial = props.data.frames[0];
@@ -40,7 +43,8 @@ export default function ProteinViewer(props: Props) {
     const molecule = new THREE.Group(); scene.add(molecule);
     const designGroup = new THREE.Group(); scene.add(designGroup);
     let designKey = '';
-    const clearDesign = () => { for (const child of [...designGroup.children]) { designGroup.remove(child); if (child instanceof THREE.Mesh || child instanceof THREE.LineSegments) { child.geometry.dispose(); const materials = Array.isArray(child.material) ? child.material : [child.material]; materials.forEach(m => m.dispose()); if (child instanceof THREE.InstancedMesh) child.dispose(); } } };
+    let designWorker: Worker | undefined;
+    const clearDesign = () => { designWorker?.terminate(); designWorker = undefined; disposeCandidate(designGroup); };
     const dummy = new THREE.Object3D();
     const atomGeo = new THREE.SphereGeometry(1, 12, 8), atomMat = new THREE.MeshPhongMaterial({ shininess: 70 });
     const heavy = data.atoms.flatMap((a, i) => a.element !== 'H' ? [i] : []);
@@ -58,6 +62,20 @@ export default function ProteinViewer(props: Props) {
     const cutPlane = new THREE.Plane(), cutNormal = new THREE.Vector3(), cutPoint = new THREE.Vector3();
     const surfaceMaterial = new THREE.MeshPhysicalMaterial({ color: 0xbfc5ca, vertexColors: true, roughness: .65, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: .48, depthWrite: false });
     const surfaceMesh = new THREE.Mesh(surfaceGeometry, surfaceMaterial); surfaceMesh.frustumCulled = false; surfaceMesh.visible = false; surfaceMesh.renderOrder = 2; scene.add(surfaceMesh);
+    // A local aperture removes only the camera-facing material above the selected cavity.
+    const aperture = { enabled: { value: 0 }, center: { value: new THREE.Vector3() }, direction: { value: new THREE.Vector3() }, radius: { value: 5 } };
+    const cutMaterial = (material: THREE.Material) => {
+      material.onBeforeCompile = shader => {
+        shader.uniforms.atelierAperture = aperture.enabled; shader.uniforms.atelierCenter = aperture.center;
+        shader.uniforms.atelierDirection = aperture.direction; shader.uniforms.atelierRadius = aperture.radius;
+        shader.vertexShader = 'varying vec3 vAtelierPosition;\n' + shader.vertexShader;
+        shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAtelierPosition = position;');
+        shader.fragmentShader = 'varying vec3 vAtelierPosition;\nuniform float atelierAperture;\nuniform vec3 atelierCenter;\nuniform vec3 atelierDirection;\nuniform float atelierRadius;\n' + shader.fragmentShader;
+        shader.fragmentShader = shader.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nvec3 apertureDelta = vAtelierPosition - atelierCenter; float apertureFront = dot(apertureDelta, atelierDirection); if (atelierAperture > 0.5 && apertureFront > 0.0 && length(apertureDelta - apertureFront * atelierDirection) < atelierRadius) discard;');
+      };
+      material.customProgramCacheKey = () => 'atelier-pocket-cutaway-v1';
+    };
+    cutMaterial(surfaceMaterial);
     let surfaceWorker: Worker | undefined, workerBusy = false, workerFailed = false, requestId = 0, requestedKey = '', requestedAt = -Infinity;
     let surfaceStamp: SurfaceStamp | undefined, surfaceBuildMs = 0, surfaceUpdates = 0;
     const stampFor = (frame: Frame): SurfaceStamp => {
@@ -121,19 +139,57 @@ export default function ProteinViewer(props: Props) {
     const lineMat = new THREE.LineBasicMaterial({ color: 0xc5d5ec, transparent: true, opacity: .6 });
     const bonds = new THREE.LineSegments(lineGeo, lineMat); bonds.frustumCulled = false; molecule.add(bonds);
     const pocketGroup = new THREE.Group(); scene.add(pocketGroup);
-    const pocketGeo = new THREE.IcosahedronGeometry(1, 2);
-    const pocketMat = new THREE.MeshPhongMaterial({ color: 0xedaa69, emissive: 0xb65a1e, emissiveIntensity: .55, transparent: true, opacity: .21, depthWrite: false });
-    const chosenMat = new THREE.MeshPhongMaterial({ color: 0xafd8e2, emissive: 0x377b93, emissiveIntensity: .6, transparent: true, opacity: .3, depthWrite: false });
-    const glowCanvas = document.createElement('canvas'); glowCanvas.width = glowCanvas.height = 64;
-    const context = glowCanvas.getContext('2d')!;
-    const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32); gradient.addColorStop(0, '#ffb868aa'); gradient.addColorStop(.25, '#e18b3544'); gradient.addColorStop(1, '#e18b3500'); context.fillStyle = gradient; context.fillRect(0, 0, 64, 64);
-    const glowTexture = new THREE.CanvasTexture(glowCanvas);
-    const clearPockets = () => { for (const child of [...pocketGroup.children]) { pocketGroup.remove(child); if (child instanceof THREE.InstancedMesh) child.dispose(); if (child instanceof THREE.Sprite) child.material.dispose(); } };
+    const wallMaterial = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: .58, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1 });
+    const wallLineMaterial = new THREE.LineBasicMaterial({ color: 0xffe2ac, transparent: true, opacity: .95 });
+    cutMaterial(wallMaterial); cutMaterial(wallLineMaterial);
+    const clearPockets = () => { for (const child of [...pocketGroup.children]) { pocketGroup.remove(child); if (child instanceof THREE.Mesh || child instanceof THREE.LineSegments) child.geometry.dispose(); } };
+    const wallWorker = new CavityWallsWorker();
+    let wallRequest = 0, wallKey = '', wallReadyKey = '', wallBusy = false;
+    wallWorker.onmessage = (event: MessageEvent<SurfaceResult & { lines: Float32Array }>) => {
+      wallBusy = false;
+      if (event.data.id !== wallRequest) return;
+      if (event.data.error) { setWallError(event.data.error); return; }
+      setWallError(''); clearPockets();
+      const result = event.data, geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(result.positions, 3));
+      geometry.setAttribute('normal', new THREE.BufferAttribute(result.normals, 3));
+      geometry.setAttribute('color', new THREE.BufferAttribute(result.colors, 3));
+      const mesh = new THREE.Mesh(geometry, wallMaterial); mesh.frustumCulled = false; pocketGroup.add(mesh);
+      const contour = new THREE.BufferGeometry(); contour.setAttribute('position', new THREE.BufferAttribute(result.lines, 3));
+      pocketGroup.add(new THREE.LineSegments(contour, wallLineMaterial)); wallReadyKey = wallKey;
+    };
+    wallWorker.onerror = () => { wallBusy = false; setWallError('Cavity surface unavailable. Site labels and measurements remain available.'); };
     const resize = () => { const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight); renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
     const observer = new ResizeObserver(resize); observer.observe(el); resize();
+    const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2(), pointerDown = new THREE.Vector2();
+    const onPointerDown = (event: PointerEvent) => pointerDown.set(event.clientX, event.clientY);
+    const onPointerUp = (event: PointerEvent) => {
+      if (Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y) > 5 || !pocketGroup.visible) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pocketGroup.children.filter(c => c instanceof THREE.Mesh), false);
+      const hit = hits.find(h => {
+        const delta = h.point.clone().sub(aperture.center.value), front = delta.dot(aperture.direction.value);
+        return !(aperture.enabled.value && front > 0 && delta.addScaledVector(aperture.direction.value, -front).length() < aperture.radius.value) && !(surfaceMaterial.clippingPlanes?.length && cutPlane.distanceToPoint(h.point) < 0);
+      });
+      if (!hit) return;
+      const p = latest.current, measurement = p.measurementFrame;
+      let best: number | null = null, distance = Infinity;
+      for (const site of measurement?.pockets || []) {
+        if (site.persistent === false) continue;
+        for (let i = 0; i < site.points.length; i++) {
+          const xyz = site.points[i], d = Math.hypot(hit.point.x - xyz[0], hit.point.y - xyz[1], hit.point.z - xyz[2]) - (site.radii?.[i] ?? 1);
+          if (d < distance) { best = site.id; distance = d; }
+        }
+      }
+      if (best !== null && distance <= 1.4) p.onSelect(best);
+    };
+    renderer.domElement.addEventListener('pointerdown', onPointerDown);
+    renderer.domElement.addEventListener('pointerup', onPointerUp);
     const point = new THREE.Vector3(), tangent = new THREE.Vector3(), normal = new THREE.Vector3(), binormal = new THREE.Vector3(), projected = new THREE.Vector3();
     const up = new THREE.Vector3(0, 1, 0), alternative = new THREE.Vector3(1, 0, 0);
-    let raf = 0, lastGeometry = '', lastPocketKey = '', previousPockets: unknown = null, lastFocus = props.focus, lastReset = props.reset;
+    let raf = 0, lastGeometry = '', previousPockets: unknown = null, lastFocus = props.focus, lastReset = props.reset;
     let fpsStart = performance.now(), fpsFrames = 0, molecularUpdates = 0;
     const draw = (now: number) => {
       const p = latest.current;
@@ -145,27 +201,39 @@ export default function ProteinViewer(props: Props) {
       const measurement = latestAnalysisFrame(p.measurementFrame ? [p.measurementFrame] : [], f);
       const candidate = p.data.frames[Math.min(frameIndex + 1, p.data.frames.length - 1)];
       const next = canInterpolate(f, candidate) ? candidate : f;
-      const fraction = next !== f ? p.position - frameIndex : 0;
+      const fraction = next !== f && p.playing && p.selected === null ? p.position - frameIndex : 0;
       designGroup.visible = overlayMatches(p.overlay, p.data, f, p.position % 1);
       renderer.domElement.dataset.designCandidate = designGroup.visible ? p.overlay!.key : '';
       if (designGroup.visible && p.overlay && designKey !== p.overlay.key) {
         clearDesign(); designKey = p.overlay.key;
-        const pose = p.overlay.pose, heavyAtoms = pose.atoms.flatMap((a, i) => a.element !== 'H' ? [i] : []);
-        const geometry = new THREE.SphereGeometry(1, 12, 8), material = new THREE.MeshPhongMaterial({ shininess: 90 });
-        const mesh = new THREE.InstancedMesh(geometry, material, heavyAtoms.length); mesh.frustumCulled = false;
-        heavyAtoms.forEach((index, i) => { const xyz = pose.xyz[index]; dummy.position.set(xyz[0], xyz[1], xyz[2]); dummy.scale.setScalar(p.overlay!.workflow === 'small-molecule' ? .4 : .3); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); mesh.setColorAt(i, new THREE.Color(({ C: 0x56d7bb, O: 0xf48b8b, N: 0x86a9ff, S: 0xf8d786 } as Record<string, number>)[pose.atoms[index].element] || 0x56d7bb)); });
-        designGroup.add(mesh);
-        const vertices: number[] = [];
-        for (const [a, b] of pose.bonds) { if (!pose.xyz[a] || !pose.xyz[b] || pose.atoms[a].element === 'H' || pose.atoms[b].element === 'H') continue; vertices.push(...pose.xyz[a], ...pose.xyz[b]); }
-        const bondGeometry = new THREE.BufferGeometry(); bondGeometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-        designGroup.add(new THREE.LineSegments(bondGeometry, new THREE.LineBasicMaterial({ color: 0x75e0c7 })));
+        const pose = p.overlay.pose;
+        const model = candidateModel(pose, p.overlay.workflow);
+        designGroup.add(model.group);
+        if (p.overlay.workflow === 'protein-binder') {
+          const expected = designKey;
+          designWorker = new MolecularSurfaceWorker();
+          designWorker.onmessage = (event: MessageEvent<SurfaceResult>) => {
+            if (designKey !== expected || event.data.error) return;
+            const result = event.data, geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(result.positions, 3));
+            geometry.setAttribute('normal', new THREE.BufferAttribute(result.normals, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(result.colors, 3));
+            const material = new THREE.MeshPhysicalMaterial({ color: 0xb3a3ec, vertexColors: true, roughness: .55, clearcoat: .16 });
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.userData.candidateEnvelope = true; designGroup.add(mesh);
+          };
+          const heavyAtoms = pose.atoms.flatMap((a, i) => a.element !== 'H' ? [i] : []);
+          const xyz = new Float32Array(heavyAtoms.flatMap(i => pose.xyz[i]));
+          const radii = new Float32Array(heavyAtoms.map(i => vdw[pose.atoms[i].element] || 1.7));
+          designWorker.postMessage({ id: 1, stamp: stampFor(f), xyz, radii }, [xyz.buffer, radii.buffer]);
+        }
       }
-      const geomKey = `${f.segmentId}:${f.seq}:${fraction.toFixed(5)}:${p.representation}:${p.selected}:${p.showPockets}:${measurement?.seq}`;
+      const geomKey = `${f.segmentId}:${f.seq}:${fraction.toFixed(5)}:${p.representation}:${p.surfaceMode}:${p.selected}:${p.showPockets}:${measurement?.seq}`;
       if (geomKey !== lastGeometry) {
         lastGeometry = geomKey; molecularUpdates++;
         for (let i = 0; i < coords.length; i++) { const a = f.xyz[i], b = next.xyz[i]; coords[i].set(a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction, a[2] + (b[2] - a[2]) * fraction); }
         for (const r of ribbons) {
-          r.mesh.visible = p.representation === 'ribbon'; if (!r.mesh.visible) continue;
+          r.mesh.visible = p.representation === 'ribbon' || (p.representation === 'complex' && p.surfaceMode === 'translucent'); if (!r.mesh.visible) continue;
           normal.copy(up);
           for (let i = 0; i <= r.steps; i++) {
             r.curve.getPoint(i / r.steps, point); r.curve.getTangent(i / r.steps, tangent);
@@ -190,13 +258,13 @@ export default function ProteinViewer(props: Props) {
         let offset = 0;
         for (const [a, b] of data.bonds) {
           if (data.atoms[a].element === 'H' || data.atoms[b].element === 'H') continue;
-          if (p.representation === 'sticks' || (p.showPockets && (residues.has(data.atoms[a].residue) || residues.has(data.atoms[b].residue)))) {
+          if (p.representation === 'sticks' || (p.representation === 'ribbon' && p.showPockets && (residues.has(data.atoms[a].residue) || residues.has(data.atoms[b].residue)))) {
             coords[a].toArray(linePositions, offset); coords[b].toArray(linePositions, offset + 3); offset += 6;
           }
         }
         lineGeo.setDrawRange(0, offset / 3); lineGeo.attributes.position.needsUpdate = true;
       }
-      const wantsSurface = p.representation === 'surface', currentStamp = stampFor(f);
+      const wantsSurface = p.representation === 'surface' || p.representation === 'complex', currentStamp = stampFor(f);
       const matches = surfaceMatches(surfaceStamp, currentStamp, p.playing && p.selected === null);
       surfaceMesh.visible = wantsSurface && matches;
       if (wantsSurface) {
@@ -209,8 +277,9 @@ export default function ProteinViewer(props: Props) {
           surfaceWorker.postMessage({ id: ++requestId, stamp: currentStamp, xyz, radii }, [xyz.buffer, radii.buffer]);
         }
         const translucent = p.surfaceMode === 'translucent';
+        surfaceMaterial.color.setHex(p.representation === 'complex' ? 0x9aafe7 : 0xbfc5ca);
         if (surfaceMaterial.transparent !== translucent) { surfaceMaterial.transparent = translucent; surfaceMaterial.needsUpdate = true; }
-        surfaceMaterial.opacity = translucent ? .42 : 1; surfaceMaterial.depthWrite = !translucent; surfaceMaterial.side = translucent ? THREE.FrontSide : THREE.DoubleSide;
+        surfaceMaterial.opacity = translucent ? (p.representation === 'complex' ? .34 : .42) : 1; surfaceMaterial.depthWrite = !translucent; surfaceMaterial.side = translucent ? THREE.FrontSide : THREE.DoubleSide;
         const clipped = p.surfaceMode === 'cutaway';
         if (!!surfaceMaterial.clippingPlanes?.length !== clipped) { surfaceMaterial.clippingPlanes = clipped ? [cutPlane] : []; surfaceMaterial.needsUpdate = true; }
         if (clipped) {
@@ -220,36 +289,34 @@ export default function ProteinViewer(props: Props) {
           cutPlane.setFromNormalAndCoplanarPoint(cutNormal, cutPoint);
         }
       }
+      for (const child of designGroup.children) if (child.userData.candidateEnvelope) child.visible = p.representation === 'complex' || p.representation === 'surface';
       renderer.domElement.dataset.surfaceFrameSeq = surfaceMesh.visible ? String(surfaceStamp?.seq) : '';
       renderer.domElement.dataset.surfaceTimePs = surfaceMesh.visible ? String(surfaceStamp?.timePs) : '';
       renderer.domElement.dataset.surfacePending = String(wantsSurface && !matches && !workerFailed);
-      const pkKey = `${measurement?.segmentId}:${measurement?.seq}:${p.selected}:${p.showPockets}`;
-      if (pkKey !== lastPocketKey || previousPockets !== measurement?.pockets) {
-        lastPocketKey = pkKey; previousPockets = measurement?.pockets; clearPockets();
-        if (p.showPockets) for (const pk of measurement?.pockets || []) {
-          if (pk.persistent === false) continue;
-          const cloud = new THREE.InstancedMesh(pocketGeo, pk.id === p.selected ? chosenMat : pocketMat, pk.points.length); cloud.frustumCulled = false;
-          pk.points.forEach((v, i) => { dummy.position.set(v[0], v[1], v[2]); dummy.scale.setScalar(pk.radii?.[i] ?? 1); dummy.updateMatrix(); cloud.setMatrixAt(i, dummy.matrix); }); pocketGroup.add(cloud);
-          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: pk.id === p.selected ? .65 : .4 })); sprite.position.set(pk.center[0], pk.center[1], pk.center[2]); sprite.scale.setScalar(12); pocketGroup.add(sprite);
-        }
+      const pkKey = [measurement?.segmentId, measurement?.seq, p.selected, p.showPockets].join(':');
+      if (p.showPockets && measurement && !wallBusy && (pkKey !== wallKey || previousPockets !== measurement.pockets)) {
+        wallKey = pkKey; previousPockets = measurement.pockets; wallBusy = true;
+        const xyz = new Float32Array(heavy.flatMap(i => measurement.xyz[i]));
+        const radii = new Float32Array(heavy.map(i => vdw[data.atoms[i].element] || 1.7));
+        wallWorker.postMessage({ id: ++wallRequest, stamp: { topology: data.metadata.topologyHash, run: data.runId, segment: measurement.segmentId, seq: measurement.seq, timePs: measurement.timePs }, xyz, radii, sites: measurement.pockets.filter(site => site.persistent !== false && (p.selected === null || site.id === p.selected)), selected: p.selected }, [xyz.buffer, radii.buffer]);
       }
-      // Keep the most recent measured alpha spheres fixed, not interpolated with
-      // the moving protein. Their source time is displayed by the parent view.
-      // Alpha spheres overlap heavily; low opacity keeps their measured extent
-      // visible without obscuring the protein behind accumulated layers.
-      pocketGroup.visible = p.showPockets && !!measurement;
-      // Opaque alpha spheres depth-test as a union in surface mode, eliminating
-      // the stacked transparent-shell effect while retaining measured radii.
-      const opaquePockets = wantsSurface && !designGroup.visible;
-      for (const material of [pocketMat, chosenMat]) {
-        if (material.transparent === opaquePockets) { material.transparent = !opaquePockets; material.needsUpdate = true; }
-        material.depthWrite = opaquePockets;
+      // This mesh belongs to the last analyzed frame; it is held during playback
+      // and never morphed into an unmeasured cavity. Its timestamp stays visible.
+      pocketGroup.visible = p.showPockets && !!measurement && wallReadyKey === pkKey;
+      renderer.domElement.dataset.cavityWallFrame = pocketGroup.visible ? String(measurement?.seq) : '';
+      const selectedPocket = measurement?.pockets.find(site => site.id === p.selected);
+      aperture.enabled.value = p.surfaceMode === 'pocket' && selectedPocket ? 1 : 0;
+      if (selectedPocket) {
+        aperture.center.value.fromArray(selectedPocket.center);
+        aperture.direction.value.copy(camera.position).sub(aperture.center.value).normalize();
+        aperture.radius.value = Math.max(3.5, Math.min(9, Math.cbrt(selectedPocket.volume * 3 / (4 * Math.PI)) + 1));
       }
-      pocketMat.opacity = opaquePockets ? 1 : .025; chosenMat.opacity = opaquePockets ? 1 : .035;
-      chosenMat.color.setHex(wantsSurface ? 0x3692de : 0xafd8e2);
-      chosenMat.emissiveIntensity = wantsSurface ? .25 : .6; pocketMat.emissiveIntensity = wantsSurface ? .25 : .55;
+      for (const material of [wallMaterial, wallLineMaterial]) {
+        const clipped = wantsSurface && p.surfaceMode === 'cutaway';
+        if (!!material.clippingPlanes?.length !== clipped) { material.clippingPlanes = clipped ? [cutPlane] : []; material.needsUpdate = true; }
+      }
       if (p.reset !== lastReset) { lastReset = p.reset; controls.target.copy(center); camera.position.copy(defaultPosition); }
-      if (p.focus !== lastFocus) { lastFocus = p.focus; const pk = measurement?.pockets.find(x => x.id === p.selected); if (pk) { projected.copy(camera.position).sub(controls.target).normalize(); controls.target.set(pk.center[0], pk.center[1], pk.center[2]); camera.position.copy(controls.target).addScaledVector(projected, 28); } }
+      if (p.focus !== lastFocus) { lastFocus = p.focus; const pk = measurement?.pockets.find(x => x.id === p.selected); if (pk) { projected.copy(camera.position).sub(controls.target).normalize(); controls.target.set(pk.center[0], pk.center[1], pk.center[2]); camera.position.copy(controls.target).addScaledVector(projected, p.representation === 'complex' ? 42 : 28); } }
       // A protein trial can miss its intended site; show its actual location in
       // context instead of leaving an off-site candidate outside a cavity zoom.
       if (designGroup.visible && p.overlay?.workflow === 'protein-binder' && renderer.domElement.dataset.designFramed !== p.overlay.key) {
@@ -274,7 +341,7 @@ export default function ProteinViewer(props: Props) {
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); clearDesign(); surfaceWorker?.terminate(); surfaceGeometry.dispose(); surfaceMaterial.dispose(); observer.disconnect(); controls.dispose(); clearPockets(); for (const r of ribbons) r.mesh.geometry.dispose(); ribbonMat.dispose(); atoms.dispose(); atomGeo.dispose(); atomMat.dispose(); lineGeo.dispose(); lineMat.dispose(); pocketGeo.dispose(); pocketMat.dispose(); chosenMat.dispose(); glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove(); };
+    return () => { renderer.domElement.removeEventListener('pointerdown', onPointerDown); renderer.domElement.removeEventListener('pointerup', onPointerUp); cancelAnimationFrame(raf); clearDesign(); surfaceWorker?.terminate(); surfaceGeometry.dispose(); surfaceMaterial.dispose(); observer.disconnect(); controls.dispose(); clearPockets(); for (const r of ribbons) r.mesh.geometry.dispose(); ribbonMat.dispose(); atoms.dispose(); atomGeo.dispose(); atomMat.dispose(); lineGeo.dispose(); lineMat.dispose(); wallWorker.terminate(); wallMaterial.dispose(); wallLineMaterial.dispose(); renderer.dispose(); renderer.domElement.remove(); };
   }, [props.data.metadata.topologyHash, props.data.runId, props.data.pdbId]);
   const frame = props.data.frames[Math.max(0, Math.min(props.data.frames.length - 1, Math.floor(props.position)))];
   const measurement = latestAnalysisFrame(props.measurementFrame ? [props.measurementFrame] : [], frame);
@@ -283,5 +350,5 @@ export default function ProteinViewer(props: Props) {
   const currentStamp = frame ? { topology: props.data.metadata.topologyHash, run: props.data.runId, segment: frame.segmentId, seq: frame.seq, timePs: frame.timePs + (displayFraction ? displayFraction * (following.timePs - frame.timePs) : 0) } : undefined;
   const surfaceReady = !!currentStamp && surfaceMatches(surfaceStatus.stamp, currentStamp, props.playing && props.selected === null);
   const surfaceExact = surfaceReady && surfaceStatus.stamp?.seq === frame?.seq;
-  return <>{props.representation === 'surface' && <div className="surface-caption" role="status">{surfaceStatus.error || (!surfaceReady ? 'Building molecular surface…' : `Surface at ${surfaceStatus.stamp!.timePs.toFixed(2)} ps${surfaceStatus.stamp?.interpolated ? ' · interpolated' : !surfaceExact ? ' · updating' : ''}`)}<span>Smoothed envelope · display only</span></div>}<div ref={host} className="protein-canvas" /><div ref={labels} className="pocket-labels">{props.showPockets && measurement?.pockets.filter(p => p.persistent !== false).map(p => <button key={p.id} className={`pocket-pin ${props.selected === p.id ? 'selected' : ''}`} data-id={p.id} onClick={() => props.onSelect(p.id)} aria-label={`Select cavity ${p.id} measured at ${measurement.timePs} picoseconds`}><span />P{String(p.id).padStart(2, '0')}</button>)}</div>{error && <div role="alert" className="viewer-error">{error}</div>}</>;
+  return <>{(props.representation === 'surface' || props.representation === 'complex') && <div className="surface-caption" role="status">{surfaceStatus.error || (!surfaceReady ? 'Building molecular surface…' : `Surface at ${surfaceStatus.stamp!.timePs.toFixed(2)} ps${surfaceStatus.stamp?.interpolated ? ' · interpolated' : !surfaceExact ? ' · updating' : ''}`)}<span>{props.surfaceMode === 'pocket' ? 'Focused cutaway · display only' : 'Smoothed envelope · display only'}</span></div>}<div ref={host} className="protein-canvas" /><div ref={labels} className="pocket-labels">{props.showPockets && measurement?.pockets.filter(p => p.persistent !== false).map(p => <button key={p.id} className={`pocket-pin ${props.selected === p.id ? 'selected' : ''}`} data-id={p.id} onClick={() => props.onSelect(p.id)} aria-label={`Select cavity ${p.id} measured at ${measurement.timePs} picoseconds`}><span />P{String(p.id).padStart(2, '0')}</button>)}</div>{wallError && <div className="wall-error" role="status">{wallError}</div>}{error && <div role="alert" className="viewer-error">{error}</div>}</>;
 }

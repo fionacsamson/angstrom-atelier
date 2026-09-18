@@ -1,6 +1,6 @@
 /** Presentation-only Gaussian density. Distances, radii and origin are in Å. */
-export const SURFACE_RESOLUTION = 72;
-export const SURFACE_MAX_TRIANGLES = 60000;
+export const SURFACE_RESOLUTION = 96;
+export const SURFACE_MAX_TRIANGLES = 100000;
 export type SurfaceStamp = { topology: string; run?: string; segment?: string; seq: number; timePs: number; interpolated?: boolean };
 export type SurfaceRequest = { id: number; stamp: SurfaceStamp; xyz: Float32Array; radii: Float32Array };
 export type SurfaceResult = { id: number; stamp: SurfaceStamp; positions: Float32Array; normals: Float32Array; colors: Float32Array; elapsedMs: number; spacing: number; error?: string };
@@ -63,7 +63,7 @@ export function surfaceShading(positions: Float32Array, normals: Float32Array, f
     if (sx >= 0 && sx < resolution && field[bz * n2 + by * resolution + sx] >= 1) blocked += Math.abs(nx);
     if (sy >= 0 && sy < resolution && field[bz * n2 + sy * resolution + bx] >= 1) blocked += Math.abs(ny);
     if (sz >= 0 && sz < resolution && field[sz * n2 + by * resolution + bx] >= 1) blocked += Math.abs(nz);
-    const shade = 1 - .8 * blocked / (Math.abs(nx) + Math.abs(ny) + Math.abs(nz) || 1);
+    const shade = 1 - .45 * blocked / (Math.abs(nx) + Math.abs(ny) + Math.abs(nz) || 1);
     colors[i] = colors[i + 1] = colors[i + 2] = shade;
   }
   return colors;

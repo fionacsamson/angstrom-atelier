@@ -69,7 +69,7 @@ test('only explicitly marked fixtures may use heuristic measurement frames',()=>
 });
 
 const surfaceCode = ts.transpile(readFileSync(new URL('../lib/surface-field.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
-const { fillSurfaceField, toAngstroms, surfaceMatches, surfaceShading } = await import(`data:text/javascript;base64,${Buffer.from(surfaceCode).toString('base64')}`);
+const { fillSurfaceField, toAngstroms, surfaceMatches, surfaceShading, SURFACE_RESOLUTION, SURFACE_MAX_TRIANGLES } = await import(`data:text/javascript;base64,${Buffer.from(surfaceCode).toString('base64')}`);
 const { MarchingCubes } = await import('three/addons/objects/MarchingCubes.js');
 const { MeshBasicMaterial } = await import('three');
 function singleAtomSurface(offset=[0,0,0]) {
@@ -117,9 +117,9 @@ test('all pilot surfaces fit bounded meshes with finite display shading',()=>{
   const heavy=data.atoms.flatMap((a,i)=>a.element==='H'?[]:[i]);
   const xyz=new Float32Array(heavy.flatMap(i=>data.frames[0].xyz[i]));
   const radii=new Float32Array(heavy.map(i=>({C:1.7,N:1.55,O:1.52,S:1.8}[data.atoms[i].element]||1.7)));
-  const cubes=new MarchingCubes(72,new MeshBasicMaterial(),false,false,60000);cubes.isolation=1;
+  const cubes=new MarchingCubes(SURFACE_RESOLUTION,new MeshBasicMaterial(),false,false,SURFACE_MAX_TRIANGLES);cubes.isolation=1;
   const grid=fillSurfaceField(xyz,radii,cubes.field);cubes.update();
-  assert.ok(cubes.count>0&&cubes.count<=180000,`${id} fits the vertex budget`);
+  assert.ok(cubes.count>0&&cubes.count<=SURFACE_MAX_TRIANGLES*3,`${id} fits the vertex budget`);
   const colors=surfaceShading(cubes.positionArray.slice(0,cubes.count*3),cubes.normalArray.slice(0,cubes.count*3),cubes.field,grid.spacing);
   assert.ok(colors.every(v=>Number.isFinite(v)&&v>=.19&&v<=1));
   cubes.geometry.dispose();cubes.material.dispose();
@@ -137,7 +137,7 @@ test('late stream topology replaces the queued placeholder and retains only comp
 });
 
 const designCode = ts.transpile(readFileSync(new URL('../lib/design.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
-const { overlayMatches } = await import(`data:text/javascript;base64,${Buffer.from(designCode).toString('base64')}`);
+const { overlayMatches, siteRelation, observationKey } = await import(`data:text/javascript;base64,${Buffer.from(designCode).toString('base64')}`);
 test('predicted binder overlays require exact source frame, segment and topology', () => {
  const data = {runId:'run',metadata:{topologyHash:'topology'}};
  const overlay = {source:{runId:'run',segmentId:'one',frameSeq:20},topologyHash:'topology'};
@@ -148,4 +148,35 @@ test('predicted binder overlays require exact source frame, segment and topology
  assert.equal(overlayMatches(overlay,{...data,runId:'other'},frame(20),0),false);
  assert.equal(overlayMatches(overlay,{...data,metadata:{topologyHash:'other'}},frame(20),0),false);
  assert.equal(overlayMatches(null,data,frame(20),0),false);
+});
+
+test('candidate discovery distinguishes exact and related frames without mixing identities', () => {
+ const source={runId:'run',segmentId:'one',frameSeq:20,pocketId:7,topologyHash:'semantic',topologySha256:'different-file-hash'};
+ const site={runId:'run',segmentId:'one',frameSeq:20,pocketId:7,topologyHash:'semantic'};
+ assert.equal(siteRelation(source,site),'exact');
+ assert.equal(siteRelation(source,{...site,frameSeq:40}),'related');
+ for (const [key,value] of [['runId','other'],['segmentId','other'],['pocketId',8],['topologyHash','other']]) assert.equal(siteRelation(source,{...site,[key]:value}),null);
+ assert.equal(siteRelation(source,{...site,topologyHash:undefined}),null);
+ assert.equal(siteRelation({...source,topologyHash:undefined},site),null);
+ assert.notEqual(observationKey(site),observationKey({...site,pocketId:8}));
+});
+const cavityCode = ts.transpile(readFileSync(new URL('../lib/cavity-walls.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
+const { cavityWallMask, wallContours } = await import('data:text/javascript;base64,' + Buffer.from(cavityCode).toString('base64'));
+test('cavity wall mask respects measured radii, overlaps and negative coordinates', () => {
+ const xyz=new Float32Array([-4,0,0, -1,0,0, 3,0,0, 10,0,0]);
+ const sites=[{id:1,points:[[-4,0,0],[-1,0,0]],radii:[1,2]}];
+ const original=JSON.stringify(sites);
+ const result=cavityWallMask(xyz,sites,1);
+ assert.equal(result.mask[0],1);assert.equal(result.mask[1],1);assert.equal(result.mask[2],0);assert.equal(result.mask[3],0);
+ assert.deepEqual(result.mask,result.chosen);assert.equal(JSON.stringify(sites),original);
+ assert.ok(cavityWallMask(new Float32Array([-1.5,0,0]),[{id:2,points:[[0,0,0]],radii:[2]}],null).mask[0]===1);
+ assert.ok(cavityWallMask(xyz,[],null).mask.every(v=>v===0));
+});
+test('site contour follows triangle interior and has no internal overlap seam', () => {
+ const xyz=new Float32Array([0,0,0, 2,0,0, 0,2,0]);
+ const lines=wallContours(xyz,new Float32Array([1,0,0]));
+ assert.equal(lines.length,6);assert.ok([...lines].every(Number.isFinite));
+ assert.deepEqual([...lines],[1,0,0,0,1,0]);
+ assert.equal(wallContours(xyz,new Float32Array([1,1,1])).length,0);
+ assert.equal(wallContours(new Float32Array(),new Float32Array()).length,0);
 });

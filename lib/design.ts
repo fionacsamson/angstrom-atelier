@@ -16,3 +16,16 @@ export function overlayMatches(overlay: CandidateOverlay | null | undefined, dat
 }
 
 export function candidateName(c: DesignCandidate): string { return c.name === 'BRICS product' ? `Designed fragment ${c.id.split('-').at(-1)}` : c.name || c.id; }
+
+export type SiteObservation = { runId?: string; segmentId?: string; frameSeq?: number; pocketId?: number; topologyHash?: string };
+/** Pocket numbers are scoped to their trajectory and segment, not the protein. */
+export function siteRelation(source: DesignSource, site: SiteObservation): 'exact' | 'related' | null {
+  const hash = source.topologyHash;
+  if (!site.runId || !site.segmentId || !site.topologyHash || site.frameSeq === undefined || site.pocketId === undefined ||
+    source.runId !== site.runId || source.segmentId !== site.segmentId || source.pocketId !== site.pocketId || hash !== site.topologyHash) return null;
+  return source.frameSeq === site.frameSeq ? 'exact' : 'related';
+}
+
+export function observationKey(site: SiteObservation): string {
+  return JSON.stringify([site.runId, site.segmentId, site.frameSeq, site.pocketId, site.topologyHash]);
+}

@@ -295,9 +295,16 @@ class DesignService:
             raise KeyError(design_id)
         return run
 
-    def list(self, include_results: bool = False) -> list[dict]:
+    def list(self, include_results: bool = False, target_id: str | None = None,
+             source_run_id: str | None = None, pocket_id: int | None = None) -> list[dict]:
+        clauses = ["json_extract(config,'$.workerPhase')='design'"]
+        params = []
+        for field, value in (("targetId", target_id), ("sourceRunId", source_run_id), ("pocketId", pocket_id)):
+            if value is not None:
+                clauses.append(f"json_extract(config,'$.{field}')=?")
+                params.append(value)
         with self.store.connect() as db:
-            ids = [row["id"] for row in db.execute("SELECT id FROM runs WHERE json_extract(config,'$.workerPhase')='design' ORDER BY created DESC LIMIT 100")]
+            ids = [row["id"] for row in db.execute("SELECT id FROM runs WHERE " + " AND ".join(clauses) + " ORDER BY created DESC LIMIT 100", params)]
         return [self.get(design_id, include_result=include_results) for design_id in ids]
 
     def _cached(self, run_id: str, path: str) -> bytes | None:

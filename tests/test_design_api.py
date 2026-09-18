@@ -212,3 +212,18 @@ def test_uncertain_design_launch_is_listed_and_can_recover_without_second_dispat
     recovered = client.get(f"/api/designs/{job['runId']}", headers=headers).json()
     assert recovered['status'] == 'completed'
     assert len(transport.launches) == 1
+
+def test_design_history_filters_before_limit_and_keeps_sources_separate(api_fixture):
+    app, client, headers, request, bridge, transport = api_fixture
+    response = client.post('/api/designs', json=request, headers=headers)
+    assert response.status_code == 201
+    identifier = response.json()['runId']
+    def listed(**query):
+        response = client.get('/api/designs', params=query, headers=headers)
+        assert response.status_code == 200
+        return [job['runId'] for job in response.json()]
+    assert listed(targetId='3DMV', sourceRunId=request['sourceRunId'], pocketId=7) == [identifier]
+    assert listed(targetId='1M47') == []
+    assert listed(sourceRunId='different-run') == []
+    assert listed(pocketId=8) == []
+    assert listed(targetId="' OR 1=1 --") == []

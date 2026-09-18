@@ -402,3 +402,92 @@ button svg, a svg { flex-shrink: 0; }
 .design-seed summary { cursor: pointer; }
 .design-seed label { margin-top: 10px; }
 .design-seed input { display: block; width: 100%; margin-top: 6px; padding: 9px; border: 1px solid #d4d9e2; border-radius: 8px; background: white; color: var(--text); }
+
+/* One molecular stage and a scrollable, source-matched candidate gallery. */
+.studio-surface { background: radial-gradient(ellipse at 48% 45%, #d1daf8 0%, #b5c1ea 48%, #8597d0 100%); border-color: #b1bdde; --stage-muted: #364974; --stage-text: #25365c; }
+.studio-surface .viewer-metadata, .studio-surface .viewer-metadata span:first-child, .studio-surface .viewer-metadata [data-measurement-frame], .studio-surface .surface-caption { color: #263958; }
+.studio-surface .surface-caption > span { color: #415678; }
+.studio-surface .viewer-tools, .studio-surface .representation-control, .studio-surface .surface-controls { background: #f1f4ffc9; border-color: #ffffff80; box-shadow: 0 5px 22px #334a7c14; }
+.studio-surface .viewer-tools button, .studio-surface .representation-control button, .studio-surface .surface-controls label { color: #35476a; }
+.studio-surface .representation-control button.active, .studio-surface .viewer-tools button.active { background: #fff; color: #243660; box-shadow: 0 2px 8px #27385418; }
+.studio-surface .surface-controls select { color-scheme: light; background: #f8faff; color: #263e66; border-color: #aebcdf; }
+.studio-surface .candidate-viewer-badge { background: #faf5ebed; color: #714c1c; border-color: #d5bc90; bottom: 145px; }
+.studio-surface .candidate-viewer-badge > span, .studio-surface .candidate-viewer-badge button { color: #826742; }
+.studio-surface .candidate-viewer-badge > span:first-child { background: #dca245; }
+.studio-surface .surface-controls { bottom: 88px; }
+.studio-surface .preview-note, .studio-surface .preview-note strong { color: #263e66; }
+.studio-surface .pocket-pin { box-shadow: 0 3px 12px #394b7525; }
+.resume-exploration { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; color: var(--accent); background: #ecf3ff; font-size: 14px; }
+.site-observation { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.site-observation > summary, .design-config > summary { cursor: pointer; font-size: 14px; font-weight: 500; }
+.site-observation .site-metrics { margin-top: 16px; }
+.selected-site { margin: 20px 0 16px; }
+.selected-site h3 { font-size: 27px; margin: 8px 0; }
+.design-section { margin-top: 16px; padding-top: 16px; }
+.design-job { margin-top: 12px; padding-top: 0; border-top: 0; }
+.design-job > .method-caption { margin-top: 8px; }
+.design-job > .prediction-note { font-size: 13px; margin: 12px 0; padding: 0; background: none; color: #64718a; }
+.design-config { margin-top: 20px; border: 1px solid #dfe4ed; border-radius: 12px; padding: 14px; background: #f9fafe; }
+.design-config h4 { font-size: 18px; }
+.gallery-empty { font-size: 14px; color: var(--muted); line-height: 1.6; padding: 18px 0; }
+.candidate-gallery { max-height: min(58dvh, 640px); min-height: 210px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 3px 6px 3px 3px; border-radius: 14px; }
+.molecule-card { min-width: 0; border: 1px solid #dce2ef; border-radius: 15px; overflow: hidden; background: white; }
+.molecule-card.selected { border-color: #577cdb; box-shadow: 0 0 0 2px #577cdb25; }
+.molecule-preview { position: relative; display: block; width: 100%; padding: 0; height: 174px; background: radial-gradient(ellipse at center, #fafbff, #e5eafa); border-radius: 0; overflow: hidden; }
+.molecule-preview:hover:not(:disabled) { background: radial-gradient(ellipse at center, #fff, #dbe4fa); }
+.molecule-preview canvas { display: block; width: 100%; height: 174px; pointer-events: none; }
+.preview-tag { position: absolute; left: 12px; top: 11px; color: #5a6988; font-size: 12px; }
+.preview-action { display: grid; place-items: center; position: absolute; bottom: 10px; right: 10px; width: 29px; height: 29px; background: #ffffffc9; color: #5979b7; border-radius: 8px; }
+.preview-fallback { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: #56617a; }
+.molecule-card-body { padding: 13px 14px; }
+.molecule-card-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; }
+.molecule-card-title strong { font-weight: 600; overflow-wrap: anywhere; }
+.molecule-card-title > span { font-size: 12px; color: #426bc2; white-space: nowrap; }
+.molecule-score { font-size: 17px; margin: 8px 0 10px; font-variant-numeric: tabular-nums; }
+.molecule-score > span { font-size: 12px; color: #737d8e; }
+.candidate-failed { color: #916325; font-size: 13px; line-height: 1.5; padding: 8px; background: #fff3e1; border-radius: 7px; }
+.candidate-details { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+.candidate-details summary { cursor: pointer; }
+.candidate-details code { display: block; overflow-wrap: anywhere; font-size: 12px; margin-top: 10px; }
+.candidate-download { display: flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13px; padding: 8px 0 0; min-height: 32px; }
+.design-history > button { min-height: 48px; }
+@media (min-width: 1201px) {
+  .workspace { grid-template-columns: 220px minmax(0, 1fr) 330px; }
+  .inspector { padding: 26px 20px; }
+  .main-surface { padding: 24px 20px; }
+}
+@media (min-width: 721px) and (max-width: 1200px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 300px; height: auto; }
+  .target-sidebar { grid-column: 1 / -1; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px 24px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .sidebar-heading, .target-sidebar > h1, .sidebar-intro, .target-description { display: none; }
+  .target-sidebar > .search { grid-column: 1; grid-row: 1; margin: 0; }
+  .target-sidebar > .add-protein { grid-column: 1; grid-row: 2; margin: 0; }
+  .target-list { grid-column: 2; grid-row: 1 / 3; margin: 0; display: flex; overflow: auto; gap: 14px; }
+  .library-group { flex-direction: row; flex-shrink: 0; align-items: center; gap: 4px; }
+  .library-group > .eyebrow { display: none; }
+  .target-item { min-width: 145px; padding: 13px; }
+  .target-glyph { display: none; }
+  .sidebar-bottom { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0; padding: 4px 0 0; border: 0; }
+  .sidebar-bottom .compute-heading, .sidebar-bottom .budget-track, .sidebar-bottom .budget-note, .sidebar-bottom > .text-button { display: none; }
+  .sidebar-bottom .compute-status, .sidebar-bottom .budget-line { margin: 0; font-size: 12px; }
+  .sidebar-bottom .budget-line { gap: 10px; }
+  .sidebar-bottom .launch-button { width: auto; min-height: 34px; margin: 0 0 0 auto; padding: 8px 13px; font-size: 13px; }
+  .main-surface { position: sticky; top: 0; align-self: start; height: calc(100dvh - 12px); min-height: 700px; padding: 20px 18px; }
+  .viewer-wrap { min-height: 390px; }
+  .inspector { grid-column: auto; padding: 22px 18px; border-top: 0; border-left: 1px solid var(--line); }
+  .site-metrics { grid-template-columns: 1fr 1fr; }
+  .viewer-heading { gap: 10px; margin-bottom: 15px; }
+  .viewer-heading h2 { font-size: 25px; }
+  .representation-control button { padding: 6px 8px; font-size: 12px; }
+}
+@media (max-width: 720px) {
+  .candidate-gallery { max-height: 560px; }
+  .studio-surface .surface-controls { bottom: 114px; }
+  .studio-surface .candidate-viewer-badge { bottom: 171px; }
+  .studio-surface .representation-control { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .studio-surface .surface-caption { right: 70px; }
+}
+
+.studio-surface .pocket-pin.selected { transform: translate(-50%, -180%); }
+.wall-error { position: absolute; left: 20px; right: 70px; top: 126px; z-index: 3; color: #78591f; background: #fff4dfd9; border-radius: 7px; padding: 8px; font-size: 12px; }
+.timeline-footer .resume-exploration { width: auto; height: auto; min-height: 36px; flex-shrink: 0; white-space: nowrap; padding: 8px 12px; }
