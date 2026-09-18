@@ -288,7 +288,7 @@ export default function Home() {
   function resumeExploration() {
     selectionEpoch.current++; setOverlay(null); setSelected(null);
     const saved = exploration.current;
-    if (saved && saved.data.pdbId === data?.pdbId) { setData(saved.data); setRun(saved.run); setPosition(saved.position); setPlaying(true); exploration.current = null; }
+    if (saved && saved.data.pdbId === data?.pdbId) { setData(saved.data); setRun(saved.run); setPosition(saved.position >= (saved.data.frames.at(-1)?.seq ?? 0) ? saved.data.frames[0].seq : saved.position); setPlaying(true); exploration.current = null; }
     else if (hasStarter) void loadStarter();
     else if (data?.runId) void openRun(runs.find(r => r.runId === data.runId) || { runId: data.runId, targetId, status: 'completed', phase: 'production' });
   }

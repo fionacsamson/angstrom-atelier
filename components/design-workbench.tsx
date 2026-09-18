@@ -84,7 +84,7 @@ export default function DesignWorkbench(p: Props) {
     <div className="design-title"><span className="eyebrow">Candidate binders</span><FlaskConical size={16} /></div>
 
     {job && <div className="design-job" aria-live="polite">
-      <div className="design-job-title"><strong>{candidates.length ? candidates.length + ' candidates' : job.workflow === 'small-molecule' ? 'Fragment design' : 'Protein design'}</strong><span className="design-status">{job.status.replaceAll('_', ' ')}</span></div>
+      <div className="design-job-title"><strong>{candidates.length ? candidates.length + (candidates.length === 1 ? ' candidate' : ' candidates') : job.workflow === 'small-molecule' ? 'Fragment design' : 'Protein design'}</strong><span className="design-status">{job.status.replaceAll('_', ' ')}</span></div>
       <p className="method-caption">P{job.source.pocketId} · {job.source.timePs.toFixed(2)} ps · frame {job.source.frameSeq}{relation === 'related' && <><br /><strong>Another conformation of this site.</strong> Selecting a candidate opens its original frame.</>}</p>
       {DESIGN_ACTIVE.has(job.status) && <><p className="design-progress"><LoaderCircle size={14} className="spin" />{job.metadata?.designProgress?.message || job.metadata?.designProgress?.stage || 'Waiting for cloud results…'}</p><button className="text-button" onClick={() => void cancel()} disabled={!!busy}><Square size={12} /> Stop design</button>{['cancelling', 'stopping'].includes(job.status) && <button className="text-button" onClick={() => void cancel(true)} disabled={!!busy}>Force stop</button>}</>}
       {job.error && <p className="import-error">{job.error}</p>}
