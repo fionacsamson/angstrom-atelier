@@ -1,6 +1,6 @@
 import { Color, MeshBasicMaterial } from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { fillSurfaceField, surfaceShading, toAngstroms, SURFACE_MAX_TRIANGLES, SURFACE_RESOLUTION, type SurfaceRequest } from '../lib/surface-field';
+import { boundedSurface, surfaceShading, toAngstroms, SURFACE_MAX_TRIANGLES, SURFACE_RESOLUTION, type SurfaceRequest } from '../lib/surface-field';
 import { cavityWallMask, wallContours, type WallSite } from '../lib/cavity-walls';
 
 const cubes = new MarchingCubes(SURFACE_RESOLUTION, new MeshBasicMaterial(), false, false, SURFACE_MAX_TRIANGLES);
@@ -8,11 +8,9 @@ cubes.isolation = 1;
 self.onmessage = (event: MessageEvent<SurfaceRequest & { sites: WallSite[]; selected: number | null }>) => {
   const request = event.data;
   try {
-    const grid = fillSurfaceField(request.xyz, request.radii, cubes.field);
-    cubes.normal_cache.fill(0); cubes.update();
-    if (cubes.count > SURFACE_MAX_TRIANGLES * 3) throw new Error('Cavity wall mesh exceeds display limit.');
+    const grid = boundedSurface(cubes, request.xyz, request.radii);
     const positions = cubes.positionArray.slice(0, cubes.count * 3), normals = cubes.normalArray.slice(0, cubes.count * 3);
-    const shades = surfaceShading(positions, normals, cubes.field, grid.spacing);
+    const shades = surfaceShading(positions, normals, cubes.field, grid.spacing, grid.resolution);
     toAngstroms(positions, grid.origin, grid.side);
     const { mask, chosen } = cavityWallMask(positions, request.sites, request.selected);
     const p: number[] = [], n: number[] = [], c: number[] = [];

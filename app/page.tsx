@@ -286,7 +286,7 @@ export default function Home() {
     if (window.innerWidth <= 720) requestAnimationFrame(() => document.querySelector('.viewer-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
   }
   function resumeExploration() {
-    selectionEpoch.current++; setOverlay(null); setSelected(null);
+    selectionEpoch.current++; setOverlay(null); setSelected(null); setSurfaceMode('solid');
     const saved = exploration.current;
     if (saved && saved.data.pdbId === data?.pdbId) { setData(saved.data); setRun(saved.run); setPosition(saved.position >= (saved.data.frames.at(-1)?.seq ?? 0) ? saved.data.frames[0].seq : saved.position); setPlaying(true); exploration.current = null; }
     else if (hasStarter) void loadStarter();

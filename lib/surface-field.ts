@@ -5,6 +5,17 @@ export type SurfaceStamp = { topology: string; run?: string; segment?: string; s
 export type SurfaceRequest = { id: number; stamp: SurfaceStamp; xyz: Float32Array; radii: Float32Array };
 export type SurfaceResult = { id: number; stamp: SurfaceStamp; positions: Float32Array; normals: Float32Array; colors: Float32Array; elapsedMs: number; spacing: number; error?: string };
 
+/** Retry dense conformations at a coarser display resolution within the same buffer cap. */
+export function boundedSurface(cubes: { resolution: number; field: Float32Array; normal_cache: Float32Array; count: number; isolation: number; init: (n: number) => void; update: () => void }, xyz: Float32Array, radii: Float32Array) {
+  for (;;) {
+    const grid = fillSurfaceField(xyz, radii, cubes.field, cubes.resolution);
+    cubes.isolation = 1; cubes.normal_cache.fill(0); cubes.update();
+    if (cubes.count <= SURFACE_MAX_TRIANGLES * 3) return { ...grid, resolution: cubes.resolution };
+    if (cubes.resolution <= 40) throw new Error('Surface exceeds the bounded display mesh.');
+    cubes.init(Math.max(40, cubes.resolution - 16));
+  }
+}
+
 /** Lag is permitted only during forward playback, never for exact-frame inspection. */
 export function surfaceMatches(source: SurfaceStamp | undefined, current: SurfaceStamp, allowLag: boolean) {
   return !!source && source.topology === current.topology && source.run === current.run && source.segment === current.segment &&

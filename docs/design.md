@@ -42,3 +42,4 @@ Selecting a site enables **Focused cutaway**, a camera-facing cylindrical apertu
 Validation covers identity matching (including distinguishing the full-file checksum from the scientific topology hash), contour interpolation, sphere radii/overlap/negative coordinates, safe filtered job discovery, type checking and production build. Browser checks use saved public-target results; no new paid calculation is required for this interface change.
 
 The September 18 surface renderer uses a bounded 96³ field and 100,000-triangle cap, with gentler density shading to keep close cavity views smooth. These supersede the earlier 72³/60,000 display settings.\n
+Dense conformations automatically retry at a coarser grid (down to 40³) within that same triangle budget. Both the moving envelope and measured-wall worker use this fallback. Regression checks decode the bundled MD frames 380 and 399 for all three starter proteins and verify finite, bounded meshes.\n

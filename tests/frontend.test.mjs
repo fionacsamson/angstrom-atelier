@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { gunzipSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 const code = ts.transpile(readFileSync(new URL('../lib/molecular.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
@@ -69,7 +70,7 @@ test('only explicitly marked fixtures may use heuristic measurement frames',()=>
 });
 
 const surfaceCode = ts.transpile(readFileSync(new URL('../lib/surface-field.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
-const { fillSurfaceField, toAngstroms, surfaceMatches, surfaceShading, SURFACE_RESOLUTION, SURFACE_MAX_TRIANGLES } = await import(`data:text/javascript;base64,${Buffer.from(surfaceCode).toString('base64')}`);
+const { fillSurfaceField, toAngstroms, surfaceMatches, surfaceShading, boundedSurface, SURFACE_RESOLUTION, SURFACE_MAX_TRIANGLES } = await import(`data:text/javascript;base64,${Buffer.from(surfaceCode).toString('base64')}`);
 const { MarchingCubes } = await import('three/addons/objects/MarchingCubes.js');
 const { MeshBasicMaterial } = await import('three');
 function singleAtomSurface(offset=[0,0,0]) {
@@ -179,4 +180,27 @@ test('site contour follows triangle interior and has no internal overlap seam', 
  assert.deepEqual([...lines],[1,0,0,0,1,0]);
  assert.equal(wallContours(xyz,new Float32Array([1,1,1])).length,0);
  assert.equal(wallContours(new Float32Array(),new Float32Array()).length,0);
+});
+
+test('dense measured MD frames retain a bounded surface through adaptive resolution', () => {
+ for (const id of ['1UBQ','1M47','3DMV']) {
+  const data=JSON.parse(gunzipSync(readFileSync(new URL('../references/library/'+id+'.json.gz',import.meta.url))));
+  const atoms=data.topology.atoms, width=atoms.length*3, plane=width*data.frames.length;
+  const packed=Buffer.from(data.coordinatesBase64,'base64'), bits=new Uint32Array(width), values=new Float32Array(bits.buffer);
+  const heavy=atoms.flatMap((a,i)=>a.element==='H'?[]:[i]);
+  const radii=new Float32Array(heavy.map(i=>({C:1.7,N:1.55,O:1.52,S:1.8}[atoms[i].element]||1.7)));
+  for(let f=0;f<data.frames.length;f++){
+   for(let i=0;i<width;i++){const at=f*width+i;bits[i]^=(packed[at]|packed[plane+at]<<8|packed[plane*2+at]<<16|packed[plane*3+at]<<24)>>>0;}
+   if(f!==380 && f!==399)continue;
+   const xyz=new Float32Array(heavy.flatMap(i=>[values[i*3],values[i*3+1],values[i*3+2]]));
+   const cubes=new MarchingCubes(SURFACE_RESOLUTION,new MeshBasicMaterial(),false,false,SURFACE_MAX_TRIANGLES);
+   const warn=console.warn;let grid;
+   try {console.warn=()=>{};grid=boundedSurface(cubes,xyz,radii);} finally {console.warn=warn;}
+   assert.ok(cubes.count>0&&cubes.count<=SURFACE_MAX_TRIANGLES*3,id+' frame '+f+' stays renderable');
+   assert.ok(grid.resolution>=40 && grid.resolution<=SURFACE_RESOLUTION);
+   const colors=surfaceShading(cubes.positionArray.slice(0,cubes.count*3),cubes.normalArray.slice(0,cubes.count*3),cubes.field,grid.spacing,grid.resolution);
+   assert.ok(colors.every(Number.isFinite));
+   cubes.geometry.dispose();cubes.material.dispose();
+  }
+ }
 });
