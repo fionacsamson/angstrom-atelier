@@ -212,6 +212,10 @@ export default function Home() {
     return () => { cancelled = true; clearTimeout(retry); socket?.close(); setConnected(false); };
   }, [run?.runId]);
 
+  useEffect(() => {
+    if (selected === null) setSurfaceMode(mode => mode === 'pocket' ? 'solid' : mode);
+  }, [selected]);
+
   useEffect(() => { if (data?.frames.length && position < firstSeq) setPosition(firstSeq); }, [data?.frames.length, firstSeq, position]);
 
   useEffect(() => {
@@ -261,7 +265,10 @@ export default function Home() {
   function selectSite(p: Pocket, f: Frame | undefined = measurementFrame) {
     const source = exactSiteSelection(f, p.id);
     if (!source) return;
-    selectionEpoch.current++; setOverlay(null); setPlaying(false); setPosition(source.frameSeq); setSelected(source.pocketId); setSurfaceMode('pocket'); setFocus(v => v + 1);
+    selectionEpoch.current++; setOverlay(null); setPlaying(false); setPosition(source.frameSeq); setSelected(source.pocketId); setSurfaceMode('solid'); setFocus(v => v + 1);
+  }
+  function hideCandidate() {
+    selectionEpoch.current++; setOverlay(null); setSurfaceMode('solid');
   }
   async function save() {
     const source = selectedMeasurement?.frame ?? frame;
@@ -340,9 +347,9 @@ export default function Home() {
       <section className="main-surface" aria-label="Protein exploration">
         <div className="viewer-heading"><div><div className="breadcrumb">{target.builtin ? 'Starter collection' : 'My proteins'} <span>/</span> {target.pdbId}</div><h2>{target.name}<span>{target.species}</span></h2></div><div className={`mode-badge ${running ? 'live' : ''}`}><span />{frameMode}</div></div>
         <div className={"viewer-wrap" + (representation === 'complex' ? ' studio-surface' : '')}>
-          <div className="viewer-metadata"><span>Chain {target.chain.trim() || '(blank)'}</span><span>{data?.caIndices.length || '—'} residues</span><span>Ångström scale</span>{showPockets && measurementFrame && <span data-measurement-frame={measurementFrame.seq} title="Stored pocket geometry is held from this analysis frame while the protein moves. Select a site to inspect its exact conformation.">{isFixture ? 'Heuristic sites' : 'Cavity walls'} measured at {measurementFrame.timePs.toFixed(2)} ps{measurementFrame.seq !== frame?.seq || position % 1 !== 0 ? ' · held geometry' : ''}</span>}</div>
+          <div className="viewer-metadata"><span>Chain {target.chain.trim() || '(blank)'}</span><span>{data?.caIndices.length || '—'} residues</span><span>Ångström scale</span>{showPockets && measurementFrame && <span data-measurement-frame={measurementFrame.seq} title="Highlights follow nearby atoms between analysis frames; their movement is a display approximation. Select a site to inspect the exact measured conformation.">{isFixture ? 'Heuristic sites' : 'Cavity walls'} measured at {measurementFrame.timePs.toFixed(2)} ps{measurementFrame.seq !== frame?.seq || position % 1 !== 0 ? ' · motion-tracked highlight' : ''}</span>}</div>
           {data?.frames.length ? <ProteinViewer data={data} position={displayPosition} measurementFrame={measurementFrame} selected={selected} onSelect={id => { const source = exactSiteSelection(measurementFrame, id); if (source) selectSite(source.pocket, source.frame); }} showPockets={showPockets} representation={representation} surfaceMode={surfaceMode} cutDepth={cutDepth} playing={playing} rotate={rotate} reset={reset} focus={focus} onFps={setFps} overlay={overlay} /> : <div className="canvas-loading"><LoaderCircle className="spin" /><span>{run ? 'Waiting for fresh simulation frames' : 'Loading deposited coordinates'}</span></div>}
-          {overlayMatches(overlay, data || { runId: undefined, metadata: { source: '', topologyHash: '' } }, frame, position % 1) && overlay && <div className="candidate-viewer-badge"><span /><strong>{overlay.name}</strong><span>Predicted {overlay.workflow === 'small-molecule' ? 'pose' : 'binder'} · frame held</span><button onClick={() => setOverlay(null)} aria-label="Hide predicted candidate"><X size={14} /></button></div>}
+          {overlayMatches(overlay, data || { runId: undefined, metadata: { source: '', topologyHash: '' } }, frame, position % 1) && overlay && <div className="candidate-viewer-badge"><span /><strong>{overlay.name}</strong><span>Predicted {overlay.workflow === 'small-molecule' ? 'pose' : 'binder'} · frame held</span><button onClick={hideCandidate} aria-label="Hide predicted candidate"><X size={14} /></button></div>}
           <div className="viewer-tools" aria-label="Viewer controls"><button className={rotate ? 'active' : ''} onClick={() => setRotate(v => !v)} aria-label="Toggle camera rotation" aria-pressed={rotate}><RotateCcw size={18} /></button><button onClick={() => setReset(v => v + 1)} aria-label="Reset camera"><Maximize2 size={18} /></button><span /><button className={showPockets ? 'active' : ''} onClick={() => setShowPockets(v => !v)} aria-label="Toggle cavity overlays" aria-pressed={showPockets}><Layers3 size={18} /></button></div>
           {(representation === 'surface' || representation === 'complex') && <div className="surface-controls"><label>Surface view<select aria-label="Surface visibility" value={surfaceMode} onChange={e => setSurfaceMode(e.target.value)}><option value="solid">Solid</option><option value="pocket" disabled={selected === null}>Focused cutaway</option><option value="translucent">See-through</option><option value="cutaway">Cutaway</option></select></label>{surfaceMode === 'cutaway' && <label className="cut-depth">Depth<input type="range" min="15" max="85" value={cutDepth} onChange={e => setCutDepth(Number(e.target.value))} aria-label="Cutaway depth" /></label>}</div>}
           <div className={`viewer-bottom ${representation === 'surface' ? 'with-surface' : ''}`}><div className="representation-control" role="group" aria-label="Molecule representation">{['complex', 'ribbon', 'sticks', 'spacefill', 'surface'].map(r => <button key={r} className={representation === r ? 'active' : ''} onClick={() => setRepresentation(r)} aria-pressed={representation === r}>{r === 'complex' ? 'Studio' : r === 'surface' ? 'Molecular surface' : r === 'spacefill' ? 'Surface atoms' : r[0].toUpperCase() + r.slice(1)}</button>)}</div><span className="viewer-hint">Drag to rotate <i /> Scroll to zoom</span></div>
@@ -359,7 +366,7 @@ export default function Home() {
         <div className="inspector-heading"><span className="eyebrow">Site explorer</span><span className="count-badge">{measurementFrame?.pockets.filter(p => p.persistent !== false).length || 0}</span></div>
         {pocket && inspectionFrame ? <>
           <div className="selected-site"><span className="pocket-symbol" /><span className="eyebrow">Selected cavity</span><h3>P{String(pocket.id).padStart(2, '0')}<span>{pocket.label || 'Geometric candidate'}</span></h3><p>Observed at {inspectionFrame.timePs.toFixed(2)} ps · frame {inspectionFrame.seq}</p></div>
-        <DesignWorkbench targetId={targetId} runId={data?.runId} topologyHash={data?.metadata.topologyHash} frame={inspectionFrame} pocket={pocket} online={online} overlay={overlay} onPreview={previewCandidate} onHide={() => setOverlay(null)} onBudgetChange={refreshService} onExport={() => void save()} exportBusy={busy === 'export'} />
+        <DesignWorkbench targetId={targetId} runId={data?.runId} topologyHash={data?.metadata.topologyHash} frame={inspectionFrame} pocket={pocket} online={online} overlay={overlay} onPreview={previewCandidate} onHide={hideCandidate} onBudgetChange={refreshService} onExport={() => void save()} exportBusy={busy === 'export'} />
           <details className="site-observation"><summary>Site measurements & residues</summary>
           <div className="site-metrics"><div><span>Volume</span><strong>{Math.round(pocket.volume)} <small>Å³</small></strong></div><div><span>Lining residues</span><strong>{pocket.residues.length}</strong></div><div><span>Observed persistence</span><strong>{pocket.persistence === undefined ? '—' : `${Math.round(pocket.persistence * 100)}%`}</strong></div><div><span>Volume change</span><strong>{pocket.deltaVolume == null ? '—' : `${pocket.deltaVolume > 0 ? '+' : ''}${Math.round(pocket.deltaVolume)} Å³`}</strong></div></div>
           <button className="focus-button" onClick={() => setFocus(v => v + 1)}><Crosshair size={15} /> Focus on this site</button>
@@ -371,12 +378,12 @@ export default function Home() {
 
           </details>
         </> : <>
-          <div className="site-empty"><div className="empty-site-icon"><Crosshair size={30} strokeWidth={1} /><span /></div><h3>{isPreview ? 'Explore potential sites' : 'Explore an opening'}</h3><p>{isPreview ? 'Cavities will appear here as simulation frames are analyzed. Select one to look closer.' : 'Select an outlined site in the viewer or choose an observation below.'}</p></div>
+          <div className="site-empty"><div className="empty-site-icon"><Crosshair size={30} strokeWidth={1} /><span /></div><h3>{isPreview ? 'Explore potential sites' : 'Explore an opening'}</h3><p>{isPreview ? 'Cavities will appear here as simulation frames are analyzed. Select one to look closer.' : 'Select a highlighted site in the viewer or choose an observation below.'}</p></div>
           {siteHistory.length > 0 ? <div className="site-list"><span className="eyebrow">Observed in this window</span>{siteHistory.slice(0, 10).map(({ pocket: p, frame: f }) => <button key={p.id} onClick={() => selectSite(p, f)}><span className="site-dot" /><span><strong>P{String(p.id).padStart(2, '0')}</strong><small>{f.timePs.toFixed(1)} ps · {p.residues.length} residues</small></span><span>{Math.round(p.volume)}<small> Å³</small></span><ChevronRight size={14} /></button>)}</div> : <div className="observation-note"><span className="eyebrow">What counts as a site?</span><p>A measured region of empty space. We track its shape and surrounding residues across actual simulation frames.</p><p>A pocket opening is an observation to investigate, not a promise of binding.</p></div>}
           {data?.runId && frame && <button className="export-snapshot" onClick={() => void save()} disabled={!!busy}><ArrowDownToLine size={15} /> Export this conformation</button>}
         </>}
 
-        {!pocket && <DesignWorkbench targetId={targetId} runId={data?.runId} topologyHash={data?.metadata.topologyHash} frame={inspectionFrame} pocket={pocket} online={online} overlay={overlay} onPreview={previewCandidate} onHide={() => setOverlay(null)} onBudgetChange={refreshService} onExport={() => void save()} exportBusy={busy === 'export'} />}
+        {!pocket && <DesignWorkbench targetId={targetId} runId={data?.runId} topologyHash={data?.metadata.topologyHash} frame={inspectionFrame} pocket={pocket} online={online} overlay={overlay} onPreview={previewCandidate} onHide={hideCandidate} onBudgetChange={refreshService} onExport={() => void save()} exportBusy={busy === 'export'} />}
         <div className="inspector-foot"><BookOpen size={14} /><button onClick={() => setPanel('method')}>Read the experimental protocol</button></div>
       </aside>
     </div>

@@ -1,3 +1,4 @@
+import { cavityWallMask } from '../lib/cavity-walls';
 import { MeshBasicMaterial } from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { boundedSurface, surfaceShading, toAngstroms, SURFACE_MAX_TRIANGLES, SURFACE_RESOLUTION, type SurfaceRequest, type SurfaceResult } from '../lib/surface-field';
@@ -12,8 +13,9 @@ self.onmessage = (event: MessageEvent<SurfaceRequest>) => {
     const positions = cubes.positionArray.slice(0, cubes.count * 3), normals = cubes.normalArray.slice(0, cubes.count * 3);
     const colors = surfaceShading(positions, normals, cubes.field, grid.spacing, grid.resolution);
     toAngstroms(positions, grid.origin, grid.side);
-    const result: SurfaceResult = { id: request.id, stamp: request.stamp, positions, normals, colors, elapsedMs: performance.now() - start, spacing: grid.spacing };
-    self.postMessage(result, { transfer: [positions.buffer, normals.buffer, colors.buffer] });
+    const { mask, chosen } = cavityWallMask(positions, request.sites || [], request.selected ?? null);
+    const result: SurfaceResult = { id: request.id, stamp: request.stamp, positions, normals, colors, mask, chosen, elapsedMs: performance.now() - start, spacing: grid.spacing };
+    self.postMessage(result, { transfer: [positions.buffer, normals.buffer, colors.buffer, mask.buffer, chosen.buffer] });
   } catch (error) {
     self.postMessage({ id: request.id, stamp: request.stamp, error: error instanceof Error ? error.message : 'Surface computation failed.' });
   }

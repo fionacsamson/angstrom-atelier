@@ -162,7 +162,7 @@ test('candidate discovery distinguishes exact and related frames without mixing 
  assert.notEqual(observationKey(site),observationKey({...site,pocketId:8}));
 });
 const cavityCode = ts.transpile(readFileSync(new URL('../lib/cavity-walls.ts', import.meta.url), 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
-const { cavityWallMask, wallContours } = await import('data:text/javascript;base64,' + Buffer.from(cavityCode).toString('base64'));
+const { cavityWallMask, wallContours, attachCavitySites, moveCavitySites } = await import('data:text/javascript;base64,' + Buffer.from(cavityCode).toString('base64'));
 test('cavity wall mask respects measured radii, overlaps and negative coordinates', () => {
  const xyz=new Float32Array([-4,0,0, -1,0,0, 3,0,0, 10,0,0]);
  const sites=[{id:1,points:[[-4,0,0],[-1,0,0]],radii:[1,2]}];
@@ -203,4 +203,28 @@ test('dense measured MD frames retain a bounded surface through adaptive resolut
    cubes.geometry.dispose();cubes.material.dispose();
   }
  }
+});
+
+
+test('display cavity attachments follow local atoms without changing measured geometry', () => {
+ const reference=[[0,0,0],[2,0,0],[0,2,0],[0,0,2],[50,50,50]];
+ const atoms=reference.map((_,i)=>({element:'C',residue:i===4?'B:9:':'A:1:'}));
+ const sites=[{id:7,points:[[1,1,1]],center:[1,1,1],radii:[2],residues:['A:1:']}];
+ const original=JSON.stringify(sites);
+ const attached=attachCavitySites(sites,reference,atoms);
+ const vectors=reference.map(([x,y,z])=>({x,y,z}));
+ assert.deepEqual(moveCavitySites(attached,reference,vectors),sites);
+ const translated=vectors.map(({x,y,z},i)=>({x:x+(i===4?100:3),y:y-2,z:z+5}));
+ const moved=moveCavitySites(attached,reference,translated);
+ for(const point of [...moved[0].points,moved[0].center]) point.forEach((v,i)=>assert.ok(Math.abs(v-[4,-1,6][i])<1e-10));
+ assert.equal(JSON.stringify(sites),original);
+ assert.deepEqual(moved[0].radii,sites[0].radii);
+ assert.deepEqual(moveCavitySites([],reference,translated),[]);
+});
+
+test('cavity tint falls off continuously on either side of a surface color boundary', () => {
+ const sites=[{id:1,points:[[0,0,0]],radii:[2]}];
+ const {mask}=cavityWallMask(new Float32Array([2,0,0, 2.9,0,0, 3.79,0,0, 3.8,0,0]),sites,null);
+ assert.equal(mask[0],1);assert.ok(Math.abs(mask[1]-.5)<1e-6);
+ assert.ok(mask[2]>0 && mask[2]<.01);assert.ok(mask[3]<1e-6);
 });

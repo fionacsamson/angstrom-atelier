@@ -1,7 +1,7 @@
 /** Display mask of measured fpocket alpha spheres. All lengths are in Å. */
 export type WallSite = { id: number; points: number[][]; radii?: number[] };
 export function cavityWallMask(positions: Float32Array, sites: WallSite[], selected: number | null) {
-  const cell = 4, reach = 1.4;
+  const cell = 4, reach = 1.8;
   const bins = new Map<string, { point: number[]; radius: number; selected: boolean }[]>();
   for (const site of sites) for (let i = 0; i < site.points.length; i++) {
     const point = site.points[i], radius = site.radii?.[i] ?? 1;
@@ -38,4 +38,47 @@ export function wallContours(positions: Float32Array, mask: Float32Array, thresh
     if (points.length === 2) lines.push(...points[0], ...points[1]);
   }
   return new Float32Array(lines);
+}
+
+/** Display-only attachment to nearby atoms; never modifies detector coordinates. */
+export function attachCavitySites<T extends WallSite & { center: number[]; residues?: string[] }>(
+  sites: T[], reference: number[][], atoms: { element: string; residue: string }[],
+) {
+  return sites.map(site => {
+    const lining = new Set(site.residues || []);
+    const heavy = atoms.flatMap((atom, i) => atom.element !== 'H' ? [i] : []);
+    const local = heavy.filter(i => lining.has(atoms[i].residue));
+    const candidates = local.length ? local : heavy;
+    const attachments = [...site.points, site.center].map(point => {
+      const nearest: { index: number; distance: number }[] = [];
+      for (const index of candidates) {
+        const distance = reference[index].reduce((sum, v, k) => sum + (v - point[k]) ** 2, 0);
+        const at = nearest.findIndex(anchor => distance < anchor.distance);
+        if (at >= 0) nearest.splice(at, 0, { index, distance });
+        else if (nearest.length < 4) nearest.push({ index, distance });
+        if (nearest.length > 4) nearest.pop();
+      }
+      const total = nearest.reduce((sum, anchor) => sum + 1 / Math.max(.25, anchor.distance), 0);
+      return nearest.map(anchor => ({ index: anchor.index, weight: 1 / Math.max(.25, anchor.distance) / total }));
+    });
+    return { site, attachments };
+  });
+}
+
+/** Weighted local displacement keeps overlays attached between measured samples. */
+export function moveCavitySites<T extends WallSite & { center: number[] }>(
+  attached: { site: T; attachments: { index: number; weight: number }[][] }[],
+  reference: number[][], current: { x: number; y: number; z: number }[],
+): T[] {
+  return attached.map(({ site, attachments }) => {
+    const points = [...site.points, site.center].map((point, i) => point.map((value, axis) => {
+      let delta = 0;
+      for (const { index, weight } of attachments[i]) {
+        const atom = current[index], coordinate = axis === 0 ? atom.x : axis === 1 ? atom.y : atom.z;
+        delta += weight * (coordinate - reference[index][axis]);
+      }
+      return value + delta;
+    }));
+    return { ...site, points: points.slice(0, -1), center: points[points.length - 1] };
+  });
 }

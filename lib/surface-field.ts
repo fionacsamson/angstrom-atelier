@@ -1,9 +1,10 @@
+import type { WallSite } from './cavity-walls';
 /** Presentation-only Gaussian density. Distances, radii and origin are in Å. */
 export const SURFACE_RESOLUTION = 96;
 export const SURFACE_MAX_TRIANGLES = 100000;
 export type SurfaceStamp = { topology: string; run?: string; segment?: string; seq: number; timePs: number; interpolated?: boolean };
-export type SurfaceRequest = { id: number; stamp: SurfaceStamp; xyz: Float32Array; radii: Float32Array };
-export type SurfaceResult = { id: number; stamp: SurfaceStamp; positions: Float32Array; normals: Float32Array; colors: Float32Array; elapsedMs: number; spacing: number; error?: string };
+export type SurfaceRequest = { id: number; stamp: SurfaceStamp; xyz: Float32Array; radii: Float32Array; sites?: WallSite[]; selected?: number | null };
+export type SurfaceResult = { id: number; stamp: SurfaceStamp; positions: Float32Array; normals: Float32Array; colors: Float32Array; elapsedMs: number; spacing: number; mask?: Float32Array; chosen?: Float32Array; error?: string };
 
 /** Retry dense conformations at a coarser display resolution within the same buffer cap. */
 export function boundedSurface(cubes: { resolution: number; field: Float32Array; normal_cache: Float32Array; count: number; isolation: number; init: (n: number) => void; update: () => void }, xyz: Float32Array, radii: Float32Array) {
